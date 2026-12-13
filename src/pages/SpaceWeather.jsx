@@ -1,16 +1,19 @@
 import { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useSpaceWeather } from '../hooks/useSpaceWeather.js';
+import { useSettings } from '../context/SettingsContext.jsx';
 import { InstrumentGauge } from '../components/InstrumentGauge.jsx';
 import { SkeletonPulse } from '../components/SkeletonPulse.jsx';
 import { SpaceWeatherTrendChart } from '../components/SpaceWeatherTrendChart.jsx';
 import { AuroraGlobe3D } from '../components/AuroraGlobe3D.jsx';
 import { Legend } from '../components/Legend.jsx';
 import { playTelemetryClick } from '../utils/soundSynthesizer.js';
+import { COLOR_TOKENS } from '../utils/colorTokens.js';
 
 export function SpaceWeather({ defaultTab = '3d-aurora' }) {
   const location = useLocation();
   const isAuroraRoute = location.pathname === '/aurora';
+  const { soundEnabled } = useSettings();
 
   const spaceWeather = useSpaceWeather();
   const data = spaceWeather.data;
@@ -25,7 +28,7 @@ export function SpaceWeather({ defaultTab = '3d-aurora' }) {
   }, [location.pathname]);
 
   function handleTabChange(tab) {
-    playTelemetryClick(true);
+    playTelemetryClick(soundEnabled);
     setActiveTab(tab);
   }
 
@@ -146,7 +149,7 @@ export function SpaceWeather({ defaultTab = '3d-aurora' }) {
             title="3D AURORAL OVAL COLOR & VISIBILITY KEY"
             items={[
               { color: 'var(--color-accent-teal)', label: 'Oxygen Emission (557.7 nm Emerald Base Curtain)' },
-              { color: '#A855F7', label: 'Nitrogen/Oxygen Crown (630.0 nm Violet Upper Curtain)' },
+              { color: COLOR_TOKENS.violet.hexStr, label: 'Nitrogen/Oxygen Crown (630.0 nm Violet Upper Curtain)' },
               { color: 'var(--color-success-bright)', label: 'Station Inside Oval (Overhead Aurora Visible)' },
               { color: 'var(--color-mute)', label: 'Station Below Viewing Threshold' },
             ]}

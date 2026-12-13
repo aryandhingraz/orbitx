@@ -56,7 +56,7 @@
 
 .toast-card__message {
   font-family: var(--font-body);
-  font-size: var(--text-body-sm);
+  font-size: var(--text-caption-md);
   color: var(--color-ink);
   line-height: 1.4;
   word-break: break-word;
@@ -73,7 +73,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: color 150ms ease;
+  transition: color var(--transition-fast);
 }
 
 .toast-card__close:hover {

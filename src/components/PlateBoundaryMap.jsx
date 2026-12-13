@@ -30,7 +30,7 @@ export function PlateBoundaryMap({ quakes = [] }) {
 
     ctx.clearRect(0, 0, width, height);
 
-    ctx.fillStyle = '#0B0F1A';
+    ctx.fillStyle = COLOR_TOKENS.mapSurface.hexStr;
     ctx.fillRect(0, 0, width, height);
 
     ctx.strokeStyle = 'rgba(202, 202, 203, 0.1)';
@@ -83,7 +83,7 @@ export function PlateBoundaryMap({ quakes = [] }) {
       const px = getX(q.lon);
       const py = getY(q.lat);
       const radius = q.mag >= 5.0 ? 10 : q.mag >= 4.0 ? 7 : 4;
-      const color = q.mag >= 5.0 ? '#EF4444' : q.mag >= 4.0 ? '#60A5FA' : '#34D399';
+      const color = q.mag >= 5.0 ? COLOR_TOKENS.alertRed.hexStr : q.mag >= 4.0 ? COLOR_TOKENS.info.hexStr : COLOR_TOKENS.emeraldBright.hexStr;
 
       ctx.fillStyle = `${color}44`;
       ctx.beginPath();

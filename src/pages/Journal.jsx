@@ -12,6 +12,7 @@ import { useSettings } from '../context/SettingsContext.jsx';
 import { formatTemperature, formatCoordinate } from '../utils/formatters.js';
 import { exportSnapshotAsImage } from '../utils/snapshotExport.js';
 import { exportDataAsJSON, importDataFromJSON } from '../utils/jsonBackup.js';
+import { COLOR_TOKENS } from '../utils/colorTokens.js';
 import '../styles/components/journal.css';
 
 const JOURNAL_KEY = 'orbitx-journal';
@@ -122,6 +123,7 @@ export function Journal() {
       setEntries(importedData);
       dispatch(showToast({ message: `Successfully restored ${importedData.length} journal logs!`, type: 'success' }));
     });
+    e.target.value = '';
   }
 
   const filteredEntries = entries.filter((e) => {
@@ -160,6 +162,7 @@ export function Journal() {
             <select
               value={selectedTag}
               onChange={(e) => setSelectedTag(e.target.value)}
+              aria-label="Select observation category"
               style={{ background: 'var(--color-canvas)', border: '1px solid var(--color-hairline)', color: 'var(--color-ink)', padding: '10px 16px', borderRadius: 'var(--radius-lg)', fontFamily: 'var(--font-body)', fontSize: 'var(--text-caption-md)' }}
             >
               {TAG_OPTIONS.map((tag) => (
@@ -225,10 +228,10 @@ export function Journal() {
                 height: '40px',
                 padding: '0 16px',
                 fontSize: 'var(--text-caption-md)',
-                color: confirmClear ? '#FFFFFF' : 'var(--color-sale)',
+                color: confirmClear ? COLOR_TOKENS.white.css : 'var(--color-sale)',
                 backgroundColor: confirmClear ? 'var(--color-sale)' : 'transparent',
                 borderColor: 'var(--color-sale)',
-                transition: 'all 150ms ease',
+                transition: 'all var(--transition-fast)',
               }}
             >
               {confirmClear ? '⚠️ TAP AGAIN TO CONFIRM CLEAR' : 'CLEAR ALL'}
@@ -282,6 +285,7 @@ export function Journal() {
                     className="btn-icon-circular"
                     style={{ width: '36px', height: '36px', fontSize: '12px', color: 'var(--color-sale)' }}
                     onClick={() => handleDeleteEntry(entry.id)}
+                    aria-label={`Delete journal entry ${entry.id.toString().slice(-4)}`}
                     title="Delete log"
                   >
                     ✕

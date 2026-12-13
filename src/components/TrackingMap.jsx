@@ -15,7 +15,7 @@ export function TrackingMap({ issLat = 28.5, issLon = -84.2, issAlt = 418, issVe
 
     ctx.clearRect(0, 0, width, height);
 
-    ctx.fillStyle = '#0A0D18';
+    ctx.fillStyle = COLOR_TOKENS.canvasDeep.hexStr;
     ctx.fillRect(0, 0, width, height);
 
     ctx.strokeStyle = 'rgba(202, 202, 203, 0.12)';
@@ -63,13 +63,13 @@ export function TrackingMap({ issLat = 28.5, issLon = -84.2, issAlt = 418, issVe
     const py = ((90 - issLat) / 180) * height;
 
     // Glowing ISS marker
-    ctx.strokeStyle = '#2DD4BF';
+    ctx.strokeStyle = COLOR_TOKENS.accentTeal.hexStr;
     ctx.lineWidth = 4;
     ctx.beginPath();
     ctx.arc(px, py, 20, 0, Math.PI * 2);
     ctx.stroke();
 
-    ctx.fillStyle = '#2DD4BF';
+    ctx.fillStyle = COLOR_TOKENS.accentTeal.hexStr;
     ctx.beginPath();
     ctx.arc(px, py, 9, 0, Math.PI * 2);
     ctx.fill();
@@ -100,19 +100,19 @@ export function TrackingMap({ issLat = 28.5, issLon = -84.2, issAlt = 418, issVe
 
     // Rounded background box with high contrast
     ctx.fillStyle = 'rgba(10, 13, 24, 0.96)';
-    ctx.strokeStyle = '#2DD4BF';
+    ctx.strokeStyle = COLOR_TOKENS.accentTeal.hexStr;
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.roundRect(boxX, boxY, boxW, boxH, 8);
     ctx.fill();
     ctx.stroke();
 
-    ctx.fillStyle = '#F8FAFC';
+    ctx.fillStyle = COLOR_TOKENS.slateInk.hexStr;
     ctx.font = '700 22px Space Grotesk, sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText(titleStr, boxX + 18, boxY + 30);
 
-    ctx.fillStyle = '#2DD4BF';
+    ctx.fillStyle = COLOR_TOKENS.accentTeal.hexStr;
     ctx.font = '600 20px IBM Plex Mono, monospace';
     ctx.fillText(telemStr, boxX + 18, boxY + 62);
   }, [issLat, issLon, issAlt, issVel]);

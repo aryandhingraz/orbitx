@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useSettings } from '../context/SettingsContext.jsx';
 import { fetchWithRetry } from '../utils/fetchWithRetry.js';
 
-const POLL_MS = 5 * 60 * 1000; // 5 minutes
+const POLL_MS = { live: 5 * 60 * 1000, balanced: 10 * 60 * 1000, 'battery-saver': 30 * 60 * 1000 };
 
 const DEFAULT_K_HISTORY = [
   { time: '00:00', timeFull: '00:00 UTC', kp: 2.0 },
@@ -173,7 +173,8 @@ export function useSpaceWeather() {
     }
 
     poll();
-    const id = setInterval(poll, POLL_MS);
+    const intervalMs = POLL_MS[refreshRate] || POLL_MS.live;
+    const id = setInterval(poll, intervalMs);
     return () => {
       cancelled = true;
       controller?.abort();

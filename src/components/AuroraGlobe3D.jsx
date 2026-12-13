@@ -1,6 +1,7 @@
 import { useRef, useEffect, useState } from 'react';
 import * as THREE from 'three';
 import { COLOR_TOKENS } from '../utils/colorTokens.js';
+import { useSettings } from '../context/SettingsContext.jsx';
 import { playTelemetryClick, playTelemetryPing, toggleCosmicDrone } from '../utils/soundSynthesizer.js';
 import '../styles/components/canvasChart.css';
 
@@ -31,10 +32,10 @@ function createProceduralEarthTexture() {
 
   // Deep space ocean gradient
   const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-  grad.addColorStop(0, '#020617');
-  grad.addColorStop(0.3, '#071026');
-  grad.addColorStop(0.7, '#071026');
-  grad.addColorStop(1, '#020617');
+  grad.addColorStop(0, COLOR_TOKENS.deepSpaceTop.hexStr);
+  grad.addColorStop(0.3, COLOR_TOKENS.deepSpaceMid.hexStr);
+  grad.addColorStop(0.7, COLOR_TOKENS.deepSpaceMid.hexStr);
+  grad.addColorStop(1, COLOR_TOKENS.deepSpaceTop.hexStr);
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -130,7 +131,10 @@ function createProceduralEarthTexture() {
 /**
  * Creates a procedural vertical gradient alpha texture for ethereal wispy auroral curtains
  */
-function createAuroraCurtainTexture(primaryHex = '#2dd4bf', crownHex = '#a855f7') {
+function createAuroraCurtainTexture(
+  primaryHex = COLOR_TOKENS.accentTeal.hexStr,
+  crownHex = COLOR_TOKENS.violet.hexStr
+) {
   const canvas = document.createElement('canvas');
   canvas.width = 512;
   canvas.height = 256;
@@ -160,6 +164,7 @@ function createAuroraCurtainTexture(primaryHex = '#2dd4bf', crownHex = '#a855f7'
 }
 
 export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 }) {
+  const { soundEnabled } = useSettings();
   const mountRef = useRef(null);
   const targetRotationRef = useRef({ y: 0, x: 0, active: false });
   const [selectedStation, setSelectedStation] = useState(AURORA_STATIONS[0]);
@@ -184,7 +189,7 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
 
   function flyToStation(station) {
     setSelectedStation(station);
-    playTelemetryClick(true);
+    playTelemetryClick(soundEnabled);
     // Calculate target rotations to center Earth on selected station
     const targetY = -((station.lon + 90) * Math.PI) / 180;
     const targetX = ((station.lat - 45) * Math.PI) / 180 * 0.45;
@@ -241,7 +246,7 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
     }
     starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
     const starMat = new THREE.PointsMaterial({
-      color: 0x94a3b8,
+      color: COLOR_TOKENS.mute.threeHex,
       size: 0.16,
       transparent: true,
       opacity: 0.78,
@@ -254,31 +259,27 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
     scene.add(earthGroup);
 
     // Base Atmospheric Lighting
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.65);
+    const ambientLight = new THREE.AmbientLight(COLOR_TOKENS.white.threeHex, 0.65);
     scene.add(ambientLight);
 
-    const sunLight = new THREE.DirectionalLight(0xfffaed, 1.25);
+    const sunLight = new THREE.DirectionalLight(COLOR_TOKENS.sunWarm.threeHex, 1.25);
     sunLight.position.set(4, 3, 3);
     scene.add(sunLight);
 
     // Primary Aurora Color Logic
     const isStormMode = effectiveKp >= 5 || colorMode === 'crimson';
-    const primaryAuroraHex =
+    const primaryToken =
       colorMode === 'crimson' || effectiveKp >= 7
-        ? 0xf43f5e
+        ? COLOR_TOKENS.crimson
         : colorMode === 'violet'
-        ? 0xa855f7
-        : 0x2dd4bf;
+        ? COLOR_TOKENS.violet
+        : COLOR_TOKENS.accentTeal;
+    const secondaryToken = isStormMode ? COLOR_TOKENS.magenta : COLOR_TOKENS.auroraCyan;
 
-    const primaryColorCss =
-      colorMode === 'crimson' || effectiveKp >= 7
-        ? '#f43f5e'
-        : colorMode === 'violet'
-        ? '#a855f7'
-        : '#2dd4bf';
-
-    const secondaryColorCss = isStormMode ? '#ec4899' : '#38bdf8';
-    const secondaryAuroraHex = isStormMode ? 0xec4899 : 0x38bdf8;
+    const primaryAuroraHex = primaryToken.threeHex;
+    const primaryColorCss = primaryToken.hexStr;
+    const secondaryColorCss = secondaryToken.hexStr;
+    const secondaryAuroraHex = secondaryToken.threeHex;
 
     // Real 3D Northern Lights Illuminating Lights (Orbits over Arctic landmasses)
     const auroraLight1 = new THREE.PointLight(primaryAuroraHex, 2.6 + effectiveKp * 0.35, 2.5);
@@ -300,7 +301,7 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
     const earthMat = new THREE.MeshPhongMaterial({
       map: earthTexture,
       shininess: 16,
-      specular: new THREE.Color(0x2dd4bf),
+      specular: new THREE.Color(COLOR_TOKENS.accentTeal.threeHex),
     });
     const earthMesh = new THREE.Mesh(earthGeo, earthMat);
     earthGroup.add(earthMesh);
@@ -308,7 +309,7 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
     // 2. Atmospheric Outer Rayleigh Scattering Corona Halo
     const atmosphereGeo = new THREE.SphereGeometry(1.14, 42, 42);
     const atmosphereMat = new THREE.MeshBasicMaterial({
-      color: 0x38bdf8,
+      color: COLOR_TOKENS.auroraCyan.threeHex,
       transparent: true,
       opacity: 0.12,
       side: THREE.BackSide,
@@ -339,6 +340,22 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
     );
     const posAttr = ribbonGeo.attributes.position;
     const originalPositions = posAttr.array.slice();
+
+    // Precompute polar angles and radii outside the 60fps loop to eliminate ~4000 trig calls per frame
+    const vertexCount = originalPositions.length / 3;
+    const baseTheta = new Float32Array(vertexCount);
+    const baseCos = new Float32Array(vertexCount);
+    const baseSin = new Float32Array(vertexCount);
+    const baseRadius = new Float32Array(vertexCount);
+    for (let i = 0; i < vertexCount; i++) {
+      const ox = originalPositions[i * 3];
+      const oz = originalPositions[i * 3 + 2];
+      const theta = Math.atan2(oz, ox);
+      baseTheta[i] = theta;
+      baseCos[i] = Math.cos(theta);
+      baseSin[i] = Math.sin(theta);
+      baseRadius[i] = Math.sqrt(ox * ox + oz * oz);
+    }
 
     const ribbonMat = new THREE.MeshBasicMaterial({
       map: curtainTexture,
@@ -452,7 +469,7 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
 
       const pinGeo = new THREE.SphereGeometry(0.028, 16, 16);
       const pinMat = new THREE.MeshBasicMaterial({
-        color: isVisibleNow ? 0x2dd4bf : 0x94a3b8,
+        color: isVisibleNow ? COLOR_TOKENS.accentTeal.threeHex : COLOR_TOKENS.mute.threeHex,
       });
       const pinMesh = new THREE.Mesh(pinGeo, pinMat);
       pinMesh.position.copy(pos);
@@ -462,7 +479,7 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
 
       // Pin stem
       const stemGeo = new THREE.CylinderGeometry(0.004, 0.004, 0.048, 8);
-      const stemMat = new THREE.MeshBasicMaterial({ color: 0xcbd5e1 });
+      const stemMat = new THREE.MeshBasicMaterial({ color: COLOR_TOKENS.ash.threeHex });
       const stem = new THREE.Mesh(stemGeo, stemMat);
       stem.position.copy(latLonToVec3(st.lat, st.lon, 1.01));
       stem.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), pos.clone().normalize());
@@ -532,7 +549,7 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
         const intersects = raycaster.intersectObjects(pinMeshes, false);
         if (intersects.length > 0 && intersects[0].object.userData?.name) {
           flyToStation(intersects[0].object.userData);
-          playTelemetryPing(true);
+          playTelemetryPing(soundEnabled);
         }
       }
       isDragging = false;
@@ -574,23 +591,19 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
 
       // 3D Harmonic Wave Deformation on Aurora Ribbon Vertices
       const pArr = posAttr.array;
-      const vertexCount = pArr.length / 3;
       for (let i = 0; i < vertexCount; i++) {
-        const ox = originalPositions[i * 3];
         const oy = originalPositions[i * 3 + 1];
-        const oz = originalPositions[i * 3 + 2];
-        const theta = Math.atan2(oz, ox);
+        const theta = baseTheta[i];
 
         // Sinusoidal auroral curtain wave folding
         const wave =
           Math.sin(theta * 6 + time * 2.4) * 0.04 +
           Math.cos(theta * 14 - time * 1.6) * 0.018;
 
-        const currentR = Math.sqrt(ox * ox + oz * oz);
-        const newR = currentR + wave;
-        pArr[i * 3] = newR * Math.cos(theta);
+        const newR = baseRadius[i] + wave;
+        pArr[i * 3] = newR * baseCos[i];
         pArr[i * 3 + 1] = oy + Math.sin(theta * 4 + time * 1.8) * 0.012;
-        pArr[i * 3 + 2] = newR * Math.sin(theta);
+        pArr[i * 3 + 2] = newR * baseSin[i];
       }
       posAttr.needsUpdate = true;
 
@@ -659,7 +672,7 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
     : `Sub-Threshold (Requires Kp ≥ ${selectedStation.minKp})`;
 
   function toggleFullscreen() {
-    playTelemetryClick(true);
+    playTelemetryClick(soundEnabled);
     const elem = mountRef.current;
     if (!elem) return;
     if (!document.fullscreenElement) {
@@ -690,7 +703,7 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
                 : 'NOMINAL POLAR CAP'}
             </span>
             {simulatedKp !== null && (
-              <span className="badge-promo" style={{ color: '#FBBF24', borderColor: '#FBBF24' }}>
+              <span className="badge-promo" style={{ color: COLOR_TOKENS.amber.hexStr, borderColor: COLOR_TOKENS.amber.hexStr }}>
                 SIMULATION OVERRIDE ACTIVE (Kp {simulatedKp})
               </span>
             )}
@@ -706,7 +719,7 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
           <button
             type="button"
             className={`filter-chip ${cameraView === 'northPole' ? 'filter-chip--active' : ''}`}
-            onClick={() => { playTelemetryClick(true); setCameraView('northPole'); }}
+            onClick={() => { playTelemetryClick(soundEnabled); setCameraView('northPole'); }}
             style={{ fontSize: '11px', padding: '4px 10px' }}
           >
             🧭 Arctic (North Pole)
@@ -714,7 +727,7 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
           <button
             type="button"
             className={`filter-chip ${cameraView === 'southPole' ? 'filter-chip--active' : ''}`}
-            onClick={() => { playTelemetryClick(true); setCameraView('southPole'); }}
+            onClick={() => { playTelemetryClick(soundEnabled); setCameraView('southPole'); }}
             style={{ fontSize: '11px', padding: '4px 10px' }}
           >
             🐧 Antarctic (South Pole)
@@ -722,7 +735,7 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
           <button
             type="button"
             className={`filter-chip ${cameraView === 'perspective' ? 'filter-chip--active' : ''}`}
-            onClick={() => { playTelemetryClick(true); setCameraView('perspective'); }}
+            onClick={() => { playTelemetryClick(soundEnabled); setCameraView('perspective'); }}
             style={{ fontSize: '11px', padding: '4px 10px' }}
           >
             🌍 Global 3D
@@ -730,7 +743,7 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
           <button
             type="button"
             className={`filter-chip ${cameraView === 'india' ? 'filter-chip--active' : ''}`}
-            onClick={() => { playTelemetryClick(true); setCameraView('india'); }}
+            onClick={() => { playTelemetryClick(soundEnabled); setCameraView('india'); }}
             style={{ fontSize: '11px', padding: '4px 10px' }}
           >
             🇮🇳 Hanle (India)
@@ -738,7 +751,7 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
           <button
             type="button"
             className="btn-secondary"
-            onClick={() => { playTelemetryClick(true); setAutoRotate(!autoRotate); }}
+            onClick={() => { playTelemetryClick(soundEnabled); setAutoRotate(!autoRotate); }}
             style={{ height: '28px', padding: '0 10px', fontSize: '11px' }}
           >
             {autoRotate ? '⏸️ Pause Orbit' : '▶️ Auto-Rotate'}
@@ -747,6 +760,7 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
             type="button"
             className={`btn-secondary ${isAudioActive ? 'filter-chip--active' : ''}`}
             onClick={toggleAudio}
+            aria-label={isAudioActive ? 'Mute cosmic audio drone' : 'Enable cosmic audio drone'}
             style={{ height: '28px', padding: '0 10px', fontSize: '11px' }}
             title="Toggle Ethereal Cosmic Drone Audio"
           >
@@ -756,6 +770,7 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
             type="button"
             className="btn-secondary"
             onClick={toggleFullscreen}
+            aria-label="Toggle fullscreen 3D Aurora viewport"
             style={{ height: '28px', padding: '0 10px', fontSize: '11px' }}
             title="Toggle Fullscreen 3D Viewport"
           >
@@ -771,7 +786,7 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
           <button
             type="button"
             className={`filter-chip ${simulatedKp === null ? 'filter-chip--active' : ''}`}
-            onClick={() => { playTelemetryClick(true); setSimulatedKp(null); }}
+            onClick={() => { playTelemetryClick(soundEnabled); setSimulatedKp(null); }}
             style={{ fontSize: '11px', padding: '2px 8px' }}
           >
             📡 Live SWPC (Kp {kpIndex})
@@ -779,7 +794,7 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
           <button
             type="button"
             className={`filter-chip ${simulatedKp === 1 ? 'filter-chip--active' : ''}`}
-            onClick={() => { playTelemetryClick(true); setSimulatedKp(1); }}
+            onClick={() => { playTelemetryClick(soundEnabled); setSimulatedKp(1); }}
             style={{ fontSize: '11px', padding: '2px 8px' }}
           >
             Quiet (Kp 1)
@@ -787,7 +802,7 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
           <button
             type="button"
             className={`filter-chip ${simulatedKp === 4 ? 'filter-chip--active' : ''}`}
-            onClick={() => { playTelemetryClick(true); setSimulatedKp(4); }}
+            onClick={() => { playTelemetryClick(soundEnabled); setSimulatedKp(4); }}
             style={{ fontSize: '11px', padding: '2px 8px' }}
           >
             Active (Kp 4)
@@ -795,7 +810,7 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
           <button
             type="button"
             className={`filter-chip ${simulatedKp === 6 ? 'filter-chip--active' : ''}`}
-            onClick={() => { playTelemetryClick(true); setSimulatedKp(6); }}
+            onClick={() => { playTelemetryClick(soundEnabled); setSimulatedKp(6); }}
             style={{ fontSize: '11px', padding: '2px 8px' }}
           >
             G2 Storm (Kp 6)
@@ -803,7 +818,7 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
           <button
             type="button"
             className={`filter-chip ${simulatedKp === 9 ? 'filter-chip--active' : ''}`}
-            onClick={() => { playTelemetryClick(true); setSimulatedKp(9); }}
+            onClick={() => { playTelemetryClick(soundEnabled); setSimulatedKp(9); }}
             style={{ fontSize: '11px', padding: '2px 8px' }}
           >
             🔴 G5 Extreme SAR (Kp 9)
@@ -815,7 +830,7 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
           <button
             type="button"
             className={`filter-chip ${colorMode === 'emerald' ? 'filter-chip--active' : ''}`}
-            onClick={() => { playTelemetryClick(true); setColorMode('emerald'); }}
+            onClick={() => { playTelemetryClick(soundEnabled); setColorMode('emerald'); }}
             style={{ fontSize: '11px', padding: '2px 8px' }}
           >
             🟢 557.7nm (Oxygen)
@@ -823,7 +838,7 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
           <button
             type="button"
             className={`filter-chip ${colorMode === 'violet' ? 'filter-chip--active' : ''}`}
-            onClick={() => { playTelemetryClick(true); setColorMode('violet'); }}
+            onClick={() => { playTelemetryClick(soundEnabled); setColorMode('violet'); }}
             style={{ fontSize: '11px', padding: '2px 8px' }}
           >
             🟣 630nm (Nitrogen)
@@ -831,7 +846,7 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
           <button
             type="button"
             className={`filter-chip ${colorMode === 'crimson' ? 'filter-chip--active' : ''}`}
-            onClick={() => { playTelemetryClick(true); setColorMode('crimson'); }}
+            onClick={() => { playTelemetryClick(soundEnabled); setColorMode('crimson'); }}
             style={{ fontSize: '11px', padding: '2px 8px' }}
           >
             🔴 SAR Arc
@@ -843,7 +858,7 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
               key={spd}
               type="button"
               className={`filter-chip ${waveSpeed === spd ? 'filter-chip--active' : ''}`}
-              onClick={() => { playTelemetryClick(true); setWaveSpeed(spd); }}
+              onClick={() => { playTelemetryClick(soundEnabled); setWaveSpeed(spd); }}
               style={{ fontSize: '11px', padding: '2px 8px' }}
             >
               {spd}x
@@ -860,89 +875,97 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
           height: '480px',
           position: 'relative',
           borderRadius: 'var(--radius-none)',
-          background: 'radial-gradient(circle at center, #071026 0%, #020617 100%)',
+          background: `radial-gradient(circle at center, ${COLOR_TOKENS.deepSpaceMid.hexStr} 0%, ${COLOR_TOKENS.deepSpaceTop.hexStr} 100%)`,
           border: '1px solid var(--color-hairline)',
           overflow: 'hidden',
           cursor: 'grab',
           marginTop: 'var(--space-xs)',
         }}
       >
-        {/* Floating Telemetry HUD Badges */}
+        {/* Responsive Floating Telemetry HUD Overlay Row (wraps cleanly on 320px-375px phones without overlap) */}
         <div
           style={{
             position: 'absolute',
             top: '12px',
             left: '12px',
+            right: '12px',
             display: 'flex',
-            flexDirection: 'column',
-            gap: '6px',
+            justifyContent: 'space-between',
+            alignItems: 'flex-start',
+            flexWrap: 'wrap',
+            gap: '8px',
             pointerEvents: 'none',
             zIndex: 10,
           }}
         >
           <div
             style={{
-              background: 'rgba(10, 13, 24, 0.92)',
-              border: '1px solid var(--color-hairline)',
-              padding: '6px 12px',
-              fontFamily: 'var(--font-mono)',
-              fontSize: '12px',
-              color: 'var(--color-ink)',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '6px',
+              maxWidth: '100%',
             }}
           >
-            <span style={{ color: 'var(--color-mute)' }}>Equatorward Reach: </span>
-            <strong style={{ color: 'var(--color-accent-teal)' }}>{equatorwardLat}°N Latitude</strong>
+            <div
+              style={{
+                background: 'rgba(10, 13, 24, 0.92)',
+                border: '1px solid var(--color-hairline)',
+                padding: '6px 12px',
+                fontFamily: 'var(--font-mono)',
+                fontSize: '12px',
+                color: COLOR_TOKENS.white.hexStr,
+              }}
+            >
+              <span style={{ color: COLOR_TOKENS.mute.hexStr }}>Equatorward Reach: </span>
+              <strong style={{ color: COLOR_TOKENS.accentTeal.hexStr }}>{equatorwardLat}°N Latitude</strong>
+            </div>
+            <div
+              style={{
+                background: 'rgba(10, 13, 24, 0.92)',
+                border: '1px solid var(--color-hairline)',
+                padding: '6px 12px',
+                fontFamily: 'var(--font-mono)',
+                fontSize: '12px',
+                color: COLOR_TOKENS.white.hexStr,
+              }}
+            >
+              <span style={{ color: COLOR_TOKENS.mute.hexStr }}>IMF Bz Coupling: </span>
+              <strong style={{ color: imfBz < 0 ? COLOR_TOKENS.emeraldBright.hexStr : COLOR_TOKENS.amber.hexStr }}>
+                {imfBz} nT ({imfBz < 0 ? 'Southward / Direct Solar Inflow' : 'Northward / Shielded'})
+              </strong>
+            </div>
+            <div
+              style={{
+                background: 'rgba(10, 13, 24, 0.92)',
+                border: '1px solid var(--color-hairline)',
+                padding: '6px 12px',
+                fontFamily: 'var(--font-mono)',
+                fontSize: '12px',
+                color: COLOR_TOKENS.white.hexStr,
+              }}
+            >
+              <span style={{ color: COLOR_TOKENS.mute.hexStr }}>Solar Wind: </span>
+              <strong style={{ color: COLOR_TOKENS.slateInk.hexStr }}>{solarWindSpeed} km/s</strong>
+            </div>
           </div>
-          <div
-            style={{
-              background: 'rgba(10, 13, 24, 0.92)',
-              border: '1px solid var(--color-hairline)',
-              padding: '6px 12px',
-              fontFamily: 'var(--font-mono)',
-              fontSize: '12px',
-              color: 'var(--color-ink)',
-            }}
-          >
-            <span style={{ color: 'var(--color-mute)' }}>IMF Bz Coupling: </span>
-            <strong style={{ color: imfBz < 0 ? '#34D399' : '#FBBF24' }}>
-              {imfBz} nT ({imfBz < 0 ? 'Southward / Direct Solar Inflow' : 'Northward / Shielded'})
-            </strong>
-          </div>
-          <div
-            style={{
-              background: 'rgba(10, 13, 24, 0.92)',
-              border: '1px solid var(--color-hairline)',
-              padding: '6px 12px',
-              fontFamily: 'var(--font-mono)',
-              fontSize: '12px',
-              color: 'var(--color-ink)',
-            }}
-          >
-            <span style={{ color: 'var(--color-mute)' }}>Solar Wind: </span>
-            <strong style={{ color: '#F8FAFC' }}>{solarWindSpeed} km/s</strong>
-          </div>
-        </div>
 
-        {/* Selected Pin Callout */}
-        <div
-          style={{
-            position: 'absolute',
-            top: '12px',
-            right: '12px',
-            background: 'rgba(10, 13, 24, 0.92)',
-            border: `1px solid ${isStationActive ? 'var(--color-success-bright)' : 'var(--color-hairline)'}`,
-            padding: '8px 14px',
-            fontFamily: 'var(--font-mono)',
-            fontSize: '12px',
-            color: 'var(--color-ink)',
-            zIndex: 10,
-            maxWidth: '240px',
-          }}
-        >
-          <div style={{ color: 'var(--color-mute)', fontSize: '10px' }}>TARGET STATION:</div>
-          <div style={{ fontWeight: 700, color: 'var(--color-accent-teal)' }}>{selectedStation.name}</div>
-          <div style={{ fontSize: '11px', marginTop: '2px', color: isStationActive ? '#34D399' : '#CBD5E1' }}>
-            {isStationActive ? '✨ Aurora Visible Overhead' : `Requires Kp ≥ ${selectedStation.minKp}`}
+          {/* Selected Pin Callout */}
+          <div
+            style={{
+              background: 'rgba(10, 13, 24, 0.92)',
+              border: `1px solid ${isStationActive ? 'var(--color-success-bright)' : 'var(--color-hairline)'}`,
+              padding: '8px 14px',
+              fontFamily: 'var(--font-mono)',
+              fontSize: '12px',
+              color: COLOR_TOKENS.white.hexStr,
+              maxWidth: '240px',
+            }}
+          >
+            <div style={{ color: COLOR_TOKENS.mute.hexStr, fontSize: '10px' }}>TARGET STATION:</div>
+            <div style={{ fontWeight: 700, color: COLOR_TOKENS.accentTeal.hexStr }}>{selectedStation.name}</div>
+            <div style={{ fontSize: '11px', marginTop: '2px', color: isStationActive ? COLOR_TOKENS.emeraldBright.hexStr : COLOR_TOKENS.ash.hexStr }}>
+              {isStationActive ? '✨ Aurora Visible Overhead' : `Requires Kp ≥ ${selectedStation.minKp}`}
+            </div>
           </div>
         </div>
 
@@ -953,15 +976,17 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
             bottom: '10px',
             left: '50%',
             transform: 'translateX(-50%)',
+            width: 'max-content',
+            maxWidth: 'calc(100% - 24px)',
             background: 'rgba(10, 13, 24, 0.85)',
             border: '1px solid var(--color-hairline-soft)',
             padding: '4px 14px',
             borderRadius: 'var(--radius-lg)',
             fontSize: '11px',
             fontFamily: 'var(--font-mono)',
-            color: 'var(--color-mute)',
+            color: COLOR_TOKENS.mute.hexStr,
             pointerEvents: 'none',
-            whiteSpace: 'nowrap',
+            textAlign: 'center',
           }}
         >
           👆 Click 3D pins on Earth to inspect stations • Drag to freely orbit in 3D
@@ -1043,7 +1068,7 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
             </div>
             <div>
               <span style={{ fontSize: '11px', color: 'var(--color-mute)', textTransform: 'uppercase' }}>Current Atmospheric Status</span>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '13px', color: isStationActive ? '#34D399' : '#CBD5E1', fontWeight: 600 }}>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '13px', color: isStationActive ? COLOR_TOKENS.successBright.css : 'var(--color-mute)', fontWeight: 600 }}>
                 {isStationActive ? '✅ Active Auroral Window' : '⏳ Sub-Threshold Geomagnetism'}
               </div>
             </div>

@@ -1,3 +1,5 @@
+import { COLOR_TOKENS } from './colorTokens.js';
+
 /**
  * Snapshot Export Utility (§14)
  * Renders telemetry entry onto an off-screen HTML5 canvas and triggers PNG download
@@ -9,21 +11,21 @@ export function exportSnapshotAsImage(entry) {
   const ctx = canvas.getContext('2d');
 
   // Background — Deep Navy Void
-  ctx.fillStyle = '#0B0E1A';
+  ctx.fillStyle = COLOR_TOKENS.exportBg.hexStr;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   // Outer Brass Border
-  ctx.strokeStyle = '#C9A227';
+  ctx.strokeStyle = COLOR_TOKENS.brassGold.hexStr;
   ctx.lineWidth = 4;
   ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
 
   // Header Title
-  ctx.fillStyle = '#C9A227';
+  ctx.fillStyle = COLOR_TOKENS.brassGold.hexStr;
   ctx.font = '700 28px Space Grotesk';
   ctx.fillText('ORBITX — TELEMETRY SNAPSHOT', 50, 70);
 
   // Timestamp & Location
-  ctx.fillStyle = '#A9A38F';
+  ctx.fillStyle = COLOR_TOKENS.parchmentMute.hexStr;
   ctx.font = '16px IBM Plex Mono';
   ctx.fillText(`Timestamp: ${new Date(entry.timestamp).toLocaleString()}`, 50, 105);
   ctx.fillText(`Station: ${entry.location || 'New Delhi Observatory'}`, 50, 130);
@@ -56,20 +58,20 @@ export function exportSnapshotAsImage(entry) {
     const curY = y + row * 60;
 
     // Card Box Fill
-    ctx.fillStyle = '#141A2E';
+    ctx.fillStyle = COLOR_TOKENS.exportCard.hexStr;
     ctx.fillRect(x, curY, 330, 48);
     ctx.strokeStyle = 'rgba(201, 162, 39, 0.2)';
     ctx.strokeRect(x, curY, 330, 48);
 
     // Text Fill
-    ctx.fillStyle = '#ECE6D6';
+    ctx.fillStyle = COLOR_TOKENS.parchmentLight.hexStr;
     ctx.fillText(text, x + 15, curY + 30);
   });
 
   // Footer Tag
-  ctx.fillStyle = '#5FBFA9';
+  ctx.fillStyle = COLOR_TOKENS.tealSoft.hexStr;
   ctx.font = '14px Space Grotesk';
-  ctx.fillText('SYSTEM OK • BECSE Front End Engineering II', 50, canvas.height - 40);
+  ctx.fillText('SYSTEM OK • OrbitX Planetary Observatory', 50, canvas.height - 40);
 
   // Trigger Image Download
   const link = document.createElement('a');

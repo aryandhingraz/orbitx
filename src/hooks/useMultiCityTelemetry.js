@@ -1,14 +1,19 @@
 import { useState, useEffect } from 'react';
 import { celsiusToFahrenheit, kmhToMph } from '../utils/unitConversion.js';
 import { useSettings } from '../context/SettingsContext.jsx';
+import { fetchWithRetry } from '../utils/fetchWithRetry.js';
 
 export function useMultiCityTelemetry(cities = []) {
   const { units } = useSettings();
   const [telemetryMap, setTelemetryMap] = useState({});
 
   useEffect(() => {
-    if (!cities || cities.length === 0) return;
+    if (!cities || cities.length === 0) {
+      setTelemetryMap({});
+      return;
+    }
     let cancelled = false;
+    const controller = new AbortController();
 
     async function fetchCityData(city) {
       const { latitude: lat, longitude: lon, id } = city;
@@ -16,16 +21,16 @@ export function useMultiCityTelemetry(cities = []) {
         const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code,surface_pressure&timezone=auto`;
         const aqiUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi&forecast_days=1`;
 
-        const [wRes, aRes] = await Promise.all([
-          fetch(weatherUrl),
-          fetch(aqiUrl),
+        const [wResult, aResult] = await Promise.allSettled([
+          fetchWithRetry(weatherUrl, { signal: controller.signal }, 2, 500, `Compare Weather (${city.name})`),
+          fetchWithRetry(aqiUrl, { signal: controller.signal }, 2, 500, `Compare AQI (${city.name})`),
         ]);
 
         let weatherData = null;
         let aqiData = null;
 
-        if (wRes.ok) {
-          const wJson = await wRes.json();
+        if (wResult.status === 'fulfilled' && wResult.value?.ok) {
+          const wJson = await wResult.value.json();
           const currentTempC = wJson.current.temperature_2m;
           const currentWindKmh = wJson.current.wind_speed_10m;
           weatherData = {
@@ -37,10 +42,10 @@ export function useMultiCityTelemetry(cities = []) {
           };
         }
 
-        if (aRes.ok) {
-          const aJson = await aRes.json();
+        if (aResult.status === 'fulfilled' && aResult.value?.ok) {
+          const aJson = await aResult.value.json();
           const usAqi = aJson.current.us_aqi ?? 25;
-          let category = 'Good AQI';
+          let category = 'GOOD AQI';
           let statusColor = 'var(--color-success-bright)';
 
           if (usAqi > 50 && usAqi <= 100) {
@@ -52,9 +57,6 @@ export function useMultiCityTelemetry(cities = []) {
           } else if (usAqi > 150) {
             category = 'UNHEALTHY AQI';
             statusColor = 'var(--color-sale)';
-          } else {
-            category = 'GOOD AQI';
-            statusColor = 'var(--color-success-bright)';
           }
 
           aqiData = {
@@ -84,6 +86,7 @@ export function useMultiCityTelemetry(cities = []) {
     fetchAll();
     return () => {
       cancelled = true;
+      controller.abort();
     };
   }, [cities, units]);
 

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { addCity, removeCity } from '../store/compareCitiesSlice.js';
 import { showToast } from '../store/uiSlice.js';
@@ -41,25 +41,28 @@ export function Compare() {
     dispatch(showToast({ message: `${target?.name || 'City'} removed from comparison.`, type: 'info' }));
   }
 
-  const radarData = cities.map((c) => {
-    const t = multiTelemetry[c.id];
-    const temp = t?.weather?.temperature ?? 15;
-    const aqi = t?.airQuality?.aqi ?? 25;
-    const wind = t?.weather?.windSpeed ?? 12;
-    const press = t?.weather?.pressure ?? 1013;
-    const hum = t?.weather?.humidity ?? 65;
+  // Memoized so city-search keystrokes and Gauge/Table view toggles don't re-normalize telemetry or redraw the HiDPI radar canvas
+  const radarData = useMemo(() => {
+    return cities.map((c) => {
+      const t = multiTelemetry[c.id];
+      const temp = t?.weather?.temperature ?? 15;
+      const aqi = t?.airQuality?.aqi ?? 25;
+      const wind = t?.weather?.windSpeed ?? 12;
+      const press = t?.weather?.pressure ?? 1013;
+      const hum = t?.weather?.humidity ?? 65;
 
-    const tempNorm = Math.max(0.1, Math.min(1.0, (temp + 10) / 50));
-    const aqiNorm = Math.max(0.1, Math.min(1.0, 1.0 - (aqi / 200)));
-    const windNorm = Math.max(0.1, Math.min(1.0, wind / 60));
-    const pressNorm = Math.max(0.1, Math.min(1.0, (press - 980) / 60));
-    const humNorm = Math.max(0.1, Math.min(1.0, hum / 100));
+      const tempNorm = Math.max(0.1, Math.min(1.0, (temp + 10) / 50));
+      const aqiNorm = Math.max(0.1, Math.min(1.0, 1.0 - (aqi / 200)));
+      const windNorm = Math.max(0.1, Math.min(1.0, wind / 60));
+      const pressNorm = Math.max(0.1, Math.min(1.0, (press - 980) / 60));
+      const humNorm = Math.max(0.1, Math.min(1.0, hum / 100));
 
-    return {
-      name: c.name,
-      normalizedValues: [tempNorm, aqiNorm, windNorm, pressNorm, humNorm],
-    };
-  });
+      return {
+        name: c.name,
+        normalizedValues: [tempNorm, aqiNorm, windNorm, pressNorm, humNorm],
+      };
+    });
+  }, [cities, multiTelemetry]);
 
   // Radar Legend Items mapped 1:1 to compared cities (§2.2 Item 4)
   const radarLegendItems = cities.map((c, idx) => ({
@@ -206,9 +209,13 @@ export function Compare() {
             </thead>
             <tbody>
               {cities.map((city) => {
-                const aqiInfo = multiTelemetry[city.id]?.airQuality;
-                const statusCategory = aqiInfo?.category || 'GOOD AQI';
-                const statusColor = aqiInfo?.statusColor || 'var(--color-success-bright)';
+                const cityTelemetry = multiTelemetry[city.id];
+                const aqiInfo = cityTelemetry?.airQuality;
+                const weatherInfo = cityTelemetry?.weather;
+                const statusCategory = aqiInfo
+                  ? `${aqiInfo.aqi} AQI — ${aqiInfo.category}`
+                  : 'LOADING...';
+                const statusColor = aqiInfo?.statusColor || 'var(--color-mute)';
 
                 return (
                   <tr key={city.id}>
@@ -219,6 +226,11 @@ export function Compare() {
                       <span className="badge-promo" style={{ color: statusColor, borderColor: statusColor }}>
                         {statusCategory}
                       </span>
+                      {weatherInfo?.temperature != null && (
+                        <span style={{ marginLeft: '8px', fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)', fontFamily: 'var(--font-mono)' }}>
+                          {Math.round(weatherInfo.temperature)}°
+                        </span>
+                      )}
                     </td>
                     <td>
                       <button

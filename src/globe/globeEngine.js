@@ -37,9 +37,9 @@ function createProceduralEarthTexture() {
   const ctx = canvas.getContext('2d');
 
   const oceanGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-  oceanGrad.addColorStop(0, '#0a101f');
-  oceanGrad.addColorStop(0.5, '#0f172a');
-  oceanGrad.addColorStop(1, '#080d19');
+  oceanGrad.addColorStop(0, COLOR_TOKENS.globeOceanTop.hexStr);
+  oceanGrad.addColorStop(0.5, COLOR_TOKENS.globeOceanMid.hexStr);
+  oceanGrad.addColorStop(1, COLOR_TOKENS.globeOceanDark.hexStr);
   ctx.fillStyle = oceanGrad;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -74,7 +74,7 @@ function createProceduralEarthTexture() {
   ctx.lineTo(canvas.width / 2, canvas.height);
   ctx.stroke();
 
-  ctx.fillStyle = '#1c2842';
+  ctx.fillStyle = COLOR_TOKENS.landmassFill.hexStr;
   ctx.strokeStyle = COLOR_TOKENS.accentTeal.hexStr;
   ctx.lineWidth = 3;
 
@@ -156,8 +156,8 @@ export function initGlobeEngine(container, activeLayer = 'overview', telemetryDa
     tooltipEl.style.position = 'absolute';
     tooltipEl.style.pointerEvents = 'none';
     tooltipEl.style.display = 'none';
-    tooltipEl.style.background = 'var(--color-ink)';
-    tooltipEl.style.color = '#FFFFFF';
+    tooltipEl.style.background = COLOR_TOKENS.canvasDeep.hexStr;
+    tooltipEl.style.color = COLOR_TOKENS.white.hexStr;
     tooltipEl.style.padding = '4px 8px';
     tooltipEl.style.fontSize = '12px';
     tooltipEl.style.fontFamily = 'var(--font-mono)';
@@ -166,6 +166,18 @@ export function initGlobeEngine(container, activeLayer = 'overview', telemetryDa
     tooltipEl.style.whiteSpace = 'nowrap';
     container.style.position = 'relative';
     container.appendChild(tooltipEl);
+  }
+
+  // Cache projected 3D coordinates by lat/lon/radius so marker updates reuse trigonometric Vector3 results
+  const markerCoordCache = new Map();
+  function getCachedMarkerPos(lat, lon, radius) {
+    const key = `${lat}:${lon}:${radius}`;
+    let vec = markerCoordCache.get(key);
+    if (!vec) {
+      vec = latLonToVector3(lat, lon, radius);
+      markerCoordCache.set(key, vec);
+    }
+    return vec;
   }
 
   function renderLayerMarkers(layer, data) {
@@ -189,7 +201,7 @@ export function initGlobeEngine(container, activeLayer = 'overview', telemetryDa
         const geo = new THREE.SphereGeometry(radius, 16, 16);
         const mat = new THREE.MeshBasicMaterial({ color: colorHex });
         const pin = new THREE.Mesh(geo, mat);
-        pin.position.copy(latLonToVector3(q.lat, q.lon, 1.02));
+        pin.position.copy(getCachedMarkerPos(q.lat, q.lon, 1.02));
         pin.userData = {
           kind: 'seismic',
           name: q.place || 'Seismic Event',
@@ -214,7 +226,7 @@ export function initGlobeEngine(container, activeLayer = 'overview', telemetryDa
         const geo = new THREE.SphereGeometry(0.028, 16, 16);
         const mat = new THREE.MeshBasicMaterial({ color: c.statusObj?.threeHex || COLOR_TOKENS.success.threeHex });
         const pin = new THREE.Mesh(geo, mat);
-        pin.position.copy(latLonToVector3(c.lat, c.lon, 1.02));
+        pin.position.copy(getCachedMarkerPos(c.lat, c.lon, 1.02));
         pin.userData = {
           kind: 'aqi',
           name: c.name,
@@ -222,7 +234,7 @@ export function initGlobeEngine(container, activeLayer = 'overview', telemetryDa
           lon: c.lon,
           aqi: c.aqi,
           category: c.category,
-          status: c.statusObj?.hexStr || '#1EAA52',
+          status: c.statusObj?.hexStr || COLOR_TOKENS.success.hexStr,
         };
         layerGroup.add(pin);
       });
@@ -236,7 +248,7 @@ export function initGlobeEngine(container, activeLayer = 'overview', telemetryDa
       const issGeo = new THREE.OctahedronGeometry(0.04, 0);
       const issMat = new THREE.MeshBasicMaterial({ color: COLOR_TOKENS.accentTeal.threeHex });
       const issPin = new THREE.Mesh(issGeo, issMat);
-      issPin.position.copy(latLonToVector3(issLat, issLon, 1.05));
+      issPin.position.copy(getCachedMarkerPos(issLat, issLon, 1.05));
       issPin.userData = {
         kind: 'satellite',
         name: 'ISS Space Station (ZARYA-25544)',
@@ -249,18 +261,18 @@ export function initGlobeEngine(container, activeLayer = 'overview', telemetryDa
       layerGroup.add(issPin);
     } else if (layer === 'weather') {
       const cityList = data?.citySnapshots?.length ? data.citySnapshots : [
-        { name: 'New Delhi', lat: 28.61, lon: 77.21, temp: 26, windSpeed: 10, pressure: 1012, statusObj: COLOR_TOKENS.success },
-        { name: 'Mumbai', lat: 19.08, lon: 72.88, temp: 29, windSpeed: 14, pressure: 1011, statusObj: COLOR_TOKENS.success },
-        { name: 'Bengaluru', lat: 12.97, lon: 77.59, temp: 22, windSpeed: 11, pressure: 1014, statusObj: COLOR_TOKENS.success },
-        { name: 'London', lat: 51.5, lon: -0.1, temp: 18, windSpeed: 12, pressure: 1013, statusObj: COLOR_TOKENS.success },
-        { name: 'Tokyo', lat: 35.68, lon: 139.65, temp: 20, windSpeed: 13, pressure: 1015, statusObj: COLOR_TOKENS.success },
-        { name: 'New York', lat: 40.7, lon: -74.0, temp: 24, windSpeed: 15, pressure: 1016, statusObj: COLOR_TOKENS.info },
+        { name: 'New Delhi', lat: 28.61, lon: 77.21, temp: 26, windSpeed: 10, humidity: 58, pressure: 1012, statusObj: COLOR_TOKENS.success },
+        { name: 'Mumbai', lat: 19.08, lon: 72.88, temp: 29, windSpeed: 14, humidity: 74, pressure: 1011, statusObj: COLOR_TOKENS.success },
+        { name: 'Bengaluru', lat: 12.97, lon: 77.59, temp: 22, windSpeed: 11, humidity: 62, pressure: 1014, statusObj: COLOR_TOKENS.success },
+        { name: 'London', lat: 51.5, lon: -0.1, temp: 18, windSpeed: 12, humidity: 70, pressure: 1013, statusObj: COLOR_TOKENS.success },
+        { name: 'Tokyo', lat: 35.68, lon: 139.65, temp: 20, windSpeed: 13, humidity: 64, pressure: 1015, statusObj: COLOR_TOKENS.success },
+        { name: 'New York', lat: 40.7, lon: -74.0, temp: 24, windSpeed: 15, humidity: 60, pressure: 1016, statusObj: COLOR_TOKENS.info },
       ];
       cityList.forEach((c) => {
         const geo = new THREE.SphereGeometry(0.025, 16, 16);
         const mat = new THREE.MeshBasicMaterial({ color: c.statusObj?.threeHex || COLOR_TOKENS.success.threeHex });
         const pin = new THREE.Mesh(geo, mat);
-        pin.position.copy(latLonToVector3(c.lat, c.lon, 1.02));
+        pin.position.copy(getCachedMarkerPos(c.lat, c.lon, 1.02));
         pin.userData = {
           kind: 'weather',
           name: c.name,
@@ -268,8 +280,9 @@ export function initGlobeEngine(container, activeLayer = 'overview', telemetryDa
           lon: c.lon,
           temp: c.temp,
           wind: c.windSpeed,
+          humidity: c.humidity ?? 60,
           pressure: c.pressure,
-          status: c.statusObj?.hexStr || '#1EAA52',
+          status: c.statusObj?.hexStr || COLOR_TOKENS.success.hexStr,
         };
         layerGroup.add(pin);
       });
@@ -292,7 +305,7 @@ export function initGlobeEngine(container, activeLayer = 'overview', telemetryDa
       const pinMat = new THREE.MeshBasicMaterial({ color: COLOR_TOKENS.accentTeal.threeHex });
       defaultCities.forEach((c) => {
         const pin = new THREE.Mesh(pinGeo, pinMat);
-        pin.position.copy(latLonToVector3(c.lat, c.lon, 1.01));
+        pin.position.copy(getCachedMarkerPos(c.lat, c.lon, 1.01));
         pin.userData = {
           kind: 'overview',
           name: c.name,
@@ -347,7 +360,7 @@ export function initGlobeEngine(container, activeLayer = 'overview', telemetryDa
   const atmosphere = new THREE.Mesh(atmosphereGeo, atmosphereMat);
   scene.add(atmosphere);
 
-  const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+  const ambientLight = new THREE.AmbientLight(COLOR_TOKENS.white.threeHex, 0.7);
   scene.add(ambientLight);
 
   const dirLight = new THREE.DirectionalLight(COLOR_TOKENS.accentTeal.threeHex, 1.25);
@@ -503,6 +516,19 @@ export function initGlobeEngine(container, activeLayer = 'overview', telemetryDa
       if (tooltipEl && tooltipEl.parentNode) {
         tooltipEl.parentNode.removeChild(tooltipEl);
       }
+
+      while (layerGroup.children.length > 0) {
+        const child = layerGroup.children[0];
+        layerGroup.remove(child);
+        if (child.geometry) child.geometry.dispose();
+        if (child.material) child.material.dispose();
+      }
+      markerCoordCache.clear();
+
+      issTrail.geometry.dispose();
+      issTrail.material.dispose();
+      polarTrail.geometry.dispose();
+      polarTrail.material.dispose();
 
       geometry.dispose();
       material.dispose();

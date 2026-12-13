@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Globe } from '../globe/Globe.jsx';
 import { OrbitRing } from '../components/OrbitRing.jsx';
@@ -17,7 +17,7 @@ import { useSunAndMoon } from '../hooks/useSunAndMoon.js';
 import { useWorldClocks } from '../hooks/useWorldClocks.js';
 import { useGlobalCitySnapshot } from '../hooks/useGlobalCitySnapshot.js';
 import { useSettings } from '../context/SettingsContext.jsx';
-import { formatTemperature, formatCoordinate, formatCurrency } from '../utils/formatters.js';
+import { formatTemperature, formatWindSpeed, formatCoordinate, formatCurrency } from '../utils/formatters.js';
 
 const VISITED_KEY = 'orbitx-visited';
 
@@ -86,7 +86,8 @@ export function Home() {
     setClickedCoord(null);
   }
 
-  function handleGlobeMarkerSelect(userData) {
+  // Stabilized with useCallback so 1Hz worldClocks ticks in Home don't invalidate memoized <Globe /> props
+  const handleGlobeMarkerSelect = useCallback((userData) => {
     if (!userData) return;
     if (userData.kind === 'overview') {
       const slug = userData.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -98,14 +99,14 @@ export function Home() {
     setActivePanelRing(null);
     setClickedCoord(null);
     setSelectedGlobeMarker(userData);
-  }
+  }, [navigate]);
 
   // 3D Globe Surface Point/Region Click Handler (§3)
-  function handleGlobeSurfaceSelect({ region, lat, lon }) {
+  const handleGlobeSurfaceSelect = useCallback(({ region, lat, lon }) => {
     setActivePanelRing(null);
     setSelectedGlobeMarker(null);
     setClickedCoord({ region, lat, lon });
-  }
+  }, []);
 
   function handleClosePanel() {
     setActivePanelRing(null);
@@ -359,7 +360,7 @@ export function Home() {
                 </span>
               )}
               <span style={{ fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)' }}>
-                Wind: {coordWeather.data?.windSpeed ?? 12} km/h • Humidity: {coordWeather.data?.humidity ?? 65}% • Pressure: {coordWeather.data?.pressure ?? 1013} hPa
+                Wind: {formatWindSpeed(coordWeather.data?.windSpeed ?? 12, units)} • Humidity: {coordWeather.data?.humidity ?? 65}% • Pressure: {coordWeather.data?.pressure ?? 1013} hPa
               </span>
             </div>
 
@@ -368,7 +369,17 @@ export function Home() {
               {coordAQI.isLoading ? (
                 <SkeletonPulse width="100%" height="40px" />
               ) : (
-                <span className="instrument-gauge__value" style={{ color: coordAQI.data?.statusColor || 'var(--color-success-bright)' }}>
+                <span
+                  className="instrument-gauge__value"
+                  style={{
+                    color:
+                      coordAQI.data?.statusColor === 'alert'
+                        ? 'var(--color-sale)'
+                        : coordAQI.data?.statusColor === 'warning'
+                        ? 'var(--color-info)'
+                        : 'var(--color-success-bright)',
+                  }}
+                >
                   {coordAQI.data?.aqi ?? 30} AQI ({coordAQI.data?.category || 'Good'})
                 </span>
               )}
@@ -441,9 +452,9 @@ export function Home() {
                 </div>
                 <div className="data-widget-card">
                   <span className="instrument-gauge__label">Temperature & Atmosphere</span>
-                  <span className="instrument-gauge__value">{selectedGlobeMarker.temp}°</span>
+                  <span className="instrument-gauge__value">{formatTemperature(selectedGlobeMarker.temp, units)}</span>
                   <span style={{ fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)' }}>
-                    Wind: {selectedGlobeMarker.wind} km/h • Humidity: {selectedGlobeMarker.humidity}% • Pressure: {selectedGlobeMarker.pressure} hPa
+                    Wind: {formatWindSpeed(selectedGlobeMarker.wind, units)} • Humidity: {selectedGlobeMarker.humidity ?? 60}% • Pressure: {selectedGlobeMarker.pressure} hPa
                   </span>
                 </div>
               </>

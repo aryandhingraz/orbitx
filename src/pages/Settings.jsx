@@ -4,6 +4,7 @@ import { showToast } from '../store/uiSlice.js';
 import { useSettings } from '../context/SettingsContext.jsx';
 import { ValidatedField } from '../components/ValidatedField.jsx';
 import { PRIVACY_LOCK_KEY, SESSION_UNLOCK_KEY } from '../components/ProtectedRoute.jsx';
+import { COLOR_TOKENS } from '../utils/colorTokens.js';
 import '../styles/components/settings.css';
 
 export function Settings() {
@@ -275,13 +276,21 @@ export function Settings() {
           </button>
           {openSections.shortcuts && (
             <div className="pdp-disclosure-body">
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '8px', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-caption-sm)' }}>
-                <div><code>Cmd+K / Ctrl+K</code> - Command Palette</div>
-                <div><code>0 or H</code> - Return to Home page (OrbitX logo)</div>
-                <div><code>1 - 9</code> - Jump between routed pages</div>
-                <div><code>Esc</code> - Close active drawers</div>
-                <div><code>/</code> - Focus search pill input</div>
-                <div><code>?</code> - Toggle keybindings</div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '8px', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-caption-sm)' }}>
+                <div><code>Cmd+K / Ctrl+K</code> — Command Palette</div>
+                <div><code>0 or H</code> — Home (Observatory)</div>
+                <div><code>1</code> — Explore Analytics</div>
+                <div><code>2</code> — City Comparator</div>
+                <div><code>3</code> — Satellites (ISS)</div>
+                <div><code>4</code> — Alerts Center</div>
+                <div><code>5</code> — Space Weather &amp; Aurora</div>
+                <div><code>6</code> — Earth Watch</div>
+                <div><code>7</code> — Personal Journal</div>
+                <div><code>8</code> — Settings</div>
+                <div><code>9</code> — About OrbitX</div>
+                <div><code>Esc</code> — Close drawers / panels</div>
+                <div><code>/</code> — Focus search pill input</div>
+                <div><code>?</code> — Toggle keybindings</div>
               </div>
             </div>
           )}
@@ -371,10 +380,10 @@ export function Settings() {
                 className="btn-secondary"
                 style={{
                   width: 'fit-content',
-                  color: confirmReset ? '#FFFFFF' : 'var(--color-sale)',
+                  color: confirmReset ? COLOR_TOKENS.white.css : 'var(--color-sale)',
                   backgroundColor: confirmReset ? 'var(--color-sale)' : 'transparent',
                   borderColor: 'var(--color-sale)',
-                  transition: 'all 150ms ease',
+                  transition: 'all var(--transition-fast)',
                 }}
                 onClick={() => {
                   if (!confirmReset) {

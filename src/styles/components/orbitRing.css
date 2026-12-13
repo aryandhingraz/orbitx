@@ -11,6 +11,11 @@
   justify-content: center;
 }
 
+.orbit-ring-container {
+  pointer-events: none;
+  z-index: 4;
+}
+
 .orbit-ring-svg {
   position: absolute;
   inset: 0;
@@ -35,6 +40,7 @@
 .orbit-ring-group {
   transform-origin: center;
   transition: transform 0.5s ease-out;
+  pointer-events: none;
 }
 
 .orbit-ring-group--outer {

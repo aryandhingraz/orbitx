@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import { useNaturalEvents } from '../hooks/useNaturalEvents.js';
 import { useQuakes } from '../hooks/useQuakes.js';
 import { useGeolocation } from '../hooks/useGeolocation.js';
@@ -46,13 +46,16 @@ export function EarthWatch() {
   const eventsList = naturalEvents.data?.events || [];
   const quakesList = quakes.data?.quakes || [];
 
-  const filteredEvents = eventsList.filter((e) => {
-    if (activeCategory === 'All') return true;
-    if (activeCategory === 'Wildfires') return e.category.toLowerCase().includes('fire');
-    if (activeCategory === 'Storms') return e.category.toLowerCase().includes('storm');
-    if (activeCategory === 'Volcanoes') return e.category.toLowerCase().includes('volcano');
-    return true;
-  });
+  // Memoized so advancing infinite-scroll pagination (visibleCount) or opening precautions doesn't re-filter all EONET events
+  const filteredEvents = useMemo(() => {
+    return eventsList.filter((e) => {
+      if (activeCategory === 'All') return true;
+      if (activeCategory === 'Wildfires') return e.category.toLowerCase().includes('fire');
+      if (activeCategory === 'Storms') return e.category.toLowerCase().includes('storm');
+      if (activeCategory === 'Volcanoes') return e.category.toLowerCase().includes('volcano');
+      return true;
+    });
+  }, [eventsList, activeCategory]);
 
   // Reset pagination on category change (Lectures 67-72 Pagination / Infinite Scroll)
   useEffect(() => {
@@ -214,7 +217,9 @@ export function EarthWatch() {
               {formatTemperature(weather.data?.temperature, units)}
             </div>
             <p style={{ fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)', marginTop: '4px' }}>
-              {weather.data?.daily?.length ? `High ${weather.data.daily[0].maxTemp}° / Low ${weather.data.daily[0].minTemp}°` : 'Nominal atmospheric profile'}
+              {weather.data?.daily?.length
+                ? `High ${weather.data.daily[0].maxTemp}°${units === 'imperial' ? 'F' : 'C'} / Low ${weather.data.daily[0].minTemp}°${units === 'imperial' ? 'F' : 'C'}`
+                : 'Nominal atmospheric profile'}
             </p>
           </div>
 

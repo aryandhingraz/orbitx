@@ -61,7 +61,7 @@ export function SeismicScatterChart({ quakes = [] }) {
       const radius = isSelected ? Math.max(8, mag * 3.5) : Math.max(4, mag * 2.5);
       const color = mag >= 5.0 ? COLOR_TOKENS.sale.hexStr : mag >= 3.5 ? COLOR_TOKENS.info.hexStr : COLOR_TOKENS.success.hexStr;
 
-      ctx.fillStyle = isSelected ? '#FFFFFF' : color;
+      ctx.fillStyle = isSelected ? COLOR_TOKENS.white.hexStr : color;
       ctx.beginPath();
       ctx.arc(x, y, radius, 0, Math.PI * 2);
       ctx.fill();
@@ -103,19 +103,19 @@ export function SeismicScatterChart({ quakes = [] }) {
       }
 
       ctx.fillStyle = 'rgba(10, 13, 24, 0.96)';
-      ctx.strokeStyle = '#EF4444';
+      ctx.strokeStyle = COLOR_TOKENS.alertRed.hexStr;
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.roundRect(boxX, boxY, boxW, boxH, 8);
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = '#FCA5A5';
+      ctx.fillStyle = COLOR_TOKENS.coralSoft.hexStr;
       ctx.font = '700 20px Space Grotesk, sans-serif';
       ctx.textAlign = 'left';
       ctx.fillText(magStr, boxX + 18, boxY + 28);
 
-      ctx.fillStyle = '#FFFFFF';
+      ctx.fillStyle = COLOR_TOKENS.white.hexStr;
       ctx.font = '600 18px IBM Plex Mono, monospace';
       ctx.fillText(placeStr, boxX + 18, boxY + 56);
       ctx.fillText(depthStr, boxX + 18, boxY + 82);
@@ -170,7 +170,7 @@ export function SeismicScatterChart({ quakes = [] }) {
         </div>
         {activeQuake && (
           <span className="chart-tracking-pill">
-            <span className="chart-tracking-dot" style={{ backgroundColor: '#EF4444' }}></span>
+            <span className="chart-tracking-dot" style={{ backgroundColor: COLOR_TOKENS.alertRed.hexStr }}></span>
             TRACKING: M {activeQuake.mag} • {activeQuake.place}
           </span>
         )}

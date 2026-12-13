@@ -17,7 +17,7 @@ export function OrbitRing({
   return (
     <div className="orbit-ring-container" style={{ position: 'absolute', inset: 0 }}>
       {/* SVG Ring Track */}
-      <svg className="orbit-ring-svg" viewBox="0 0 100 100">
+      <svg className="orbit-ring-svg" viewBox="0 0 100 100" aria-hidden="true">
         <circle
           cx="50"
           cy="50"

@@ -95,7 +95,7 @@ export function AqiTrendChart({ hourlyAqi = [] }) {
       ctx.stroke();
       ctx.setLineDash([]);
 
-      ctx.fillStyle = '#FFFFFF';
+      ctx.fillStyle = COLOR_TOKENS.white.hexStr;
       ctx.beginPath();
       ctx.arc(x, y, 9, 0, Math.PI * 2);
       ctx.fill();
@@ -105,13 +105,13 @@ export function AqiTrendChart({ hourlyAqi = [] }) {
       ctx.fill();
 
       let categoryStr = 'Good';
-      let catColor = '#34D399'; // Bright emerald
+      let catColor = COLOR_TOKENS.emeraldBright.hexStr;
       if (aqiVal > 50 && aqiVal <= 100) {
         categoryStr = 'Moderate';
-        catColor = '#FBBF24'; // Bright amber
+        catColor = COLOR_TOKENS.amber.hexStr;
       } else if (aqiVal > 100) {
         categoryStr = 'Unhealthy';
-        catColor = '#F87171'; // Bright red
+        catColor = COLOR_TOKENS.coralRed.hexStr;
       }
 
       const timeStr = `Time: ${activeIndex.toString().padStart(2, '0')}:00`;
@@ -137,14 +137,14 @@ export function AqiTrendChart({ hourlyAqi = [] }) {
       }
 
       ctx.fillStyle = 'rgba(10, 13, 24, 0.96)';
-      ctx.strokeStyle = '#2DD4BF';
+      ctx.strokeStyle = COLOR_TOKENS.accentTeal.hexStr;
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.roundRect(boxX, boxY, boxW, boxH, 8);
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = '#F8FAFC';
+      ctx.fillStyle = COLOR_TOKENS.slateInk.hexStr;
       ctx.font = '700 20px Space Grotesk, sans-serif';
       ctx.textAlign = 'left';
       ctx.fillText(timeStr, boxX + 18, boxY + 30);

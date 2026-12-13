@@ -87,11 +87,11 @@ export function SpaceWeatherTrendChart({ kHistory = [] }) {
         const isHovered = activeIndex === i;
 
         // Color based on NOAA SWPC scale
-        let barColor = COLOR_TOKENS.successBright?.hexStr || '#1EAA52';
+        let barColor = COLOR_TOKENS.successBright.hexStr;
         if (item.kp >= 5) {
-          barColor = COLOR_TOKENS.sale.hexStr || '#D30005';
+          barColor = COLOR_TOKENS.sale.hexStr;
         } else if (item.kp >= 4) {
-          barColor = COLOR_TOKENS.info.hexStr || '#3B82F6';
+          barColor = COLOR_TOKENS.infoDeep.hexStr;
         }
 
         ctx.fillStyle = barColor;
@@ -101,13 +101,13 @@ export function SpaceWeatherTrendChart({ kHistory = [] }) {
 
         // Highlight stroke on active bar
         if (isHovered) {
-          ctx.strokeStyle = '#FFFFFF';
+          ctx.strokeStyle = COLOR_TOKENS.white.hexStr;
           ctx.lineWidth = 2.5;
           ctx.stroke();
         }
 
         // Value text above bar
-        ctx.fillStyle = isHovered ? '#FFFFFF' : '#CBD5E1';
+        ctx.fillStyle = isHovered ? COLOR_TOKENS.white.hexStr : COLOR_TOKENS.ash.hexStr;
         ctx.font = isHovered ? '700 16px IBM Plex Mono, monospace' : '600 15px IBM Plex Mono, monospace';
         ctx.textAlign = 'center';
         ctx.fillText(`${item.kp}`, x, y - 8);
@@ -135,13 +135,13 @@ export function SpaceWeatherTrendChart({ kHistory = [] }) {
 
         // Status description
         let statusStr = 'Quiet / Nominal';
-        let statusColor = '#34D399';
+        let statusColor = COLOR_TOKENS.emeraldBright.hexStr;
         if (activeItem.kp >= 5) {
           statusStr = 'Geomagnetic Storm Alert';
-          statusColor = '#F87171';
+          statusColor = COLOR_TOKENS.coralRed.hexStr;
         } else if (activeItem.kp >= 4) {
           statusStr = 'Unsettled / Active';
-          statusColor = '#60A5FA';
+          statusColor = COLOR_TOKENS.info.hexStr;
         }
 
         const timeStr = `Time: ${activeItem.timeFull || activeItem.time}`;
@@ -177,7 +177,7 @@ export function SpaceWeatherTrendChart({ kHistory = [] }) {
         ctx.fill();
         ctx.stroke();
 
-        ctx.fillStyle = '#F8FAFC';
+        ctx.fillStyle = COLOR_TOKENS.slateInk.hexStr;
         ctx.font = '700 18px Space Grotesk, sans-serif';
         ctx.textAlign = 'left';
         ctx.fillText(timeStr, boxX + 16, boxY + 28);
@@ -186,7 +186,7 @@ export function SpaceWeatherTrendChart({ kHistory = [] }) {
         ctx.font = '600 16px IBM Plex Mono, monospace';
         ctx.fillText(kpStr, boxX + 16, boxY + 54);
 
-        ctx.fillStyle = '#CBD5E1';
+        ctx.fillStyle = COLOR_TOKENS.ash.hexStr;
         ctx.font = '500 15px IBM Plex Mono, monospace';
         ctx.fillText(descStr, boxX + 16, boxY + 78);
       }

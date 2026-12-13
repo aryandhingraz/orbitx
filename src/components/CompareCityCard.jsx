@@ -19,6 +19,18 @@ export function CompareCityCard({ city, weatherData, aqiData, onRemove }) {
           <span className="compare-card__country" title={`${city.country} • ${formatCoordinate(city.latitude, city.longitude)}`}>
             {city.country} • {formatCoordinate(city.latitude, city.longitude)}
           </span>
+          {airQuality.category && (
+            <span
+              className="badge-promo"
+              style={{
+                marginTop: '6px',
+                color: airQuality.statusColor || 'var(--color-accent-teal)',
+                borderColor: airQuality.statusColor || 'var(--color-hairline)',
+              }}
+            >
+              {airQuality.category}
+            </span>
+          )}
         </div>
         <button
           type="button"

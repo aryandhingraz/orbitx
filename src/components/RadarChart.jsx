@@ -1,8 +1,9 @@
-import { useRef, useEffect } from 'react';
+import { memo, useRef, useEffect } from 'react';
 import { RADAR_CITY_COLORS, COLOR_TOKENS } from '../utils/colorTokens.js';
 import '../styles/components/canvasChart.css';
 
-export function RadarChart({ citiesData = [] }) {
+// Memoized so parent search/toggle renders skip canvas repaints when normalized city polygons haven't changed
+export const RadarChart = memo(function RadarChart({ citiesData = [] }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -51,7 +52,7 @@ export function RadarChart({ citiesData = [] }) {
 
       const labelX = Math.max(50, Math.min(width - 50, centerX + (radius + 28) * Math.cos(angle)));
       const labelY = Math.max(20, Math.min(height - 20, centerY + (radius + 28) * Math.sin(angle)));
-      ctx.fillStyle = '#CBD5E1';
+      ctx.fillStyle = COLOR_TOKENS.ash.hexStr;
       ctx.font = '600 18px Space Grotesk, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -60,7 +61,7 @@ export function RadarChart({ citiesData = [] }) {
 
     citiesData.forEach((city, cityIdx) => {
       const colorToken = RADAR_CITY_COLORS[cityIdx % RADAR_CITY_COLORS.length];
-      const hex = colorToken?.hexStr || '#2DD4BF';
+      const hex = colorToken?.hexStr || COLOR_TOKENS.accentTeal.hexStr;
       const values = city.normalizedValues || [0.5, 0.5, 0.5, 0.5, 0.5];
 
       ctx.beginPath();
@@ -94,4 +95,4 @@ export function RadarChart({ citiesData = [] }) {
       </div>
     </div>
   );
-}
+});

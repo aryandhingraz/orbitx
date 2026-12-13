@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { HashRouter } from 'react-router-dom';
 import { Provider } from 'react-redux';
 import { store } from './store/store.js';
-import { SettingsProvider } from './context/SettingsContext.jsx';
+import { SettingsProvider, useSettings } from './context/SettingsContext.jsx';
 import { TelemetryProvider } from './context/TelemetryContext.jsx';
 import { AppRouter } from './router.jsx';
 import { Starfield } from './components/Starfield.jsx';
@@ -11,6 +11,7 @@ import { OfflineBanner } from './components/OfflineBanner.jsx';
 import { LiveTicker } from './components/LiveTicker.jsx';
 import { KeyboardShortcutOverlay } from './components/KeyboardShortcutOverlay.jsx';
 import { ToastStack } from './components/ToastStack.jsx';
+import { ErrorBoundary } from './components/ErrorBoundary.jsx';
 
 import { useGeolocation } from './hooks/useGeolocation.js';
 import { useWeather } from './hooks/useWeather.js';
@@ -22,6 +23,7 @@ import { useAlertCount } from './hooks/useAlertCount.js';
 import { formatTemperature } from './utils/formatters.js';
 
 function ShellContent() {
+  const { units } = useSettings();
   const [showShortcuts, setShowShortcuts] = useState(false);
   const toggleShortcuts = () => setShowShortcuts((prev) => !prev);
 
@@ -53,12 +55,15 @@ function ShellContent() {
           <LiveTicker
             issSpeed={iss.data?.velocity ? Math.round(iss.data.velocity).toLocaleString() : '27,580'}
             issAlt={iss.data?.altitude ?? 418}
-            temp={formatTemperature(weather.data?.temperature)}
+            temp={formatTemperature(weather.data?.temperature, units)}
             aqi={airQuality.data?.aqi ?? 25}
+            aqiCategory={airQuality.data?.category}
             quakeCount={quakes.data?.count ?? 0}
             location={geo.data?.cityLabel}
           />
-          <AppRouter />
+          <ErrorBoundary>
+            <AppRouter />
+          </ErrorBoundary>
         </main>
         <KeyboardShortcutOverlay
           isOpen={showShortcuts}

@@ -1,12 +1,24 @@
 import '../styles/components/liveTicker.css';
 
-export function LiveTicker({ issSpeed, issAlt, temp, aqi, quakeCount, location }) {
+export function LiveTicker({ issSpeed, issAlt, temp, aqi, aqiCategory, quakeCount, location }) {
+  const numericAqi = aqi ?? 25;
+  const resolvedAqiLabel = (
+    aqiCategory ||
+    (numericAqi > 150
+      ? 'UNHEALTHY'
+      : numericAqi > 100
+      ? 'UNHEALTHY (SENSITIVE)'
+      : numericAqi > 50
+      ? 'MODERATE'
+      : 'GOOD')
+  ).toUpperCase();
+
   const tickerItems = [
     `STATION: ${location || 'NEW DELHI OBSERVATORY'}`,
-    `ISS ORBIT: ALT ${issAlt || 418}km • VEL ${issSpeed || '27,580'}km/h`,
-    `LOCAL TEMP: ${temp || '18°C'}`,
-    `AIR QUALITY: ${aqi || 25} AQI (GOOD)`,
-    `SEISMIC TREMORS: ${quakeCount || 0} EVENTS (24H)`,
+    `ISS ORBIT: ALT ${issAlt ?? 418}km • VEL ${issSpeed || '27,580'}km/h`,
+    `LOCAL TEMP: ${temp || '—'}`,
+    `AIR QUALITY: ${numericAqi} AQI (${resolvedAqiLabel})`,
+    `SEISMIC TREMORS: ${quakeCount ?? 0} EVENTS (24H)`,
     `PUBLIC ENDPOINTS: OPEN-METEO 200 OK • USGS 200 OK • ISS 200 OK`,
     `TELEMETRY MODE: REALTIME FULL PRECISION`,
     `SYNODIC CYCLE: CONWAY LUNAR ALGORITHM OK`,

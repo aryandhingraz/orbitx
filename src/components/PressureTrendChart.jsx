@@ -114,19 +114,19 @@ export function PressureTrendChart({ hourlyPressure = [] }) {
       }
 
       ctx.fillStyle = 'rgba(10, 13, 24, 0.96)';
-      ctx.strokeStyle = '#3B82F6';
+      ctx.strokeStyle = COLOR_TOKENS.infoDeep.hexStr;
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.roundRect(boxX, boxY, boxW, boxH, 8);
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = '#F8FAFC';
+      ctx.fillStyle = COLOR_TOKENS.slateInk.hexStr;
       ctx.font = '700 20px Space Grotesk, sans-serif';
       ctx.textAlign = 'left';
       ctx.fillText(timeStr, boxX + 18, boxY + 30);
 
-      ctx.fillStyle = '#93C5FD';
+      ctx.fillStyle = COLOR_TOKENS.skySoft.hexStr;
       ctx.font = '600 20px IBM Plex Mono, monospace';
       ctx.fillText(pressStr, boxX + 18, boxY + 60);
     }

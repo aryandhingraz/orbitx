@@ -93,7 +93,7 @@ export function ProtectedRoute({ children }) {
           </span>
         </div>
 
-        <p style={{ fontSize: 'var(--text-body-sm)', color: 'var(--color-mute)', lineHeight: 1.5 }}>
+        <p style={{ fontSize: 'var(--text-caption-md)', color: 'var(--color-mute)', lineHeight: 1.5 }}>
           Your personal telemetry journal is locked. Enter your 4-digit passcode configured in Settings to proceed.
         </p>
 

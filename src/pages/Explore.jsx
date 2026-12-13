@@ -158,6 +158,7 @@ export function Explore() {
               placeholder="Search any global city..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
+              aria-label="Search any global city"
             />
           </div>
 

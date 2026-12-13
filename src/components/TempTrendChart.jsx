@@ -107,7 +107,7 @@ export function TempTrendChart({ dailyData = [], unit = '°C' }) {
       const yMax = getY(d.maxTemp);
       const isCurrent = activeIndex === i;
 
-      ctx.fillStyle = isCurrent ? '#FFFFFF' : COLOR_TOKENS.sale.hexStr;
+      ctx.fillStyle = isCurrent ? COLOR_TOKENS.white.hexStr : COLOR_TOKENS.sale.hexStr;
       ctx.beginPath();
       ctx.arc(x, yMax, isCurrent ? 10 : 6, 0, Math.PI * 2);
       ctx.fill();
@@ -134,7 +134,7 @@ export function TempTrendChart({ dailyData = [], unit = '°C' }) {
       ctx.stroke();
       ctx.setLineDash([]);
 
-      ctx.fillStyle = '#60A5FA';
+      ctx.fillStyle = COLOR_TOKENS.info.hexStr;
       ctx.beginPath();
       ctx.arc(x, yMin, 8, 0, Math.PI * 2);
       ctx.fill();
@@ -164,23 +164,23 @@ export function TempTrendChart({ dailyData = [], unit = '°C' }) {
       }
 
       ctx.fillStyle = 'rgba(10, 13, 24, 0.96)';
-      ctx.strokeStyle = '#D30005';
+      ctx.strokeStyle = COLOR_TOKENS.sale.hexStr;
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.roundRect(boxX, boxY, boxW, boxH, 8);
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = '#F8FAFC';
+      ctx.fillStyle = COLOR_TOKENS.slateInk.hexStr;
       ctx.font = '700 20px Space Grotesk, sans-serif';
       ctx.textAlign = 'left';
       ctx.fillText(dateStr, boxX + 18, boxY + 30);
 
-      ctx.fillStyle = '#FCA5A5';
+      ctx.fillStyle = COLOR_TOKENS.coralSoft.hexStr;
       ctx.font = '600 20px IBM Plex Mono, monospace';
       ctx.fillText(maxStr, boxX + 18, boxY + 60);
 
-      ctx.fillStyle = '#93C5FD';
+      ctx.fillStyle = COLOR_TOKENS.skySoft.hexStr;
       ctx.font = '600 20px IBM Plex Mono, monospace';
       ctx.fillText(minStr, boxX + 18, boxY + 88);
     }

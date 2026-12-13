@@ -114,19 +114,19 @@ export function HumidityTrendChart({ hourlyHumidity = [] }) {
       }
 
       ctx.fillStyle = 'rgba(10, 13, 24, 0.96)';
-      ctx.strokeStyle = '#2DD4BF';
+      ctx.strokeStyle = COLOR_TOKENS.accentTeal.hexStr;
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.roundRect(boxX, boxY, boxW, boxH, 8);
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = '#F8FAFC';
+      ctx.fillStyle = COLOR_TOKENS.slateInk.hexStr;
       ctx.font = '700 20px Space Grotesk, sans-serif';
       ctx.textAlign = 'left';
       ctx.fillText(timeStr, boxX + 18, boxY + 30);
 
-      ctx.fillStyle = '#2DD4BF';
+      ctx.fillStyle = COLOR_TOKENS.accentTeal.hexStr;
       ctx.font = '600 20px IBM Plex Mono, monospace';
       ctx.fillText(humStr, boxX + 18, boxY + 60);
     }

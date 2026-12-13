@@ -279,6 +279,21 @@
     z-index: 100;
   }
 
+  .hamburger-btn {
+    width: 44px;
+    height: 44px;
+    padding: 12px 10px;
+  }
+
+  .nav-drawer .nav-rail__link {
+    min-height: 44px;
+  }
+
+  .nav-drawer .btn-icon-circular {
+    width: 44px;
+    height: 44px;
+  }
+
   .mobile-header-bar__brand {
     display: flex;
     align-items: center;

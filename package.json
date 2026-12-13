@@ -2,11 +2,21 @@
   "name": "orbitx",
   "private": true,
   "version": "1.0.0",
+  "description": "OrbitX — Real-time planetary observatory & global telemetry dashboard built with React 18, Redux Toolkit, Three.js WebGL, Canvas 2D, and hand-crafted CSS3.",
+  "author": "Aryan Dhingra",
+  "license": "MIT",
+  "homepage": "https://aryandhingraz.github.io/orbitx/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aryandhingraz/orbitx.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.13.0",
@@ -17,9 +27,13 @@
     "three": "^0.167.0"
   },
   "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^4.3.1",
-    "vite": "^5.4.1"
+    "jsdom": "^25.0.1",
+    "vite": "^5.4.1",
+    "vitest": "^2.1.9"
   }
 }

@@ -1,143 +1,123 @@
-# OrbitX — Real-Time Planetary Observatory & Space Instrument Panel
+# OrbitX — Live Earth Instrument Panel
 
 [![Deploy OrbitX](https://github.com/aryandhingraz/orbitx/actions/workflows/deploy.yml/badge.svg)](https://github.com/aryandhingraz/orbitx/actions/workflows/deploy.yml)
 [![Live Site](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0f766e?style=flat-square)](https://aryandhingraz.github.io/orbitx/)
 [![React](https://img.shields.io/badge/React-18-61dafb?style=flat-square&logo=react)](https://react.dev/)
 [![Redux Toolkit](https://img.shields.io/badge/Redux%20Toolkit-2.0-764abc?style=flat-square&logo=redux)](https://redux-toolkit.js.org/)
-[![Vite](https://img.shields.io/badge/Vite-5-646cff?style=flat-square&logo=vite)](https://vitejs.dev/)
+[![Vitest](https://img.shields.io/badge/Vitest-Testing%20Library-6e9f18?style=flat-square&logo=vitest)](https://vitest.dev/)
 [![Three.js](https://img.shields.io/badge/Three.js-WebGL-000000?style=flat-square&logo=threedotjs)](https://threejs.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 
-**OrbitX** is an autonomous, production-grade real-time planetary observatory and space science platform. Designed and engineered from the ground up without third-party component libraries or CSS frameworks, OrbitX consolidates live data streams across atmospheric physics, geophysics, satellite orbital tracks, solar wind plasma, and geomagnetic weather into a unified, high-performance web interface.
+**OrbitX** is a real-time planetary observatory dashboard built around an interactive 3D WebGL Earth globe, concentric satellite and celestial orbit rings, and 10 dedicated monitoring stations. Operators can explore local weather and air quality charts for any city worldwide, compare up to 4 cities side by side on a radar matrix, track the International Space Station every 5 seconds, inspect Northern Lights oval intensity under live NOAA geomagnetic telemetry, monitor NASA natural disasters and USGS earthquakes, and record timestamped field notes in a locked personal journal.
 
-🌐 **Live Observatory**: [https://aryandhingraz.github.io/orbitx/](https://aryandhingraz.github.io/orbitx/)
-
----
-
-## 🌟 Key Engineering Highlights
-
-- **🪐 Vanilla WebGL 3D Planetary & Aurora Engine**: Custom DOM Three.js rendering with procedural texture synthesis, custom raycasting, dynamic 3D lighting, fluted ionization ray pillars, and **explicit GPU memory disposal (`dispose()`)** on unmount.
-- **🌌 3D Northern & Southern Lights Visualizer (`/aurora`)**: Real-time simulated ionospheric curtains (Aurora Borealis & Australis) with Rayleigh atmospheric corona scattering, dual polar ovals, and live NOAA SWPC planetary Kp-index telemetry.
-- **⚡ Evaluation Stress-Test Simulator**: Interactive control allowing instant simulation of geomagnetic activity from Kp 1 (Quiet) to Kp 9 (G5 Extreme Storm — triggering Stable Auroral Red SAR arcs visible at Hanle Dark Sky Reserve in Ladakh, India).
-- **⚛️ Sanctioned Redux Toolkit Integration**: Strategic state separation between page-scoped state, Context API shell preferences, and global Redux slices (`compareCitiesSlice` and `uiSlice` toast queue).
-- **🎨 Hand-Crafted CSS3 Design System**: 100% custom CSS3 custom properties and mobile-first responsive grid tested from 320px mobile to 4K ultra-wide (Zero Bootstrap, Tailwind, or external frameworks).
-- **📡 Resilient REST Data Protocol**: Native `fetch` with an exponential backoff retry protocol (`fetchWithRetry.js`), debounced search autocomplete, loading skeletons, and `IntersectionObserver` sentinel infinite scroll.
+🌐 **Live Demo**: [https://aryandhingraz.github.io/orbitx/](https://aryandhingraz.github.io/orbitx/) *(Netlify SPA fallback preconfigured via [`public/_redirects`](public/_redirects) and [`netlify.toml`](netlify.toml))*
 
 ---
 
-## 🛰️ Observatory Stations & Tab Directory
+## Visual Overview
 
-| Station | Route | Description & Architecture |
+| Home Observatory Desk (3D Globe & Orbit Rings) | 3D Aurora & Space Weather Visualizer |
+| :---: | :---: |
+| ![OrbitX Home Observatory Desk](docs/screenshots/orbitx-home.png) | ![OrbitX 3D Aurora Station](docs/screenshots/orbitx-aurora.png) |
+
+---
+
+## Core Features
+
+- **Interactive 3D Earth & Aurora Lighting Engines (`Three.js`)**: Pure DOM WebGL manipulation isolated from React (`src/globe/globeEngine.js` & `src/components/AuroraGlobe3D.jsx`) featuring procedural textures, raycaster clicks, dynamic 3D auroral ovals, and explicit GPU resource disposal on unmount.
+- **10 Lazy-Loaded Observatory Stations**: Route-level code splitting via `React.lazy()` and `<Suspense>` with a branded `PageLoadingFallback` and root `ErrorBoundary` recovery surface.
+- **9 Keyless Public Telemetry Feeds**: Unified loading, empty, stale, and exponential-backoff error retry states (`fetchWithRetry.js`) powered by NOAA SWPC, NASA EONET V3, Open-Meteo (Weather, AQI, Geocoding), USGS Earthquakes, WhereTheISS, Sunrise-Sunset, and Open ER Exchange Rates.
+- **State Architecture (Context API + Redux Toolkit)**: Shell preferences and shared feeds (`SettingsContext`, `TelemetryContext`) prevent duplicate network fetches, paired with Redux slices (`compareCitiesSlice`, `uiSlice`) for cross-station persistence and global toast alerts.
+- **Automated Verification & Quality**: Colocated Vitest + React Testing Library test suites covering unit utilities, backoff retries, form validation, protected access gates, ErrorBoundary fallback, 404 routing, and multi-view data consistency.
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| **UI & Routing** | React 18, React Router v6 (dynamic, nested `<Outlet />`, protected & 404 routes) |
+| **State Management** | Redux Toolkit (`@reduxjs/toolkit`, `react-redux`), React Context API |
+| **3D & Charts** | Three.js (Vanilla WebGL), HTML5 Canvas 2D, SVG telemetry gauges |
+| **Styling** | Hand-written CSS3 design tokens (`src/styles/tokens.css`), zero external CSS frameworks |
+| **Testing** | Vitest, `@testing-library/react`, `@testing-library/jest-dom`, `jsdom` |
+| **Build & Hosting** | Vite 5 (`manualChunks` + route lazy chunks), Netlify SPA redirects, GitHub Actions |
+
+---
+
+## Observatory Stations
+
+| Station | Route | Capabilities |
 |---|---|---|
-| **Home** | `/` | Main observatory desk with interactive 3D WebGL Earth globe, geographic raycasting, layer switcher (Weather, AQI, Seismic, Satellites), global clocks, and solar/lunar countdown dials. |
-| **Explore** | `/explore/:citySlug` | Deep-dive Canvas 2D trend charts for 7-day temperature, 24h AQI, pressure, and humidity. Supports dynamic route parameters, debounced geocoding search, and Redux pin-to-compare. |
-| **Compare** | `/compare` | 4-city simultaneous comparison matrix with normalized 5-axis Canvas 2D radar chart and real-time Redux persistence. |
-| **Satellites** | `/satellites/*` | Dedicated ISS tracker using React Router nested routes with `<Outlet />` (`map`, `schedule`, `info`), tracking ISS telemetry every 5 seconds with 2D equirectangular ground track. |
-| **Alerts** | `/alerts` | Operational command center aggregating live environmental alerts (USGS quakes ≥ 3.5, elevated AQI > 50, extreme temperatures, and visible overhead satellite passes). |
-| **Aurora & Space** | `/aurora` | 3D WebGL Aurora Borealis & Australis visualizer with dynamic 3D multi-point lighting, fluted ray pillars, 24-hour planetary K-index trend chart, and DSCOVR satellite IMF Bz telemetry. |
-| **Earth Watch** | `/earth-watch` | NASA EONET natural disaster intelligence center with category filtering, infinite scroll pagination (`IntersectionObserver`), USGS seismic scatter plot, and tectonic plate boundaries. |
-| **Journal** | `/journal` | Personal observation ledger secured behind a client-side 4-digit passcode gate (`ProtectedRoute.jsx`), featuring reusable validated inputs (`ValidatedField.jsx`), JSON backup/restore, and canvas image export. |
-| **Settings** | `/settings` | System preferences for units (°C/°F), polling cadence, Privacy Lock passcode setup, Web Audio acoustic synthesizer feedback, and factory reset. |
-| **About** | `/about` | Comprehensive technical documentation mapping Front End Engineering curriculum (Lectures 1–72), observatory station guides, and keyless public API attributions. |
+| **Home** | `/` | 3D WebGL Earth with 5 data layers, interactive concentric orbit rings, world clocks, & live ticker |
+| **Explore** | `/explore/:citySlug` | 7-day temp, 24h AQI, pressure & humidity Canvas charts, debounced geocoding, seismic/lunar charts |
+| **Compare** | `/compare` | 4-city matrix with normalized 5-axis radar chart and synchronized Gauge/Table telemetry views |
+| **Satellites** | `/satellites/*` | Nested routes (`map`, `schedule`, `info`) with 5-second ISS telemetry & equirectangular map |
+| **Alerts** | `/alerts` | Aggregated anomaly feed synced to NavRail badge count across seismic, AQI, orbital & climate events |
+| **Aurora & Space** | `/aurora` | 3D Northern/Southern Lights globe with Kp storm simulator, 24h K-index bar scrubber, & IMF Bz |
+| **Earth Watch** | `/earth-watch` | NASA EONET disaster stream with `IntersectionObserver` infinite scroll, tectonic map, & precautions |
+| **Journal** | `/journal` | Client-side passcode-protected field ledger (`ProtectedRoute`) with validation, JSON backup & PNG export |
+| **Settings** | `/settings` | Measurement units (°C/°F), polling cadence, theme mode, Web Audio toggle, & privacy lock config |
+| **About** | `/about` | Architecture documentation, PBE-III evaluation rubric mapping, station guide, & API attributions |
 
 ---
 
-## 📚 Curriculum & Syllabus Progression (Lectures 1–72)
-
-OrbitX comprehensively implements the full university Front End Engineering curriculum:
-
-```
-Curriculum Architecture (Lectures 1–72)
-│
-├── Lectures 1–18: Web Foundations & Modern JavaScript
-│   ├── Semantic HTML5 structure (<header>, <nav>, <main>, <article>, <section>, <footer>)
-│   ├── Hand-crafted CSS3 (Box Model, Flexbox, Grid) — Zero external CSS frameworks
-│   └── ES6+ Modules, Promises, async/await, and localStorage JSON serialization
-│
-├── Lectures 19–36: React 18 Core & Hooks Architecture
-│   ├── Vite build tooling with clean transform (144 modules, 0 warnings)
-│   ├── Component lifecycle, composition, controlled inputs, and conditional skeletons
-│   └── 10 Custom Telemetry Hooks (useWeather, useAirQuality, useISS, useQuakes, etc.)
-│
-├── Lectures 37–48 (PBE-I): Routing, Navigation Layout & SPAs
-│   ├── React Router v6 multi-page SPA with persistent NavRail and mobile drawer
-│   ├── Dynamic Route Parameters: /explore/:citySlug with deep-link resolution
-│   ├── Nested Routes with <Outlet />: /satellites/* (map, schedule, info)
-│   ├── Protected Route Gate: /journal locked behind a client-side 4-digit passcode
-│   └── Designed 404 Route: NotFound.jsx handling unmapped orbital coordinates
-│
-├── Lectures 49–54: Context API, Redux Toolkit & State Separation
-│   ├── SettingsContext.jsx: Shell preferences (units, theme, audio feedback)
-│   ├── TelemetryContext.jsx: Shared streams eliminating duplicate network requests
-│   └── Redux Toolkit: compareCitiesSlice.js (city comparison) & uiSlice.js (toasts)
-│
-└── Lectures 55–72 (PBE-II): Forms, UI Patterns & Resilient REST APIs
-    ├── Reusable ValidatedField.jsx: Touched state tracking, validation rules, CSS shake
-    ├── Command Palette (Cmd+K) overlay with quick navigation & keyboard shortcuts
-    ├── fetchWithRetry.js: Exponential backoff retry protocol (500ms, 1500ms)
-    ├── Infinite Scroll Pagination: EarthWatch.jsx with IntersectionObserver sentinel
-    └── 9 Keyless Public APIs: NOAA, NASA, Open-Meteo (3x), USGS, ISS, Solar, Open ER
-```
-
----
-
-## 📡 Public Telemetry APIs (9 Total)
-
-OrbitX operates strictly on keyless, public-domain scientific endpoints without proprietary tokens or paywalls:
-
-1. **NOAA SWPC Space Weather**: Planetary K-index, 3-hour Kp history, real RTSW solar wind plasma speed & DSCOVR IMF Bz magnetometer telemetry.
-2. **NASA EONET V3 Events**: Open natural disaster events feed (wildfires, severe storms, volcanoes, floods).
-3. **Open-Meteo Weather Forecast**: Current conditions, 7-day temperature curves, 24h pressure & humidity trends.
-4. **Open-Meteo Air Quality**: 24-hour US & European AQI, PM2.5, PM10 pollutant counts.
-5. **Open-Meteo Geocoding**: Global city coordinate search with debounced autocomplete.
-6. **USGS Earthquakes**: Real-time 24-hour seismic event GeoJSON summary feed.
-7. **WhereTheISS**: 5-second live low-Earth-orbit telemetry for the International Space Station (NORAD 25544).
-8. **Sunrise-Sunset.org**: Calculated astronomical sunrise/sunset timestamps, day length, and solar ratio.
-9. **Open ER Exchange Rates**: Real-time global currency exchange rates (USD base).
-
----
-
-## 📁 Repository Directory Structure
-
-```text
-src/
-├── components/     # Reusable UI widgets, Canvas 2D charts, and 3D Aurora visualizer
-├── context/        # React Context providers (SettingsContext, TelemetryContext)
-├── globe/          # Vanilla Three.js WebGL Earth engine and procedural shaders
-├── hooks/          # 10 custom data-fetching and telemetry hooks
-├── pages/          # 10 routed observatory station screens
-├── store/          # Redux Toolkit store, compareCitiesSlice, and uiSlice
-├── styles/         # Hand-crafted CSS3 tokens, layout, and component stylesheets
-└── utils/          # Pure math, formatters, audio synthesizer, retry protocol, and exports
-```
-
----
-
-## 💻 Local Development & Build
+## Local Setup & Commands
 
 ```bash
-# Install dependencies
+# 1. Install dependencies
 npm install
 
-# Start local development server
+# 2. Start local development server (http://localhost:5173)
 npm run dev
 
-# Run production build
+# 3. Run unit, component, validation & regression tests
+npm run test
+
+# 4. Build production bundle into dist/
 npm run build
 
-# Preview production build locally
+# 5. Preview the production bundle locally (http://localhost:4173)
 npm run preview
 ```
 
 ---
 
-## 🚀 Deployment Pipeline
+## Repository Structure
 
-The repository includes an automated GitHub Actions workflow (`.github/workflows/deploy.yml`). On every push to `main`, dependencies are installed, OrbitX is built for production with the GitHub Pages base path (`--base=/orbitx/`), and the build artifacts are published automatically.
+```text
+public/
+├── _redirects          # Netlify SPA fallback rule (/* /index.html 200)
+├── favicon.svg         # Brand orbital SVG icon
+└── robots.txt          # Crawler configuration
+src/
+├── components/         # UI components, Canvas 2D charts, ErrorBoundary, ValidatedField & tests
+├── context/            # SettingsContext & TelemetryContext
+├── globe/              # Isolated Vanilla Three.js engine & memoized Globe host
+├── hooks/              # Custom API polling & browser telemetry hooks
+├── pages/              # 10 lazy-loaded routed stations & test suites
+├── store/              # Redux Toolkit store, compareCitiesSlice & uiSlice
+├── styles/             # Hand-crafted CSS3 tokens, layout & component stylesheets
+└── utils/              # Formatting, unit conversion, fetchWithRetry, audio & unit tests
+netlify.toml            # Netlify build and SPA redirect rules
+```
 
 ---
 
-## 👤 Author
+## Deployment
 
-**Aryan Dhingra**  
-GitHub: [@aryandhingraz](https://github.com/aryandhingraz)  
-Project: OrbitX Observatory — Front End Engineering Evaluation
+### Netlify (SPA Ready)
+1. Push this repository to GitHub.
+2. In Netlify, choose **Add new site → Import an existing project** and connect your GitHub repository.
+3. Confirm build command `npm run build` and publish directory `dist` (auto-detected from [`netlify.toml`](netlify.toml)).
+4. Deploy — client-side route refreshes are handled seamlessly by [`public/_redirects`](public/_redirects) and [`netlify.toml`](netlify.toml).
+
+### GitHub Pages
+Includes an automated GitHub Actions workflow (`.github/workflows/deploy.yml`) building with `--base=/orbitx/` on every push to `main`.
+
+---
+
+## License & Author
+
+Licensed under the [MIT License](LICENSE).  
+**Aryan Dhingra** — GitHub: [@aryandhingraz](https://github.com/aryandhingraz)

@@ -1,10 +1,28 @@
-import { useRef, useEffect } from 'react';
+import { memo, useRef, useEffect, useMemo } from 'react';
 import { initGlobeEngine } from './globeEngine.js';
 import '../styles/components/globe.css';
 
-export function Globe({ activeLayer = 'overview', weatherData, aqiData, quakeData, issData, citySnapshots, onMarkerSelect, onGlobeSurfaceSelect }) {
+// Memoized so Home's 1-second clock tick and unrelated polling updates don't re-render the WebGL host
+export const Globe = memo(function Globe({
+  activeLayer = 'overview',
+  weatherData,
+  aqiData,
+  quakeData,
+  issData,
+  citySnapshots,
+  onMarkerSelect,
+  onGlobeSurfaceSelect,
+}) {
   const containerRef = useRef(null);
   const engineRef = useRef(null);
+
+  // Isolate the telemetry slice actually used by the active 3D layer so 5s ISS ticks don't rebuild weather/aqi/overview markers
+  const activeLayerData = useMemo(() => {
+    if (activeLayer === 'seismic') return { quakeData };
+    if (activeLayer === 'satellites') return { issData };
+    if (activeLayer === 'aqi' || activeLayer === 'weather') return { citySnapshots };
+    return null;
+  }, [activeLayer, quakeData, issData, citySnapshots]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -25,9 +43,9 @@ export function Globe({ activeLayer = 'overview', weatherData, aqiData, quakeDat
 
   useEffect(() => {
     if (engineRef.current?.updateLayer) {
-      engineRef.current.updateLayer(activeLayer, { weatherData, aqiData, quakeData, issData, citySnapshots });
+      engineRef.current.updateLayer(activeLayer, activeLayerData || {});
     }
-  }, [activeLayer, weatherData, aqiData, quakeData, issData, citySnapshots]);
+  }, [activeLayer, activeLayerData]);
 
   return (
     <div className="globe-wrapper">
@@ -39,4 +57,4 @@ export function Globe({ activeLayer = 'overview', weatherData, aqiData, quakeDat
       />
     </div>
   );
-}
+});
