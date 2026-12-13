@@ -1,8 +1,8 @@
 <div align="center">
   <img src="./static/favicon.svg" width="72" height="72" alt="OrbitX orbital mark">
   <h1>OrbitX</h1>
-  <p><strong>Earth Observatory Dashboard</strong></p>
-  <p>One interactive view across Earth's atmosphere, geology, orbit, and space weather.</p>
+  <p><strong>Your planet, in the loop.</strong></p>
+  <p>An interactive Earth observatory for weather, air quality, seismic activity, orbital tracking, and space weather.</p>
   <p>
     <a href="https://orbitx-observatory.netlify.app/"><strong>Open Live Observatory</strong></a>
     &nbsp;·&nbsp;
@@ -18,7 +18,7 @@
   </p>
 </div>
 
-OrbitX is a browser-based Earth observatory that brings environmental, seismic, orbital, and space-weather data into one interactive dashboard. Its 10 stations combine a Three.js globe, city-level weather and air-quality charts, four-city comparisons, ISS tracking, NOAA space-weather telemetry, NASA natural-event feeds, and a locally stored observation journal.
+OrbitX turns public planetary data into a hands-on observatory. Explore a custom 3D Earth, compare city conditions, follow recent earthquakes and ISS telemetry, inspect NOAA space-weather readings, and keep a private observation journal in your browser. It is built as a client-side React application with no OrbitX account or application server.
 
 | **10** | **9** | **3D + 2D** | **Continuous** |
 |:---:|:---:|:---:|:---:|
@@ -26,7 +26,17 @@ OrbitX is a browser-based Earth observatory that brings environmental, seismic, 
 
 **Project links:** [Live application](https://orbitx-observatory.netlify.app/) · [GitHub repository](https://github.com/aryandhingraz/orbitx) · [GitHub Pages mirror](https://aryandhingraz.github.io/orbitx/)
 
-**Explore:** [Features](#core-features) · [How it works](#how-orbitx-works) · [Architecture](#architecture) · [Data sources](#data-sources) · [Setup](#local-setup--commands) · [Deployment](#deployment)
+**Explore:** [Screenshots](#observatory-in-action) · [Features](#core-features) · [How it works](#how-orbitx-works) · [Architecture](#architecture) · [Data sources](#data-sources) · [Setup](#local-setup--commands) · [Deployment](#deployment)
+
+---
+
+## Observatory in Action
+
+| **Planetary overview** · Explore map layers, city markers, and orbit telemetry | **Aurora station** · Inspect the 3D aurora scene and space-weather instruments |
+|:---:|:---:|
+| ![OrbitX home screen showing the interactive Earth observatory](docs/screenshots/orbitx-home.png) | ![OrbitX space-weather screen showing its 3D aurora visualization](docs/screenshots/orbitx-aurora.png) |
+
+*Screenshots captured from the running OrbitX application.*
 
 ---
 
@@ -39,20 +49,46 @@ OrbitX is a browser-based Earth observatory that brings environmental, seismic, 
 - **Automated Verification & Quality**: Colocated Vitest + React Testing Library test suites covering unit utilities, backoff retries, form validation, protected access gates, ErrorBoundary fallback, 404 routing, and multi-view data consistency.
 - **Browser-First Persistence**: Preferences, comparison selections, and journal entries are stored locally in the browser; there is no account service or application backend.
 
+### What the project demonstrates
+
+- **Graphics engineering:** a custom Three.js globe and aurora scene, plus Canvas 2D charts and a map.
+- **Frontend architecture:** lazy route modules, nested satellite views, dynamic city URLs, React Context, and Redux Toolkit.
+- **Resilient data workflows:** independent API hooks, retry and cancellation handling, refresh policies, unit conversion, and visible stale/error states.
+- **Useful product details:** keyboard navigation, adjustable themes and units, optional location access, and browser-based journal backup and restore.
+
 ---
 
 ## How OrbitX Works
 
 OrbitX is a client-rendered single-page application. The browser downloads the app shell once, then React Router loads each station when it is first opened. Data requests go from the browser to the listed public providers; OrbitX does not proxy them through its own server.
 
-1. **The observatory boots.** `src/main.jsx` mounts the React app. `src/App.jsx` composes the settings provider, Redux store, router, navigation, live ticker, offline banner, toast stack, and error boundary. Browser preferences are read from `localStorage`; if location access is unavailable or declined, the app uses its configured default location.
-2. **The station requests its data.** Station pages call focused hooks such as `useWeather`, `useAirQuality`, `useQuakes`, and `useISS`. Hooks request the providers directly, apply unit conversions, and poll at intervals determined by the feed and refresh setting. Requests that support cancellation are aborted when their consumer unmounts. `fetchWithRetry` retries transient failures and reports errors through the app's notification system.
-3. **React renders the view.** Routes are split with `React.lazy` and `Suspense`. The Home globe and aurora scene use Three.js/WebGL; most charts and the ISS map draw with Canvas 2D, with React handling controls, labels, and accessible page structure. Selecting a city, map layer, chart view, or station updates the relevant route or component state.
-4. **Chosen settings and records stay local.** Settings, comparison cities, and journal entries are written to browser `localStorage`. Journal records can be exported/imported as JSON, and an individual snapshot can be downloaded as a PNG. These records do not follow the user to another browser or device.
+1. **Boot the app shell.** `src/main.jsx` mounts React. `src/App.jsx` composes settings, Redux, routing, navigation, telemetry, offline state, notifications, and the error boundary. Route components are split with `React.lazy` and load through a branded `Suspense` fallback.
+2. **Resolve a place.** OrbitX requests browser geolocation when available. Users can instead select a preset city or search through Open-Meteo geocoding. If location is unavailable or declined, the configured default is used.
+3. **Fetch and shape provider data.** Focused hooks such as `useWeather`, `useAirQuality`, `useQuakes`, and `useISS` call public endpoints from the browser. They normalize responses for the UI, convert units where needed, and expose loading, error, stale, and last-updated metadata. `fetchWithRetry` retries transient failures twice (three attempts total); abort-aware requests are cancelled during cleanup where supported.
+4. **Render an interactive station.** The Home globe and aurora scene use Three.js/WebGL. Most trend charts and the ISS map use Canvas 2D, while React renders controls, labels, and surrounding panels. Map selection can open a city analysis; station links and nested satellite tabs update the URL.
+5. **Keep personal choices on the device.** Settings, comparison cities, first-visit state, and journal entries use browser `localStorage`. The journal supports JSON import/export and PNG snapshot downloads. There is no OrbitX account, cloud sync, or application backend.
+
+### Example refresh intervals
+
+The selected refresh mode changes supported feeds. These are the implementation's polling intervals; provider-side update frequency can differ.
+
+| Feed | Live | Balanced | Battery saver |
+|---|---:|---:|---:|
+| Weather | 5 min | 10 min | 30 min |
+| Air quality | 10 min | 15 min | 30 min |
+| NOAA space weather | 5 min | 10 min | 30 min |
+| Global city snapshots | 10 min | 15 min | 30 min |
+| Earthquakes | 5 min | — | — |
+| ISS position | 5 sec | — | — |
+| NASA natural events | 10 min | — | — |
+| Sunrise/sunset | 1 hour | — | — |
+| Exchange rates | 30 min | — | — |
+
+World clocks update locally once per second and do not call a server.
 
 ### Reading Live and Estimated Values
 
-Provider availability varies. A displayed value may be live, stale, or a local fallback; status and freshness indicators vary by panel, so treat values as a visualization and consult the original provider when precision matters. Some parts of the experience are intentionally illustrative: the ISS schedule is generated from a nominal orbital period rather than a pass-prediction service, and the Hubble, Tiangong, and Starlink catalog entries are static references. Alert thresholds are informational heuristics, not official emergency notifications. OrbitX does not predict earthquakes or replace authoritative space-weather, safety, or orbital sources.
+Provider availability varies. A displayed value may be live, stale, or a local fallback; status and freshness indicators vary by panel, so consult the original provider when precision matters. Some parts are intentionally illustrative: the ISS schedule is generated from a nominal orbital period rather than an orbital pass-prediction service, and the Hubble, Tiangong, and Starlink catalog entries are static references. Alerts use simple thresholds and are not official emergency notifications. OrbitX does not predict earthquakes or replace authoritative space-weather, safety, or orbital sources.
 
 ---
 
@@ -73,20 +109,24 @@ Provider availability varies. A displayed value may be live, stale, or a local f
 
 ```mermaid
 flowchart LR
-  Browser[Browser] --> App[React 18 application shell]
-  App --> Routes[React Router lazy-loaded stations]
-  Routes --> State[Context API and Redux Toolkit]
-  Routes --> Renderers[Three.js globe and Canvas charts]
-  State --> Hooks[Telemetry hooks and retry handling]
-  Hooks --> Providers[Public data providers]
-  App --> Storage[Browser localStorage]
-  GitHub[GitHub main branch] --> Netlify[Netlify production build]
-  GitHub --> Pages[GitHub Pages mirror]
+  Browser[Browser] --> Shell[React application shell]
+  Shell --> Router[React Router]
+  Router --> Stations[Lazy-loaded stations]
+  Stations --> Hooks[Data hooks]
+  Hooks --> Retry[Retry, polling, and response mapping]
+  Retry --> Providers[Public data providers]
+  Providers --> Retry
+  Retry --> Visuals[Three.js, Canvas 2D, and React UI]
+  Shell --> State[Context and Redux Toolkit]
+  State --> Local[Browser localStorage]
+  GitHub[Push to main] --> Netlify[Netlify production deploy]
+  GitHub --> Actions[GitHub Actions build]
+  Actions --> Pages[GitHub Pages mirror]
   Netlify --> Browser
   Pages --> Browser
 ```
 
-Route chunks load on demand. Context exposes shell preferences and selected telemetry, while Redux Toolkit owns comparison and notification state. Individual pages may request their own telemetry when they need a separate cadence or data set. The Three.js engine manages the globe's WebGL lifecycle; Canvas 2D renders the data charts.
+Route chunks load on demand. Context exposes preferences and shell telemetry, while Redux Toolkit owns comparison selections and notifications. Individual pages can request a feed at their own cadence. The Three.js engine owns WebGL setup and cleanup; Canvas 2D draws the data charts.
 
 ---
 
@@ -118,15 +158,15 @@ OrbitX has no user accounts or server-side storage. Preferences, compared cities
 
 | Station | Route | Capabilities |
 |---|---|---|
-| **Home** | `/` | 3D WebGL Earth with 5 data layers, interactive concentric orbit rings, world clocks, & live ticker |
-| **Explore** | `/explore/:citySlug` | 7-day temp, 24h AQI, pressure & humidity Canvas charts, debounced geocoding, seismic/lunar charts |
-| **Compare** | `/compare` | 4-city matrix with normalized 5-axis radar chart and synchronized Gauge/Table telemetry views |
-| **Satellites** | `/satellites/*` | Nested routes (`map`, `schedule`, `info`), ISS position feed, equirectangular map, and clearly illustrative schedule/catalog data |
-| **Alerts** | `/alerts` | Informational threshold-based feed across seismic, AQI, orbital & climate signals; not an emergency alert service |
-| **Aurora & Space** | `/aurora` | 3D aurora visualization, NOAA space-weather readings, K-index history, and interactive display controls |
-| **Earth Watch** | `/earth-watch` | NASA EONET disaster stream with `IntersectionObserver` infinite scroll, tectonic map, & precautions |
-| **Journal** | `/journal` | Client-side passcode-protected field ledger (`ProtectedRoute`) with validation, JSON backup & PNG export |
-| **Settings** | `/settings` | Measurement units (°C/°F), polling cadence, theme mode, Web Audio toggle, & privacy lock config |
+| **Home** | `/` | Interactive 3D Earth with overview, weather, AQI, seismic, and satellite layers; select a city marker or globe location to explore it. Orbit rings surface additional telemetry. |
+| **Explore** | `/explore/:citySlug` | Search or choose a city; inspect seven-day temperature and 24-hour AQI, pressure, humidity, seismic, and lunar views; pin a city for comparison. |
+| **Compare** | `/compare` | Compare up to four cities with a five-metric radar view and matching gauge/table presentations. |
+| **Satellites** | `/satellites/*` | Nested map, schedule, and info views. ISS position comes from a public feed; the pass schedule and non-ISS catalog entries are illustrative/static. |
+| **Alerts** | `/alerts` | Filter threshold-based AQI, seismic, orbital, and weather signals. These are informational heuristics, not emergency alerts. |
+| **Aurora & Space** | `/aurora` · `/space-weather` | NOAA K-index and solar-wind data alongside a Three.js aurora scene and space-weather history views. |
+| **Earth Watch** | `/earth-watch` | NASA natural-event feed, recent USGS earthquakes, tectonic visualization, category filters, and event precautions. |
+| **Journal** | `/journal` | Add tagged notes with a telemetry snapshot; keep entries locally and export/import JSON or download a PNG snapshot. |
+| **Settings** | `/settings` | Set units, refresh cadence, theme, optional audio, and the journal's convenience passcode gate. |
 | **About** | `/about` | Architecture documentation, PBE-III evaluation rubric mapping, station guide, & API attributions |
 
 ---
@@ -156,6 +196,7 @@ npm run preview
 
 ```text
 .github/workflows/      # GitHub Pages deployment workflow
+docs/screenshots/       # Product screenshots used in this README
 static/                 # Static files copied to the production site
 ├── _redirects          # Netlify SPA fallback rule (/* /index.html 200)
 ├── favicon.svg         # Brand orbital SVG icon
