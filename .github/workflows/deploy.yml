@@ -34,7 +34,9 @@ jobs:
         run: npm ci
 
       - name: Build production site
-        run: npm run build -- --base=/orbitx/
+        run: |
+          npm run build -- --base=/orbitx/
+          cp dist/index.html dist/404.html
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v5

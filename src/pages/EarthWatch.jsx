@@ -86,19 +86,45 @@ export function EarthWatch() {
           <span className="page-title__tag">NASA EONET & USGS</span>
         </h1>
         <p className="page-subtitle">
-          Real-time global natural event tracker, seismic activity feed, tectonic plate boundary overlay, & science-based outlook
+          Real-time global natural event tracker, seismic activity feed, tectonic plate boundary
+          overlay, & science-based outlook
         </p>
       </header>
 
       {/* Campaign Banner Header */}
-      <section className="campaign-tile" style={{ padding: 'var(--space-xl)', border: '1px solid var(--color-hairline)', backgroundColor: 'var(--color-soft-cloud)' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 'var(--space-md)' }}>
+      <section
+        className="campaign-tile"
+        style={{
+          padding: 'var(--space-xl)',
+          border: '1px solid var(--color-hairline)',
+          backgroundColor: 'var(--color-soft-cloud)',
+        }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: 'var(--space-md)',
+          }}
+        >
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-xs)' }}>
               <span className="swatch-dot" style={{ backgroundColor: 'var(--color-sale)' }}></span>
               <span className="badge-promo">EARTH OBSERVATORY MONITOR</span>
             </div>
-            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1rem, 3vw, 2rem)', color: 'var(--color-ink)', marginTop: '4px', textTransform: 'uppercase', overflowWrap: 'break-word', wordBreak: 'break-word' }}>
+            <h2
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: 'clamp(1rem, 3vw, 2rem)',
+                color: 'var(--color-ink)',
+                marginTop: '4px',
+                textTransform: 'uppercase',
+                overflowWrap: 'break-word',
+                wordBreak: 'break-word',
+              }}
+            >
               🌎 {eventsList.length} ACTIVE NATURAL EVENTS & {quakesList.length} 24H SEISMIC EVENTS
             </h2>
           </div>
@@ -109,14 +135,24 @@ export function EarthWatch() {
         </div>
 
         {/* EONET Event Category Legend */}
-        <Legend title="NATURAL EVENT CATEGORY KEY" items={[
-          { color: 'var(--color-sale)', label: 'Wildfires & Volcanic Eruptions' },
-          { color: 'var(--color-info)', label: 'Severe Storms & Coastal Flooding' },
-          { color: 'var(--color-accent-teal)', label: 'Ice Anomalies & Environmental Events' },
-        ]} />
+        <Legend
+          title="NATURAL EVENT CATEGORY KEY"
+          items={[
+            { color: 'var(--color-sale)', label: 'Wildfires & Volcanic Eruptions' },
+            { color: 'var(--color-info)', label: 'Severe Storms & Coastal Flooding' },
+            { color: 'var(--color-accent-teal)', label: 'Ice Anomalies & Environmental Events' },
+          ]}
+        />
 
         {/* Category Filter Chips */}
-        <div className="tab-strip" style={{ marginTop: 'var(--space-xl)', paddingTop: 'var(--space-md)', borderTop: '1px solid var(--color-hairline-soft)' }}>
+        <div
+          className="tab-strip"
+          style={{
+            marginTop: 'var(--space-xl)',
+            paddingTop: 'var(--space-md)',
+            borderTop: '1px solid var(--color-hairline-soft)',
+          }}
+        >
           {['All', 'Wildfires', 'Storms', 'Volcanoes'].map((cat) => (
             <button
               key={cat}
@@ -132,40 +168,107 @@ export function EarthWatch() {
 
       {/* 3.1 NASA EONET Live Natural Events Feed */}
       <section className="data-widget-card">
-        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-heading-md)', color: 'var(--color-ink)', marginBottom: 'var(--space-md)' }}>
+        <h2
+          style={{
+            fontFamily: 'var(--font-display)',
+            fontSize: 'var(--text-heading-md)',
+            color: 'var(--color-ink)',
+            marginBottom: 'var(--space-md)',
+          }}
+        >
           NASA EONET LIVE NATURAL DISASTER EVENTS FEED (CLICK EVENT FOR PRECAUTIONS)
         </h2>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-sm)' }}>
           {filteredEvents.length === 0 ? (
-            <div style={{ padding: 'var(--space-md)', color: 'var(--color-mute)' }}>No active natural events matching this category.</div>
+            <div style={{ padding: 'var(--space-md)', color: 'var(--color-mute)' }}>
+              No active natural events matching this category.
+            </div>
           ) : (
             <>
               {filteredEvents.slice(0, visibleCount).map((ev) => {
                 const isFire = ev.category.toLowerCase().includes('fire');
                 const isStorm = ev.category.toLowerCase().includes('storm');
                 const isVolcano = ev.category.toLowerCase().includes('volcano');
-                const badgeColor = isFire || isVolcano ? 'var(--color-sale)' : isStorm ? 'var(--color-info)' : 'var(--color-accent-teal)';
+                const badgeColor =
+                  isFire || isVolcano
+                    ? 'var(--color-sale)'
+                    : isStorm
+                      ? 'var(--color-info)'
+                      : 'var(--color-accent-teal)';
 
-                const activeDays = Math.max(1, Math.floor((Date.now() - new Date(ev.date).getTime()) / (1000 * 60 * 60 * 24)));
+                const activeDays = Math.max(
+                  1,
+                  Math.floor((Date.now() - new Date(ev.date).getTime()) / (1000 * 60 * 60 * 24))
+                );
 
                 return (
                   <div
                     key={ev.id}
-                    style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 16px', border: '1px solid var(--color-hairline-soft)', background: 'var(--color-canvas)', flexWrap: 'wrap', gap: '8px', cursor: 'pointer' }}
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      padding: '12px 16px',
+                      border: '1px solid var(--color-hairline-soft)',
+                      background: 'var(--color-canvas)',
+                      flexWrap: 'wrap',
+                      gap: '8px',
+                      cursor: 'pointer',
+                    }}
                     onClick={() => setSelectedEvent({ kind: 'eonet', ...ev })}
                   >
                     <div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+                      <div
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '8px',
+                          marginBottom: '4px',
+                        }}
+                      >
                         <span className="swatch-dot" style={{ backgroundColor: badgeColor }}></span>
-                        <span className="badge-promo" style={{ color: badgeColor, borderColor: badgeColor }}>{ev.category.toUpperCase()}</span>
-                        <span style={{ fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)', fontFamily: 'var(--font-mono)' }}>Active {activeDays} days</span>
+                        <span
+                          className="badge-promo"
+                          style={{ color: badgeColor, borderColor: badgeColor }}
+                        >
+                          {ev.category.toUpperCase()}
+                        </span>
+                        <span
+                          style={{
+                            fontSize: 'var(--text-caption-sm)',
+                            color: 'var(--color-mute)',
+                            fontFamily: 'var(--font-mono)',
+                          }}
+                        >
+                          Active {activeDays} days
+                        </span>
                       </div>
-                      <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-body-md)', color: 'var(--color-ink)' }}>{ev.title}</h3>
-                      <span style={{ fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)' }}>Location: {formatCoordinate(ev.lat, ev.lon)}</span>
+                      <h3
+                        style={{
+                          fontFamily: 'var(--font-display)',
+                          fontSize: 'var(--text-body-md)',
+                          color: 'var(--color-ink)',
+                        }}
+                      >
+                        {ev.title}
+                      </h3>
+                      <span
+                        style={{ fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)' }}
+                      >
+                        Location: {formatCoordinate(ev.lat, ev.lon)}
+                      </span>
                     </div>
 
-                    <button type="button" className="btn-secondary" style={{ height: '32px', padding: '0 12px', fontSize: 'var(--text-caption-sm)' }}>
+                    <button
+                      type="button"
+                      className="btn-secondary"
+                      style={{
+                        height: '32px',
+                        padding: '0 12px',
+                        fontSize: 'var(--text-caption-sm)',
+                      }}
+                    >
                       Safety Guidance →
                     </button>
                   </div>
@@ -177,10 +280,17 @@ export function EarthWatch() {
                   <button
                     type="button"
                     className="btn-secondary"
-                    onClick={() => setVisibleCount((prev) => Math.min(prev + 10, filteredEvents.length))}
-                    style={{ padding: '0 24px', height: '40px', fontSize: 'var(--text-caption-md)' }}
+                    onClick={() =>
+                      setVisibleCount((prev) => Math.min(prev + 10, filteredEvents.length))
+                    }
+                    style={{
+                      padding: '0 24px',
+                      height: '40px',
+                      fontSize: 'var(--text-caption-md)',
+                    }}
                   >
-                    Load More Events ({Math.min(visibleCount, filteredEvents.length)} of {filteredEvents.length}) ↓
+                    Load More Events ({Math.min(visibleCount, filteredEvents.length)} of{' '}
+                    {filteredEvents.length}) ↓
                   </button>
                   <div ref={sentinelRef} style={{ height: '4px', marginTop: '4px' }}></div>
                 </div>
@@ -193,80 +303,218 @@ export function EarthWatch() {
       {/* 3.3 Tectonic Plate Boundaries & Quake Overlay with Legend */}
       <div>
         <PlateBoundaryMap quakes={quakesList} />
-        <Legend title="PLATE BOUNDARY & SEISMIC MAGNITUDE KEY" items={[
-          { color: 'var(--color-accent-teal)', label: 'Tectonic Plate Boundaries (Dashed Lines)' },
-          { color: 'var(--color-sale)', label: 'Mag ≥ 5.0 Severe Quake' },
-          { color: 'var(--color-info)', label: 'Mag 4.0 - 4.9 Moderate Quake' },
-          { color: 'var(--color-success-bright)', label: 'Mag < 4.0 Light Quake' },
-        ]} />
+        <Legend
+          title="PLATE BOUNDARY & SEISMIC MAGNITUDE KEY"
+          items={[
+            {
+              color: 'var(--color-accent-teal)',
+              label: 'Tectonic Plate Boundaries (Dashed Lines)',
+            },
+            { color: 'var(--color-sale)', label: 'Mag ≥ 5.0 Severe Quake' },
+            { color: 'var(--color-info)', label: 'Mag 4.0 - 4.9 Moderate Quake' },
+            { color: 'var(--color-success-bright)', label: 'Mag < 4.0 Light Quake' },
+          ]}
+        />
       </div>
 
       {/* Near-Term Outlook Panel */}
-      <section className="data-widget-card" style={{ gap: 'var(--space-md)', marginTop: 'var(--space-md)' }}>
+      <section
+        className="data-widget-card"
+        style={{ gap: 'var(--space-md)', marginTop: 'var(--space-md)' }}
+      >
         <div>
           <span className="badge-promo">SCIENCE-BASED ENVIRONMENTAL OUTLOOK</span>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-heading-lg)', color: 'var(--color-ink)', marginTop: '4px' }}>
+          <h2
+            style={{
+              fontFamily: 'var(--font-display)',
+              fontSize: 'var(--text-heading-lg)',
+              color: 'var(--color-ink)',
+              marginTop: '4px',
+            }}
+          >
             3-Day Atmospheric & Geomagnetic Outlook
           </h2>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 'var(--space-md)' }}>
-          <div style={{ background: 'var(--color-canvas)', padding: '16px', border: '1px solid var(--color-hairline-soft)' }}>
-            <span style={{ fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)', textTransform: 'uppercase' }}>Local Temperature Outlook</span>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-heading-md)', fontWeight: 700, color: 'var(--color-accent-teal)', marginTop: '4px' }}>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+            gap: 'var(--space-md)',
+          }}
+        >
+          <div
+            style={{
+              background: 'var(--color-canvas)',
+              padding: '16px',
+              border: '1px solid var(--color-hairline-soft)',
+            }}
+          >
+            <span
+              style={{
+                fontSize: 'var(--text-caption-sm)',
+                color: 'var(--color-mute)',
+                textTransform: 'uppercase',
+              }}
+            >
+              Local Temperature Outlook
+            </span>
+            <div
+              style={{
+                fontFamily: 'var(--font-mono)',
+                fontSize: 'var(--text-heading-md)',
+                fontWeight: 700,
+                color: 'var(--color-accent-teal)',
+                marginTop: '4px',
+              }}
+            >
               {formatTemperature(weather.data?.temperature, units)}
             </div>
-            <p style={{ fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)', marginTop: '4px' }}>
+            <p
+              style={{
+                fontSize: 'var(--text-caption-sm)',
+                color: 'var(--color-mute)',
+                marginTop: '4px',
+              }}
+            >
               {weather.data?.daily?.length
                 ? `High ${weather.data.daily[0].maxTemp}°${units === 'imperial' ? 'F' : 'C'} / Low ${weather.data.daily[0].minTemp}°${units === 'imperial' ? 'F' : 'C'}`
                 : 'Nominal atmospheric profile'}
             </p>
           </div>
 
-          <div style={{ background: 'var(--color-canvas)', padding: '16px', border: '1px solid var(--color-hairline-soft)' }}>
-            <span style={{ fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)', textTransform: 'uppercase' }}>Geomagnetic Activity</span>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-heading-md)', fontWeight: 700, color: spaceWeather.data?.kpStatus === 'alert' ? 'var(--color-sale)' : 'var(--color-success-bright)', marginTop: '4px' }}>
+          <div
+            style={{
+              background: 'var(--color-canvas)',
+              padding: '16px',
+              border: '1px solid var(--color-hairline-soft)',
+            }}
+          >
+            <span
+              style={{
+                fontSize: 'var(--text-caption-sm)',
+                color: 'var(--color-mute)',
+                textTransform: 'uppercase',
+              }}
+            >
+              Geomagnetic Activity
+            </span>
+            <div
+              style={{
+                fontFamily: 'var(--font-mono)',
+                fontSize: 'var(--text-heading-md)',
+                fontWeight: 700,
+                color:
+                  spaceWeather.data?.kpStatus === 'alert'
+                    ? 'var(--color-sale)'
+                    : 'var(--color-success-bright)',
+                marginTop: '4px',
+              }}
+            >
               Kp {spaceWeather.data?.kpIndex ?? 2} (SWPC)
             </div>
-            <p style={{ fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)', marginTop: '4px' }}>
+            <p
+              style={{
+                fontSize: 'var(--text-caption-sm)',
+                color: 'var(--color-mute)',
+                marginTop: '4px',
+              }}
+            >
               Aurora Likelihood: {spaceWeather.data?.auroraLikelihood || 'Low'}
             </p>
           </div>
         </div>
 
         {/* Permanent Science Disclaimer Notice */}
-        <div style={{ padding: '12px 16px', background: 'var(--color-soft-cloud)', border: '1px solid var(--color-hairline)', borderRadius: 'var(--radius-none)', display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <div
+          style={{
+            padding: '12px 16px',
+            background: 'var(--color-soft-cloud)',
+            border: '1px solid var(--color-hairline)',
+            borderRadius: 'var(--radius-none)',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '10px',
+          }}
+        >
           <span style={{ fontSize: '18px' }}>ℹ️</span>
           <span style={{ fontSize: 'var(--text-caption-md)', color: 'var(--color-ink)' }}>
-            <strong>Scientific Notice:</strong> Earthquake prediction is not possible with current science — this outlook covers weather and space weather only (USGS).
+            <strong>Scientific Notice:</strong> Earthquake prediction is not possible with current
+            science — this outlook covers weather and space weather only (USGS).
           </span>
         </div>
       </section>
 
       {/* Personal Field Notes Preview Card */}
       <section className="data-widget-card">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 'var(--space-sm)' }}>
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: 'var(--space-sm)',
+          }}
+        >
           <div>
             <span className="badge-promo">OBSERVER FIELD NOTES (ANECDOTAL LOG)</span>
-            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-heading-md)', color: 'var(--color-ink)', marginTop: '4px' }}>
+            <h2
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: 'var(--text-heading-md)',
+                color: 'var(--color-ink)',
+                marginTop: '4px',
+              }}
+            >
               Personal Observation Journal
             </h2>
           </div>
-          <button type="button" className="btn-secondary" style={{ height: '36px', padding: '0 16px' }} onClick={() => navigate('/journal')}>
+          <button
+            type="button"
+            className="btn-secondary"
+            style={{ height: '36px', padding: '0 16px' }}
+            onClick={() => navigate('/journal')}
+          >
             Open Full Ledger →
           </button>
         </div>
 
         {fieldNotes.length === 0 ? (
           <p style={{ color: 'var(--color-mute)', marginTop: 'var(--space-sm)' }}>
-            No personal animal behavior notes logged yet. Log notes in your <strong style={{ color: 'var(--color-ink)' }}>Journal</strong> under the "Animal Behavior Note" tag.
+            No personal animal behavior notes logged yet. Log notes in your{' '}
+            <strong style={{ color: 'var(--color-ink)' }}>Journal</strong> under the "Animal
+            Behavior Note" tag.
           </p>
         ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: 'var(--space-md)' }}>
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '8px',
+              marginTop: 'var(--space-md)',
+            }}
+          >
             {fieldNotes.slice(0, 3).map((note) => (
-              <div key={note.id} style={{ background: 'var(--color-canvas)', padding: '12px 16px', border: '1px solid var(--color-hairline-soft)' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)', marginBottom: '4px' }}>
-                  <span>{new Date(note.timestamp).toLocaleDateString()} • {note.location}</span>
+              <div
+                key={note.id}
+                style={{
+                  background: 'var(--color-canvas)',
+                  padding: '12px 16px',
+                  border: '1px solid var(--color-hairline-soft)',
+                }}
+              >
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    fontSize: 'var(--text-caption-sm)',
+                    color: 'var(--color-mute)',
+                    marginBottom: '4px',
+                  }}
+                >
+                  <span>
+                    {new Date(note.timestamp).toLocaleDateString()} • {note.location}
+                  </span>
                   <span className="badge-promo">{note.tag}</span>
                 </div>
                 <p style={{ fontStyle: 'italic', color: 'var(--color-ink)' }}>"{note.note}"</p>
@@ -296,7 +544,9 @@ export function EarthWatch() {
 
             <div className="data-widget-card">
               <span className="instrument-gauge__label">Event Title & Source</span>
-              <p style={{ fontWeight: 600, color: 'var(--color-ink)', margin: '4px 0' }}>{selectedEvent.title}</p>
+              <p style={{ fontWeight: 600, color: 'var(--color-ink)', margin: '4px 0' }}>
+                {selectedEvent.title}
+              </p>
               {selectedEvent.link && (
                 <a
                   href={selectedEvent.link}
@@ -312,21 +562,50 @@ export function EarthWatch() {
 
             {/* Public Safety Precautions Section (§4) */}
             <div className="data-widget-card" style={{ background: 'var(--color-canvas)' }}>
-              <span className="badge-promo" style={{ color: 'var(--color-sale)', borderColor: 'var(--color-sale)' }}>
+              <span
+                className="badge-promo"
+                style={{ color: 'var(--color-sale)', borderColor: 'var(--color-sale)' }}
+              >
                 🛡️ PUBLIC SAFETY PRECAUTIONS
               </span>
-              <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-heading-md)', color: 'var(--color-ink)', marginTop: '4px' }}>
+              <h3
+                style={{
+                  fontFamily: 'var(--font-display)',
+                  fontSize: 'var(--text-heading-md)',
+                  color: 'var(--color-ink)',
+                  marginTop: '4px',
+                }}
+              >
                 Recommended Action Guidance
               </h3>
 
-              <ul style={{ paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px', fontSize: 'var(--text-caption-md)', color: 'var(--color-ink)' }}>
+              <ul
+                style={{
+                  paddingLeft: '20px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '8px',
+                  fontSize: 'var(--text-caption-md)',
+                  color: 'var(--color-ink)',
+                }}
+              >
                 {getPrecautionsForCategory(selectedEvent.category || '').map((item, idx) => (
                   <li key={idx}>{item}</li>
                 ))}
               </ul>
 
-              <p style={{ fontSize: '11px', color: 'var(--color-mute)', fontStyle: 'italic', marginTop: '8px', borderTop: '1px solid var(--color-hairline-soft)', paddingTop: '6px' }}>
-                General preparedness guidance — always follow official instructions from local emergency authorities in an actual event.
+              <p
+                style={{
+                  fontSize: '11px',
+                  color: 'var(--color-mute)',
+                  fontStyle: 'italic',
+                  marginTop: '8px',
+                  borderTop: '1px solid var(--color-hairline-soft)',
+                  paddingTop: '6px',
+                }}
+              >
+                General preparedness guidance — always follow official instructions from local
+                emergency authorities in an actual event.
               </p>
             </div>
           </div>

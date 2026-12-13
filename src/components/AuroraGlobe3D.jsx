@@ -2,17 +2,77 @@ import { useRef, useEffect, useState } from 'react';
 import * as THREE from 'three';
 import { COLOR_TOKENS } from '../utils/colorTokens.js';
 import { useSettings } from '../context/SettingsContext.jsx';
-import { playTelemetryClick, playTelemetryPing, toggleCosmicDrone } from '../utils/soundSynthesizer.js';
+import {
+  playTelemetryClick,
+  playTelemetryPing,
+  toggleCosmicDrone,
+} from '../utils/soundSynthesizer.js';
 import '../styles/components/canvasChart.css';
 
 const AURORA_STATIONS = [
-  { name: 'Tromsø', country: 'Norway', lat: 69.65, lon: 18.96, minKp: 1, desc: 'Prime Arctic auroral corridor — overhead curtains on nearly every clear winter night.', idealIso: 'ISO 1600, 4s, f/2.0' },
-  { name: 'Fairbanks', country: 'Alaska, USA', lat: 64.84, lon: -147.72, minKp: 2, desc: 'Underneath auroral oval footprint with rapid dynamic coronas.', idealIso: 'ISO 3200, 6s, f/1.8' },
-  { name: 'Reykjavik', country: 'Iceland', lat: 64.14, lon: -21.94, minKp: 2, desc: 'Vivid green ribbons cascading over volcanic terrain and glaciers.', idealIso: 'ISO 1600, 5s, f/2.8' },
-  { name: 'Yellowknife', country: 'Canada', lat: 62.45, lon: -114.37, minKp: 2, desc: 'Sub-Arctic dark sky preserve with 90%+ annual viewing clarity.', idealIso: 'ISO 3200, 4s, f/1.4' },
-  { name: 'Edinburgh', country: 'Scotland, UK', lat: 55.95, lon: -3.18, minKp: 5, desc: 'Northern horizon glows green and magenta during G1+ geomagnetic storms.', idealIso: 'ISO 3200, 10s, f/1.8' },
-  { name: 'Seattle', country: 'Washington, USA', lat: 47.60, lon: -122.33, minKp: 6, desc: 'Mid-latitude visibility with pillar rays during G2+ geomagnetic storms.', idealIso: 'ISO 6400, 12s, f/1.4' },
-  { name: 'Hanle Observatory', country: 'Ladakh, India', lat: 32.78, lon: 78.96, minKp: 8, desc: 'Hanle Dark Sky Reserve (4,500m) — Stable Auroral Red (SAR) arc observed during G4/G5 storms.', idealIso: 'ISO 6400, 20s, f/1.4' },
+  {
+    name: 'Tromsø',
+    country: 'Norway',
+    lat: 69.65,
+    lon: 18.96,
+    minKp: 1,
+    desc: 'Prime Arctic auroral corridor — overhead curtains on nearly every clear winter night.',
+    idealIso: 'ISO 1600, 4s, f/2.0',
+  },
+  {
+    name: 'Fairbanks',
+    country: 'Alaska, USA',
+    lat: 64.84,
+    lon: -147.72,
+    minKp: 2,
+    desc: 'Underneath auroral oval footprint with rapid dynamic coronas.',
+    idealIso: 'ISO 3200, 6s, f/1.8',
+  },
+  {
+    name: 'Reykjavik',
+    country: 'Iceland',
+    lat: 64.14,
+    lon: -21.94,
+    minKp: 2,
+    desc: 'Vivid green ribbons cascading over volcanic terrain and glaciers.',
+    idealIso: 'ISO 1600, 5s, f/2.8',
+  },
+  {
+    name: 'Yellowknife',
+    country: 'Canada',
+    lat: 62.45,
+    lon: -114.37,
+    minKp: 2,
+    desc: 'Sub-Arctic dark sky preserve with 90%+ annual viewing clarity.',
+    idealIso: 'ISO 3200, 4s, f/1.4',
+  },
+  {
+    name: 'Edinburgh',
+    country: 'Scotland, UK',
+    lat: 55.95,
+    lon: -3.18,
+    minKp: 5,
+    desc: 'Northern horizon glows green and magenta during G1+ geomagnetic storms.',
+    idealIso: 'ISO 3200, 10s, f/1.8',
+  },
+  {
+    name: 'Seattle',
+    country: 'Washington, USA',
+    lat: 47.6,
+    lon: -122.33,
+    minKp: 6,
+    desc: 'Mid-latitude visibility with pillar rays during G2+ geomagnetic storms.',
+    idealIso: 'ISO 6400, 12s, f/1.4',
+  },
+  {
+    name: 'Hanle Observatory',
+    country: 'Ladakh, India',
+    lat: 32.78,
+    lon: 78.96,
+    minKp: 8,
+    desc: 'Hanle Dark Sky Reserve (4,500m) — Stable Auroral Red (SAR) arc observed during G4/G5 storms.',
+    idealIso: 'ISO 6400, 20s, f/1.4',
+  },
 ];
 
 function latLonToVec3(lat, lon, radius = 1) {
@@ -64,19 +124,81 @@ function createProceduralEarthTexture() {
 
   const continents = [
     // North America
-    [[-160, 70], [-140, 65], [-120, 60], [-100, 50], [-75, 45], [-60, 45], [-70, 30], [-90, 20], [-105, 25], [-125, 35], [-145, 55]],
+    [
+      [-160, 70],
+      [-140, 65],
+      [-120, 60],
+      [-100, 50],
+      [-75, 45],
+      [-60, 45],
+      [-70, 30],
+      [-90, 20],
+      [-105, 25],
+      [-125, 35],
+      [-145, 55],
+    ],
     // Eurasia
-    [[-10, 35], [20, 38], [35, 45], [60, 60], [100, 70], [140, 65], [140, 35], [100, 10], [80, 8], [65, 25], [45, 25], [10, 60], [-5, 50]],
+    [
+      [-10, 35],
+      [20, 38],
+      [35, 45],
+      [60, 60],
+      [100, 70],
+      [140, 65],
+      [140, 35],
+      [100, 10],
+      [80, 8],
+      [65, 25],
+      [45, 25],
+      [10, 60],
+      [-5, 50],
+    ],
     // South America
-    [[-80, 10], [-60, 10], [-35, -5], [-40, -20], [-60, -40], [-70, -55], [-75, -45], [-80, -20]],
+    [
+      [-80, 10],
+      [-60, 10],
+      [-35, -5],
+      [-40, -20],
+      [-60, -40],
+      [-70, -55],
+      [-75, -45],
+      [-80, -20],
+    ],
     // Africa
-    [[-15, 35], [30, 32], [50, 12], [40, -15], [30, -34], [18, -34], [10, -5], [-15, 12]],
+    [
+      [-15, 35],
+      [30, 32],
+      [50, 12],
+      [40, -15],
+      [30, -34],
+      [18, -34],
+      [10, -5],
+      [-15, 12],
+    ],
     // Australia
-    [[115, -15], [150, -15], [150, -38], [115, -35]],
+    [
+      [115, -15],
+      [150, -15],
+      [150, -38],
+      [115, -35],
+    ],
     // Greenland
-    [[-50, 60], [-20, 70], [-30, 80], [-60, 75]],
+    [
+      [-50, 60],
+      [-20, 70],
+      [-30, 80],
+      [-60, 75],
+    ],
     // Antarctica perimeter
-    [[-180, -78], [-90, -75], [0, -72], [90, -75], [180, -78], [180, -90], [-180, -90]],
+    [
+      [-180, -78],
+      [-90, -75],
+      [0, -72],
+      [90, -75],
+      [180, -78],
+      [180, -90],
+      [-180, -90],
+    ],
   ];
 
   continents.forEach((poly) => {
@@ -94,16 +216,16 @@ function createProceduralEarthTexture() {
 
   // Glowing Night City Clusters (London, Paris, NYC, Tokyo, Delhi, Mumbai, Hanle, etc.)
   const cityDots = [
-    [77.2, 28.6],   // New Delhi
-    [72.8, 19.0],   // Mumbai
-    [78.9, 32.8],   // Hanle Observatory Ladakh
-    [-74.0, 40.7],  // New York
-    [-0.1, 51.5],   // London
-    [2.3, 48.8],    // Paris
-    [139.6, 35.6],  // Tokyo
+    [77.2, 28.6], // New Delhi
+    [72.8, 19.0], // Mumbai
+    [78.9, 32.8], // Hanle Observatory Ladakh
+    [-74.0, 40.7], // New York
+    [-0.1, 51.5], // London
+    [2.3, 48.8], // Paris
+    [139.6, 35.6], // Tokyo
     [151.2, -33.8], // Sydney
-    [-21.9, 64.1],  // Reykjavik
-    [18.9, 69.6],   // Tromsø
+    [-21.9, 64.1], // Reykjavik
+    [18.9, 69.6], // Tromsø
     [-147.7, 64.8], // Fairbanks
   ];
 
@@ -192,7 +314,7 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
     playTelemetryClick(soundEnabled);
     // Calculate target rotations to center Earth on selected station
     const targetY = -((station.lon + 90) * Math.PI) / 180;
-    const targetX = ((station.lat - 45) * Math.PI) / 180 * 0.45;
+    const targetX = (((station.lat - 45) * Math.PI) / 180) * 0.45;
     targetRotationRef.current = { y: targetY, x: targetX, active: true };
   }
 
@@ -222,7 +344,11 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
     camera.position.set(0, 2.4, 2.0);
     camera.lookAt(0, 0, 0);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: true,
+      powerPreference: 'high-performance',
+    });
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 2, 2));
     renderer.domElement.style.width = '100%';
@@ -272,8 +398,8 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
       colorMode === 'crimson' || effectiveKp >= 7
         ? COLOR_TOKENS.crimson
         : colorMode === 'violet'
-        ? COLOR_TOKENS.violet
-        : COLOR_TOKENS.accentTeal;
+          ? COLOR_TOKENS.violet
+          : COLOR_TOKENS.accentTeal;
     const secondaryToken = isStormMode ? COLOR_TOKENS.magenta : COLOR_TOKENS.auroraCyan;
 
     const primaryAuroraHex = primaryToken.threeHex;
@@ -398,7 +524,7 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
     const rayPositions = new Float32Array(rayPillarCount * 2 * 3);
     for (let i = 0; i < rayPillarCount; i++) {
       const angle = (i / rayPillarCount) * Math.PI * 2;
-      const rBase = ringRadius * (1.0 + (Math.sin(i * 3) * 0.03));
+      const rBase = ringRadius * (1.0 + Math.sin(i * 3) * 0.03);
       const rTop = rBase * 1.06;
       const yBase = ringY;
       const yTop = ringY + 0.15 + effectiveKp * 0.022;
@@ -576,7 +702,10 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
         const tr = targetRotationRef.current;
         earthGroup.rotation.y += (tr.y - earthGroup.rotation.y) * 0.06;
         earthGroup.rotation.x += (tr.x - earthGroup.rotation.x) * 0.06;
-        if (Math.abs(tr.y - earthGroup.rotation.y) < 0.005 && Math.abs(tr.x - earthGroup.rotation.x) < 0.005) {
+        if (
+          Math.abs(tr.y - earthGroup.rotation.y) < 0.005 &&
+          Math.abs(tr.x - earthGroup.rotation.x) < 0.005
+        ) {
           tr.active = false;
         }
       }
@@ -597,8 +726,7 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
 
         // Sinusoidal auroral curtain wave folding
         const wave =
-          Math.sin(theta * 6 + time * 2.4) * 0.04 +
-          Math.cos(theta * 14 - time * 1.6) * 0.018;
+          Math.sin(theta * 6 + time * 2.4) * 0.04 + Math.cos(theta * 14 - time * 1.6) * 0.018;
 
         const newR = baseRadius[i] + wave;
         pArr[i * 3] = newR * baseCos[i];
@@ -668,17 +796,23 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
   const viewingLikelihood = isStationActive
     ? 'Optimal Viewing (Auroral Oval Overhead)'
     : effectiveKp + 1 === selectedStation.minKp
-    ? 'Fringe Visibility (Look North Horizon)'
-    : `Sub-Threshold (Requires Kp ≥ ${selectedStation.minKp})`;
+      ? 'Fringe Visibility (Look North Horizon)'
+      : `Sub-Threshold (Requires Kp ≥ ${selectedStation.minKp})`;
 
   function toggleFullscreen() {
     playTelemetryClick(soundEnabled);
     const elem = mountRef.current;
     if (!elem) return;
     if (!document.fullscreenElement) {
-      elem.requestFullscreen?.().then(() => setIsFullscreen(true)).catch(() => {});
+      elem
+        .requestFullscreen?.()
+        .then(() => setIsFullscreen(true))
+        .catch(() => {});
     } else {
-      document.exitFullscreen?.().then(() => setIsFullscreen(false)).catch(() => {});
+      document
+        .exitFullscreen?.()
+        .then(() => setIsFullscreen(false))
+        .catch(() => {});
     }
   }
 
@@ -686,31 +820,51 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
     <div className="chart-card" style={{ padding: 'var(--space-lg)', position: 'relative' }}>
       <div className="chart-card__header">
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px', flexWrap: 'wrap' }}>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              marginBottom: '4px',
+              flexWrap: 'wrap',
+            }}
+          >
             <span
               className="swatch-dot"
-              style={{ backgroundColor: effectiveKp >= 5 ? 'var(--color-sale)' : 'var(--color-accent-teal)' }}
+              style={{
+                backgroundColor:
+                  effectiveKp >= 5 ? 'var(--color-sale)' : 'var(--color-accent-teal)',
+              }}
             ></span>
             <span className="badge-promo">3D OVATION AURORA LIGHTING ENGINE</span>
             <span
               className="badge-promo"
-              style={{ color: effectiveKp >= 5 ? 'var(--color-sale)' : 'var(--color-success-bright)', borderColor: effectiveKp >= 5 ? 'var(--color-sale)' : 'var(--color-success-bright)' }}
+              style={{
+                color: effectiveKp >= 5 ? 'var(--color-sale)' : 'var(--color-success-bright)',
+                borderColor: effectiveKp >= 5 ? 'var(--color-sale)' : 'var(--color-success-bright)',
+              }}
             >
               {effectiveKp >= 8
                 ? '🔴 G4/G5 EXTREME GEOMAGNETIC STORM'
                 : effectiveKp >= 5
-                ? '🚨 ACTIVE GEOMAGNETIC STORM'
-                : 'NOMINAL POLAR CAP'}
+                  ? '🚨 ACTIVE GEOMAGNETIC STORM'
+                  : 'NOMINAL POLAR CAP'}
             </span>
             {simulatedKp !== null && (
-              <span className="badge-promo" style={{ color: COLOR_TOKENS.amber.hexStr, borderColor: COLOR_TOKENS.amber.hexStr }}>
+              <span
+                className="badge-promo"
+                style={{ color: COLOR_TOKENS.amber.hexStr, borderColor: COLOR_TOKENS.amber.hexStr }}
+              >
                 SIMULATION OVERRIDE ACTIVE (Kp {simulatedKp})
               </span>
             )}
           </div>
-          <h2 className="chart-card__title">Interactive 3D Northern Lights (Aurora Borealis & Australis)</h2>
+          <h2 className="chart-card__title">
+            Interactive 3D Northern Lights (Aurora Borealis & Australis)
+          </h2>
           <span className="chart-card__subtitle">
-            3D WebGL Earth with animated undulating ionospheric curtains, ray pillars, dynamic lighting, and NOAA SWPC planetary Kp telemetry
+            3D WebGL Earth with animated undulating ionospheric curtains, ray pillars, dynamic
+            lighting, and NOAA SWPC planetary Kp telemetry
           </span>
         </div>
 
@@ -719,7 +873,10 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
           <button
             type="button"
             className={`filter-chip ${cameraView === 'northPole' ? 'filter-chip--active' : ''}`}
-            onClick={() => { playTelemetryClick(soundEnabled); setCameraView('northPole'); }}
+            onClick={() => {
+              playTelemetryClick(soundEnabled);
+              setCameraView('northPole');
+            }}
             style={{ fontSize: '11px', padding: '4px 10px' }}
           >
             🧭 Arctic (North Pole)
@@ -727,7 +884,10 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
           <button
             type="button"
             className={`filter-chip ${cameraView === 'southPole' ? 'filter-chip--active' : ''}`}
-            onClick={() => { playTelemetryClick(soundEnabled); setCameraView('southPole'); }}
+            onClick={() => {
+              playTelemetryClick(soundEnabled);
+              setCameraView('southPole');
+            }}
             style={{ fontSize: '11px', padding: '4px 10px' }}
           >
             🐧 Antarctic (South Pole)
@@ -735,7 +895,10 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
           <button
             type="button"
             className={`filter-chip ${cameraView === 'perspective' ? 'filter-chip--active' : ''}`}
-            onClick={() => { playTelemetryClick(soundEnabled); setCameraView('perspective'); }}
+            onClick={() => {
+              playTelemetryClick(soundEnabled);
+              setCameraView('perspective');
+            }}
             style={{ fontSize: '11px', padding: '4px 10px' }}
           >
             🌍 Global 3D
@@ -743,35 +906,38 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
           <button
             type="button"
             className={`filter-chip ${cameraView === 'india' ? 'filter-chip--active' : ''}`}
-            onClick={() => { playTelemetryClick(soundEnabled); setCameraView('india'); }}
+            onClick={() => {
+              playTelemetryClick(soundEnabled);
+              setCameraView('india');
+            }}
             style={{ fontSize: '11px', padding: '4px 10px' }}
           >
             🇮🇳 Hanle (India)
           </button>
           <button
             type="button"
-            className="btn-secondary"
-            onClick={() => { playTelemetryClick(soundEnabled); setAutoRotate(!autoRotate); }}
-            style={{ height: '28px', padding: '0 10px', fontSize: '11px' }}
+            className="btn-secondary btn-secondary--compact"
+            onClick={() => {
+              playTelemetryClick(soundEnabled);
+              setAutoRotate(!autoRotate);
+            }}
           >
             {autoRotate ? '⏸️ Pause Orbit' : '▶️ Auto-Rotate'}
           </button>
           <button
             type="button"
-            className={`btn-secondary ${isAudioActive ? 'filter-chip--active' : ''}`}
+            className={`btn-secondary btn-secondary--compact ${isAudioActive ? 'filter-chip--active' : ''}`}
             onClick={toggleAudio}
             aria-label={isAudioActive ? 'Mute cosmic audio drone' : 'Enable cosmic audio drone'}
-            style={{ height: '28px', padding: '0 10px', fontSize: '11px' }}
             title="Toggle Ethereal Cosmic Drone Audio"
           >
             {isAudioActive ? '🔊 Cosmic Audio' : '🔇 Audio Off'}
           </button>
           <button
             type="button"
-            className="btn-secondary"
+            className="btn-secondary btn-secondary--compact"
             onClick={toggleFullscreen}
             aria-label="Toggle fullscreen 3D Aurora viewport"
-            style={{ height: '28px', padding: '0 10px', fontSize: '11px' }}
             title="Toggle Fullscreen 3D Viewport"
           >
             ⛶ Fullscreen
@@ -780,13 +946,30 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
       </div>
 
       {/* Evaluator Live Simulation & Stress-Test Bar */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', padding: '8px 0', borderBottom: '1px solid var(--color-hairline-soft)' }}>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: '8px',
+          padding: '8px 0',
+          borderBottom: '1px solid var(--color-hairline-soft)',
+        }}
+      >
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-          <span style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--color-mute)' }}>EVALUATION STRESS-TEST:</span>
+          <span
+            style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--color-mute)' }}
+          >
+            EVALUATION STRESS-TEST:
+          </span>
           <button
             type="button"
             className={`filter-chip ${simulatedKp === null ? 'filter-chip--active' : ''}`}
-            onClick={() => { playTelemetryClick(soundEnabled); setSimulatedKp(null); }}
+            onClick={() => {
+              playTelemetryClick(soundEnabled);
+              setSimulatedKp(null);
+            }}
             style={{ fontSize: '11px', padding: '2px 8px' }}
           >
             📡 Live SWPC (Kp {kpIndex})
@@ -794,7 +977,10 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
           <button
             type="button"
             className={`filter-chip ${simulatedKp === 1 ? 'filter-chip--active' : ''}`}
-            onClick={() => { playTelemetryClick(soundEnabled); setSimulatedKp(1); }}
+            onClick={() => {
+              playTelemetryClick(soundEnabled);
+              setSimulatedKp(1);
+            }}
             style={{ fontSize: '11px', padding: '2px 8px' }}
           >
             Quiet (Kp 1)
@@ -802,7 +988,10 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
           <button
             type="button"
             className={`filter-chip ${simulatedKp === 4 ? 'filter-chip--active' : ''}`}
-            onClick={() => { playTelemetryClick(soundEnabled); setSimulatedKp(4); }}
+            onClick={() => {
+              playTelemetryClick(soundEnabled);
+              setSimulatedKp(4);
+            }}
             style={{ fontSize: '11px', padding: '2px 8px' }}
           >
             Active (Kp 4)
@@ -810,7 +999,10 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
           <button
             type="button"
             className={`filter-chip ${simulatedKp === 6 ? 'filter-chip--active' : ''}`}
-            onClick={() => { playTelemetryClick(soundEnabled); setSimulatedKp(6); }}
+            onClick={() => {
+              playTelemetryClick(soundEnabled);
+              setSimulatedKp(6);
+            }}
             style={{ fontSize: '11px', padding: '2px 8px' }}
           >
             G2 Storm (Kp 6)
@@ -818,7 +1010,10 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
           <button
             type="button"
             className={`filter-chip ${simulatedKp === 9 ? 'filter-chip--active' : ''}`}
-            onClick={() => { playTelemetryClick(soundEnabled); setSimulatedKp(9); }}
+            onClick={() => {
+              playTelemetryClick(soundEnabled);
+              setSimulatedKp(9);
+            }}
             style={{ fontSize: '11px', padding: '2px 8px' }}
           >
             🔴 G5 Extreme SAR (Kp 9)
@@ -826,11 +1021,18 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-          <span style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--color-mute)' }}>SPECTRUM:</span>
+          <span
+            style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--color-mute)' }}
+          >
+            SPECTRUM:
+          </span>
           <button
             type="button"
             className={`filter-chip ${colorMode === 'emerald' ? 'filter-chip--active' : ''}`}
-            onClick={() => { playTelemetryClick(soundEnabled); setColorMode('emerald'); }}
+            onClick={() => {
+              playTelemetryClick(soundEnabled);
+              setColorMode('emerald');
+            }}
             style={{ fontSize: '11px', padding: '2px 8px' }}
           >
             🟢 557.7nm (Oxygen)
@@ -838,7 +1040,10 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
           <button
             type="button"
             className={`filter-chip ${colorMode === 'violet' ? 'filter-chip--active' : ''}`}
-            onClick={() => { playTelemetryClick(soundEnabled); setColorMode('violet'); }}
+            onClick={() => {
+              playTelemetryClick(soundEnabled);
+              setColorMode('violet');
+            }}
             style={{ fontSize: '11px', padding: '2px 8px' }}
           >
             🟣 630nm (Nitrogen)
@@ -846,19 +1051,34 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
           <button
             type="button"
             className={`filter-chip ${colorMode === 'crimson' ? 'filter-chip--active' : ''}`}
-            onClick={() => { playTelemetryClick(soundEnabled); setColorMode('crimson'); }}
+            onClick={() => {
+              playTelemetryClick(soundEnabled);
+              setColorMode('crimson');
+            }}
             style={{ fontSize: '11px', padding: '2px 8px' }}
           >
             🔴 SAR Arc
           </button>
 
-          <span style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--color-mute)', marginLeft: '6px' }}>SPEED:</span>
+          <span
+            style={{
+              fontSize: '11px',
+              fontFamily: 'var(--font-mono)',
+              color: 'var(--color-mute)',
+              marginLeft: '6px',
+            }}
+          >
+            SPEED:
+          </span>
           {[0.5, 1.0, 2.0].map((spd) => (
             <button
               key={spd}
               type="button"
               className={`filter-chip ${waveSpeed === spd ? 'filter-chip--active' : ''}`}
-              onClick={() => { playTelemetryClick(soundEnabled); setWaveSpeed(spd); }}
+              onClick={() => {
+                playTelemetryClick(soundEnabled);
+                setWaveSpeed(spd);
+              }}
               style={{ fontSize: '11px', padding: '2px 8px' }}
             >
               {spd}x
@@ -917,7 +1137,9 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
               }}
             >
               <span style={{ color: COLOR_TOKENS.mute.hexStr }}>Equatorward Reach: </span>
-              <strong style={{ color: COLOR_TOKENS.accentTeal.hexStr }}>{equatorwardLat}°N Latitude</strong>
+              <strong style={{ color: COLOR_TOKENS.accentTeal.hexStr }}>
+                {equatorwardLat}°N Latitude
+              </strong>
             </div>
             <div
               style={{
@@ -930,8 +1152,13 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
               }}
             >
               <span style={{ color: COLOR_TOKENS.mute.hexStr }}>IMF Bz Coupling: </span>
-              <strong style={{ color: imfBz < 0 ? COLOR_TOKENS.emeraldBright.hexStr : COLOR_TOKENS.amber.hexStr }}>
-                {imfBz} nT ({imfBz < 0 ? 'Southward / Direct Solar Inflow' : 'Northward / Shielded'})
+              <strong
+                style={{
+                  color: imfBz < 0 ? COLOR_TOKENS.emeraldBright.hexStr : COLOR_TOKENS.amber.hexStr,
+                }}
+              >
+                {imfBz} nT ({imfBz < 0 ? 'Southward / Direct Solar Inflow' : 'Northward / Shielded'}
+                )
               </strong>
             </div>
             <div
@@ -962,9 +1189,21 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
             }}
           >
             <div style={{ color: COLOR_TOKENS.mute.hexStr, fontSize: '10px' }}>TARGET STATION:</div>
-            <div style={{ fontWeight: 700, color: COLOR_TOKENS.accentTeal.hexStr }}>{selectedStation.name}</div>
-            <div style={{ fontSize: '11px', marginTop: '2px', color: isStationActive ? COLOR_TOKENS.emeraldBright.hexStr : COLOR_TOKENS.ash.hexStr }}>
-              {isStationActive ? '✨ Aurora Visible Overhead' : `Requires Kp ≥ ${selectedStation.minKp}`}
+            <div style={{ fontWeight: 700, color: COLOR_TOKENS.accentTeal.hexStr }}>
+              {selectedStation.name}
+            </div>
+            <div
+              style={{
+                fontSize: '11px',
+                marginTop: '2px',
+                color: isStationActive
+                  ? COLOR_TOKENS.emeraldBright.hexStr
+                  : COLOR_TOKENS.ash.hexStr,
+              }}
+            >
+              {isStationActive
+                ? '✨ Aurora Visible Overhead'
+                : `Requires Kp ≥ ${selectedStation.minKp}`}
             </div>
           </div>
         </div>
@@ -995,12 +1234,35 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
 
       {/* Station Selector & Live Viewing Forecast Matrix */}
       <div style={{ marginTop: 'var(--space-md)' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '8px' }}>
-          <span style={{ fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)', textTransform: 'uppercase', fontFamily: 'var(--font-mono)' }}>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '8px',
+            marginBottom: '8px',
+          }}
+        >
+          <span
+            style={{
+              fontSize: 'var(--text-caption-sm)',
+              color: 'var(--color-mute)',
+              textTransform: 'uppercase',
+              fontFamily: 'var(--font-mono)',
+            }}
+          >
             SELECT AURORA OBSERVATORY STATION:
           </span>
-          <span style={{ fontSize: '11px', color: 'var(--color-accent-teal)', fontFamily: 'var(--font-mono)' }}>
-            LIVE FORECAST FOR KP {effectiveKp} {simulatedKp !== null ? '(SIMULATED)' : '(SWPC TELEMETRY)'}
+          <span
+            style={{
+              fontSize: '11px',
+              color: 'var(--color-accent-teal)',
+              fontFamily: 'var(--font-mono)',
+            }}
+          >
+            LIVE FORECAST FOR KP {effectiveKp}{' '}
+            {simulatedKp !== null ? '(SIMULATED)' : '(SWPC TELEMETRY)'}
           </span>
         </div>
 
@@ -1028,12 +1290,27 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
             gap: '10px',
           }}
         >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '8px' }}>
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'flex-start',
+              flexWrap: 'wrap',
+              gap: '8px',
+            }}
+          >
             <div>
               <strong style={{ color: 'var(--color-ink)', fontSize: 'var(--text-body-md)' }}>
-                {selectedStation.name}, {selectedStation.country} ({selectedStation.lat}°N, {selectedStation.lon}°E)
+                {selectedStation.name}, {selectedStation.country} ({selectedStation.lat}°N,{' '}
+                {selectedStation.lon}°E)
               </strong>
-              <p style={{ fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)', marginTop: '2px' }}>
+              <p
+                style={{
+                  fontSize: 'var(--text-caption-sm)',
+                  color: 'var(--color-mute)',
+                  marginTop: '2px',
+                }}
+              >
                 {selectedStation.desc}
               </p>
             </div>
@@ -1053,22 +1330,64 @@ export function AuroraGlobe3D({ kpIndex = 2, imfBz = -2.8, solarWindSpeed = 450 
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: 'var(--space-sm)', marginTop: '4px', paddingTop: '8px', borderTop: '1px solid var(--color-hairline-soft)' }}>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))',
+              gap: 'var(--space-sm)',
+              marginTop: '4px',
+              paddingTop: '8px',
+              borderTop: '1px solid var(--color-hairline-soft)',
+            }}
+          >
             <div>
-              <span style={{ fontSize: '11px', color: 'var(--color-mute)', textTransform: 'uppercase' }}>Recommended Camera Exposure</span>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '13px', color: 'var(--color-ink)', fontWeight: 600 }}>
+              <span
+                style={{ fontSize: '11px', color: 'var(--color-mute)', textTransform: 'uppercase' }}
+              >
+                Recommended Camera Exposure
+              </span>
+              <div
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '13px',
+                  color: 'var(--color-ink)',
+                  fontWeight: 600,
+                }}
+              >
                 {selectedStation.idealIso}
               </div>
             </div>
             <div>
-              <span style={{ fontSize: '11px', color: 'var(--color-mute)', textTransform: 'uppercase' }}>Minimum Planetary Kp Needed</span>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '13px', color: 'var(--color-accent-teal)', fontWeight: 600 }}>
+              <span
+                style={{ fontSize: '11px', color: 'var(--color-mute)', textTransform: 'uppercase' }}
+              >
+                Minimum Planetary Kp Needed
+              </span>
+              <div
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '13px',
+                  color: 'var(--color-accent-teal)',
+                  fontWeight: 600,
+                }}
+              >
                 Kp ≥ {selectedStation.minKp}
               </div>
             </div>
             <div>
-              <span style={{ fontSize: '11px', color: 'var(--color-mute)', textTransform: 'uppercase' }}>Current Atmospheric Status</span>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '13px', color: isStationActive ? COLOR_TOKENS.successBright.css : 'var(--color-mute)', fontWeight: 600 }}>
+              <span
+                style={{ fontSize: '11px', color: 'var(--color-mute)', textTransform: 'uppercase' }}
+              >
+                Current Atmospheric Status
+              </span>
+              <div
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '13px',
+                  color: isStationActive ? COLOR_TOKENS.successBright.css : 'var(--color-mute)',
+                  fontWeight: 600,
+                }}
+              >
                 {isStationActive ? '✅ Active Auroral Window' : '⏳ Sub-Threshold Geomagnetism'}
               </div>
             </div>

@@ -18,7 +18,13 @@ export function useQuakes() {
       controller = new AbortController();
       try {
         const url = 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson';
-        const res = await fetchWithRetry(url, { signal: controller.signal }, 2, 500, 'USGS Earthquake API');
+        const res = await fetchWithRetry(
+          url,
+          { signal: controller.signal },
+          2,
+          500,
+          'USGS Earthquake API'
+        );
         const json = await res.json();
 
         const features = json.features || [];

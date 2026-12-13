@@ -125,7 +125,9 @@ export function TrackingMap({ issLat = 28.5, issLon = -84.2, issAlt = 418, issVe
       <div className="chart-card__header">
         <div>
           <h2 className="chart-card__title">Live 2D ISS Tracking Map (Equirectangular)</h2>
-          <span className="chart-card__subtitle">5-Second Live Satellite Coordinates & Orbital Path</span>
+          <span className="chart-card__subtitle">
+            5-Second Live Satellite Coordinates & Orbital Path
+          </span>
         </div>
         <span className="chart-tracking-pill">
           <span className="chart-tracking-dot"></span>

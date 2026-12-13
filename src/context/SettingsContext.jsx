@@ -3,11 +3,11 @@ import { createContext, useContext, useState, useEffect } from 'react';
 const STORAGE_KEY = 'orbitx-settings';
 
 const defaults = {
-  units: 'metric',        // "metric" (°C, km/h) | "imperial" (°F, mph)
-  theme: 'auto',          // "auto" | "day" | "night"
-  refreshRate: 'live',    // "live" | "balanced" | "battery-saver"
-  defaultCity: null,      // { name, lat, lon } or null -> default to geolocation
-  soundEnabled: true,     // Web Audio synthesizer feedback
+  units: 'metric', // "metric" (°C, km/h) | "imperial" (°F, mph)
+  theme: 'auto', // "auto" | "day" | "night"
+  refreshRate: 'live', // "live" | "balanced" | "battery-saver"
+  defaultCity: null, // { name, lat, lon } or null -> default to geolocation
+  soundEnabled: true, // Web Audio synthesizer feedback
 };
 
 const SettingsContext = createContext(defaults);

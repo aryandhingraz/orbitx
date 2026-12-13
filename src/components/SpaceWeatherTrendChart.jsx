@@ -7,7 +7,8 @@ export function SpaceWeatherTrendChart({ kHistory = [] }) {
   const [activeIndex, setActiveIndex] = useState(null);
 
   // Normalize data whether it's objects or raw numbers
-  const rawList = Array.isArray(kHistory) && kHistory.length > 0 ? kHistory : [2, 2, 3, 2, 4, 3, 2, 2];
+  const rawList =
+    Array.isArray(kHistory) && kHistory.length > 0 ? kHistory : [2, 2, 3, 2, 4, 3, 2, 2];
   const data = rawList.map((item, idx) => {
     if (typeof item === 'object' && item !== null) {
       return {
@@ -108,13 +109,17 @@ export function SpaceWeatherTrendChart({ kHistory = [] }) {
 
         // Value text above bar
         ctx.fillStyle = isHovered ? COLOR_TOKENS.white.hexStr : COLOR_TOKENS.ash.hexStr;
-        ctx.font = isHovered ? '700 16px IBM Plex Mono, monospace' : '600 15px IBM Plex Mono, monospace';
+        ctx.font = isHovered
+          ? '700 16px IBM Plex Mono, monospace'
+          : '600 15px IBM Plex Mono, monospace';
         ctx.textAlign = 'center';
         ctx.fillText(`${item.kp}`, x, y - 8);
 
         // Time label below bar
         ctx.fillStyle = isHovered ? COLOR_TOKENS.accentTeal.hexStr : COLOR_TOKENS.mute.hexStr;
-        ctx.font = isHovered ? '700 15px Space Grotesk, sans-serif' : '500 14px Space Grotesk, sans-serif';
+        ctx.font = isHovered
+          ? '700 15px Space Grotesk, sans-serif'
+          : '500 14px Space Grotesk, sans-serif';
         ctx.fillText(item.time, x, paddingTop + chartH + 24);
       });
 
@@ -234,12 +239,16 @@ export function SpaceWeatherTrendChart({ kHistory = [] }) {
                   activeTarget.kp >= 5
                     ? 'var(--color-sale)'
                     : activeTarget.kp >= 4
-                    ? 'var(--color-info)'
-                    : 'var(--color-success-bright)',
+                      ? 'var(--color-info)'
+                      : 'var(--color-success-bright)',
               }}
             ></span>
             TRACKING: {activeTarget.time} → Kp {activeTarget.kp}{' '}
-            {activeTarget.kp >= 5 ? '(Storm Alert)' : activeTarget.kp >= 4 ? '(Active)' : '(Nominal)'}
+            {activeTarget.kp >= 5
+              ? '(Storm Alert)'
+              : activeTarget.kp >= 4
+                ? '(Active)'
+                : '(Nominal)'}
           </span>
         )}
       </div>

@@ -36,31 +36,72 @@ export function SpaceWeather({ defaultTab = '3d-aurora' }) {
     <div className="page-container">
       <header className="page-header">
         <h1 className="page-title">
-          {isAuroraRoute || activeTab === '3d-aurora' ? '3D Aurora & Space Weather Station' : 'Solar & Space Weather Station'}
+          {isAuroraRoute || activeTab === '3d-aurora'
+            ? '3D Aurora & Space Weather Station'
+            : 'Solar & Space Weather Station'}
           <span className="page-title__tag">
-            {isAuroraRoute || activeTab === '3d-aurora' ? '3D ATMOSPHERIC LIGHTING & NOAA TELEMETRY' : 'NOAA SWPC TELEMETRY'}
+            {isAuroraRoute || activeTab === '3d-aurora'
+              ? '3D ATMOSPHERIC LIGHTING & NOAA TELEMETRY'
+              : 'NOAA SWPC TELEMETRY'}
           </span>
         </h1>
         <p className="page-subtitle">
-          Real-time planetary K-index, 3D WebGL Aurora Borealis visualizer, RTSW solar wind plasma, & IMF magnetosphere coupling
+          Real-time planetary K-index, 3D WebGL Aurora Borealis visualizer, RTSW solar wind plasma,
+          & IMF magnetosphere coupling
         </p>
       </header>
 
       {/* Hero Highlight Card */}
-      <section className="data-widget-card" style={{ borderLeft: `4px solid ${data?.kpStatus === 'alert' ? 'var(--color-sale)' : 'var(--color-accent-teal)'}` }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 'var(--space-md)' }}>
+      <section
+        className="data-widget-card"
+        style={{
+          borderLeft: `4px solid ${data?.kpStatus === 'alert' ? 'var(--color-sale)' : 'var(--color-accent-teal)'}`,
+        }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: 'var(--space-md)',
+          }}
+        >
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-xs)' }}>
-              <span className="swatch-dot" style={{ backgroundColor: data?.kpStatus === 'alert' ? 'var(--color-sale)' : 'var(--color-success-bright)' }}></span>
+              <span
+                className="swatch-dot"
+                style={{
+                  backgroundColor:
+                    data?.kpStatus === 'alert'
+                      ? 'var(--color-sale)'
+                      : 'var(--color-success-bright)',
+                }}
+              ></span>
               <span className="badge-promo">GEOMAGNETIC ENVIRONMENT</span>
             </div>
-            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-heading-lg)', color: 'var(--color-ink)', marginTop: '4px' }}>
+            <h2
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: 'var(--text-heading-lg)',
+                color: 'var(--color-ink)',
+                marginTop: '4px',
+              }}
+            >
               Planetary K-Index: Kp {data?.kpIndex ?? 2} • NOAA G-Scale: {data?.gScale || 'G0'}
             </h2>
           </div>
 
           <div style={{ display: 'flex', gap: 'var(--space-xs)', flexWrap: 'wrap' }}>
-            <span className="badge-promo" style={{ color: data?.kpStatus === 'alert' ? 'var(--color-sale)' : 'var(--color-accent-teal)', borderColor: data?.kpStatus === 'alert' ? 'var(--color-sale)' : 'var(--color-accent-teal)' }}>
+            <span
+              className="badge-promo"
+              style={{
+                color:
+                  data?.kpStatus === 'alert' ? 'var(--color-sale)' : 'var(--color-accent-teal)',
+                borderColor:
+                  data?.kpStatus === 'alert' ? 'var(--color-sale)' : 'var(--color-accent-teal)',
+              }}
+            >
               Aurora Likelihood: {data?.auroraLikelihood || 'Low'}
             </span>
             <span className="badge-promo">
@@ -70,7 +111,14 @@ export function SpaceWeather({ defaultTab = '3d-aurora' }) {
         </div>
 
         {/* 6-Gauge Space Weather Status Matrix */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 160px), 1fr))', gap: 'var(--space-md)', marginTop: 'var(--space-md)' }}>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 160px), 1fr))',
+            gap: 'var(--space-md)',
+            marginTop: 'var(--space-md)',
+          }}
+        >
           {spaceWeather.isLoading ? (
             <SkeletonPulse width="100%" height="84px" />
           ) : (
@@ -119,7 +167,14 @@ export function SpaceWeather({ defaultTab = '3d-aurora' }) {
         </div>
 
         {/* Primary Station Navigation Tabs (3D Aurora vs K-Index vs Solar Wind) */}
-        <div className="tab-strip" style={{ marginTop: 'var(--space-md)', paddingTop: 'var(--space-md)', borderTop: '1px solid var(--color-hairline-soft)' }}>
+        <div
+          className="tab-strip"
+          style={{
+            marginTop: 'var(--space-md)',
+            paddingTop: 'var(--space-md)',
+            borderTop: '1px solid var(--color-hairline-soft)',
+          }}
+        >
           <button
             type="button"
             className={`filter-chip ${activeTab === '3d-aurora' ? 'filter-chip--active' : ''}`}
@@ -148,9 +203,18 @@ export function SpaceWeather({ defaultTab = '3d-aurora' }) {
           <Legend
             title="3D AURORAL OVAL COLOR & VISIBILITY KEY"
             items={[
-              { color: 'var(--color-accent-teal)', label: 'Oxygen Emission (557.7 nm Emerald Base Curtain)' },
-              { color: COLOR_TOKENS.violet.hexStr, label: 'Nitrogen/Oxygen Crown (630.0 nm Violet Upper Curtain)' },
-              { color: 'var(--color-success-bright)', label: 'Station Inside Oval (Overhead Aurora Visible)' },
+              {
+                color: 'var(--color-accent-teal)',
+                label: 'Oxygen Emission (557.7 nm Emerald Base Curtain)',
+              },
+              {
+                color: COLOR_TOKENS.violet.hexStr,
+                label: 'Nitrogen/Oxygen Crown (630.0 nm Violet Upper Curtain)',
+              },
+              {
+                color: 'var(--color-success-bright)',
+                label: 'Station Inside Oval (Overhead Aurora Visible)',
+              },
               { color: 'var(--color-mute)', label: 'Station Below Viewing Threshold' },
             ]}
           />
@@ -171,9 +235,15 @@ export function SpaceWeather({ defaultTab = '3d-aurora' }) {
           <Legend
             title="SOLAR WIND PLASMA & MAGNETOSPHERE KEY"
             items={[
-              { color: 'var(--color-success-bright)', label: 'IMF Bz < 0 (Southward Direct Inflow)' },
+              {
+                color: 'var(--color-success-bright)',
+                label: 'IMF Bz < 0 (Southward Direct Inflow)',
+              },
               { color: 'var(--color-info)', label: 'IMF Bz ≥ 0 (Northward Repelling)' },
-              { color: 'var(--color-sale)', label: 'Proton Speed > 500 km/s (Coronal Hole High Speed Stream)' },
+              {
+                color: 'var(--color-sale)',
+                label: 'Proton Speed > 500 km/s (Coronal Hole High Speed Stream)',
+              },
             ]}
           />
         )}
@@ -188,22 +258,43 @@ export function SpaceWeather({ defaultTab = '3d-aurora' }) {
         />
       )}
 
-      {activeTab === 'k-index' && (
-        <SpaceWeatherTrendChart kHistory={data?.kHistory || []} />
-      )}
+      {activeTab === 'k-index' && <SpaceWeatherTrendChart kHistory={data?.kHistory || []} />}
 
       {activeTab === 'solar-wind' && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 'var(--space-xl)' }}>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+            gap: 'var(--space-xl)',
+          }}
+        >
           <div className="data-widget-card">
             <span className="badge-promo" style={{ color: 'var(--color-accent-teal)' }}>
               INTERPLANETARY MAGNETIC FIELD (IMF)
             </span>
-            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-heading-md)', color: 'var(--color-ink)', marginTop: '4px' }}>
+            <h3
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: 'var(--text-heading-md)',
+                color: 'var(--color-ink)',
+                marginTop: '4px',
+              }}
+            >
               Bz Orientation & Auroral Gate
             </h3>
             <p style={{ fontSize: 'var(--text-caption-md)', color: 'var(--color-mute)' }}>
-              Current Bz is <strong style={{ color: data?.imfBz < 0 ? 'var(--color-success-bright)' : 'var(--color-info)' }}>{data?.imfBz ?? -2.8} nT</strong> ({data?.bzDirection || 'Southward'}).
-              When the interplanetary magnetic field points southward, it connects directly with Earth's magnetic lines, injecting high-energy solar wind electrons into the upper atmosphere to create brilliant dynamic auroral curtains.
+              Current Bz is{' '}
+              <strong
+                style={{
+                  color: data?.imfBz < 0 ? 'var(--color-success-bright)' : 'var(--color-info)',
+                }}
+              >
+                {data?.imfBz ?? -2.8} nT
+              </strong>{' '}
+              ({data?.bzDirection || 'Southward'}). When the interplanetary magnetic field points
+              southward, it connects directly with Earth's magnetic lines, injecting high-energy
+              solar wind electrons into the upper atmosphere to create brilliant dynamic auroral
+              curtains.
             </p>
           </div>
 
@@ -211,32 +302,67 @@ export function SpaceWeather({ defaultTab = '3d-aurora' }) {
             <span className="badge-promo" style={{ color: 'var(--color-info)' }}>
               REAL-TIME SOLAR WIND PLASMA (RTSW)
             </span>
-            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-heading-md)', color: 'var(--color-ink)', marginTop: '4px' }}>
+            <h3
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: 'var(--text-heading-md)',
+                color: 'var(--color-ink)',
+                marginTop: '4px',
+              }}
+            >
               DSCOVR Satellite L1 Point Readout
             </h3>
             <p style={{ fontSize: 'var(--text-caption-md)', color: 'var(--color-mute)' }}>
               Telemetry sampled 1.5 million kilometers sunward at the Sun-Earth L1 Lagrange point:
-              Speed: <strong style={{ color: 'var(--color-ink)' }}>{data?.solarWindSpeed ?? 420} km/s</strong> •
-              Density: <strong style={{ color: 'var(--color-ink)' }}>{data?.solarWindDensity ?? '5.2'} protons/cm³</strong> •
-              Total Field Bt: <strong style={{ color: 'var(--color-ink)' }}>{data?.imfBt ?? 4.5} nT</strong>.
+              Speed:{' '}
+              <strong style={{ color: 'var(--color-ink)' }}>
+                {data?.solarWindSpeed ?? 420} km/s
+              </strong>{' '}
+              • Density:{' '}
+              <strong style={{ color: 'var(--color-ink)' }}>
+                {data?.solarWindDensity ?? '5.2'} protons/cm³
+              </strong>{' '}
+              • Total Field Bt:{' '}
+              <strong style={{ color: 'var(--color-ink)' }}>{data?.imfBt ?? 4.5} nT</strong>.
             </p>
           </div>
         </div>
       )}
 
       {/* Solar Physics Reference Grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 'var(--space-xl)' }}>
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
+          gap: 'var(--space-xl)',
+        }}
+      >
         <div className="data-widget-card">
           <span className="instrument-gauge__label">Geomagnetic K-Index Scale Rationale</span>
-          <p style={{ fontSize: 'var(--text-caption-md)', color: 'var(--color-mute)', marginTop: '8px' }}>
-            The Kp-index quantifies geomagnetic storm activity on a scale from 0 to 9. Values Kp ≥ 5 indicate a geomagnetic storm capable of triggering high-latitude auroras and orbital satellite drag.
+          <p
+            style={{
+              fontSize: 'var(--text-caption-md)',
+              color: 'var(--color-mute)',
+              marginTop: '8px',
+            }}
+          >
+            The Kp-index quantifies geomagnetic storm activity on a scale from 0 to 9. Values Kp ≥ 5
+            indicate a geomagnetic storm capable of triggering high-latitude auroras and orbital
+            satellite drag.
           </p>
         </div>
 
         <div className="data-widget-card">
           <span className="instrument-gauge__label">NOAA SWPC Data Source</span>
-          <p style={{ fontSize: 'var(--text-caption-md)', color: 'var(--color-mute)', marginTop: '8px' }}>
-            Direct telemetry feeds provided by the NOAA Space Weather Prediction Center (SWPC) via real-time satellite plasma & magnetometers.
+          <p
+            style={{
+              fontSize: 'var(--text-caption-md)',
+              color: 'var(--color-mute)',
+              marginTop: '8px',
+            }}
+          >
+            Direct telemetry feeds provided by the NOAA Space Weather Prediction Center (SWPC) via
+            real-time satellite plasma & magnetometers.
           </p>
         </div>
       </div>

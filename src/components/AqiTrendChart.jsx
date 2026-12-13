@@ -11,7 +11,12 @@ export function AqiTrendChart({ hourlyAqi = [] }) {
   const [activeIndex, setActiveIndex] = useState(null);
   const [isDragging, setIsDragging] = useState(false);
 
-  const data = hourlyAqi.length ? hourlyAqi : [20, 25, 30, 45, 50, 60, 55, 40, 35, 30, 28, 25, 22, 28, 35, 48, 52, 65, 58, 42, 36, 30, 26, 22];
+  const data = hourlyAqi.length
+    ? hourlyAqi
+    : [
+        20, 25, 30, 45, 50, 60, 55, 40, 35, 30, 28, 25, 22, 28, 35, 48, 52, 65, 58, 42, 36, 30, 26,
+        22,
+      ];
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -179,7 +184,9 @@ export function AqiTrendChart({ hourlyAqi = [] }) {
       <div className="chart-card__header">
         <div>
           <h2 className="chart-card__title">24-Hour Air Quality Curve</h2>
-          <span className="chart-card__subtitle">👆 Drag cursor / touch across graph to track AQI</span>
+          <span className="chart-card__subtitle">
+            👆 Drag cursor / touch across graph to track AQI
+          </span>
         </div>
         {activeIndex !== null && (
           <span className="chart-tracking-pill">

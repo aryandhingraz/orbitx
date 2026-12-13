@@ -2,7 +2,7 @@ import { createSlice } from '@reduxjs/toolkit';
 
 export const DEFAULT_COMPARE_CITIES = [
   { id: 1, name: 'New Delhi', country: 'India', latitude: 28.6139, longitude: 77.209 },
-  { id: 2, name: 'Mumbai', country: 'India', latitude: 19.0760, longitude: 72.8777 },
+  { id: 2, name: 'Mumbai', country: 'India', latitude: 19.076, longitude: 72.8777 },
   { id: 3, name: 'Bengaluru', country: 'India', latitude: 12.9716, longitude: 77.5946 },
   { id: 4, name: 'London', country: 'United Kingdom', latitude: 51.5074, longitude: -0.1278 },
 ];
@@ -30,9 +30,7 @@ const compareCitiesSlice = createSlice({
     addCity: (state, action) => {
       const city = action.payload;
       if (!city || !city.name) return;
-      const exists = state.cities.some(
-        (c) => c.name.toLowerCase() === city.name.toLowerCase()
-      );
+      const exists = state.cities.some((c) => c.name.toLowerCase() === city.name.toLowerCase());
       if (exists) return;
       if (state.cities.length >= state.maxCities) return;
 

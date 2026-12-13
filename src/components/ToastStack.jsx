@@ -20,7 +20,8 @@ function ToastItem({ toast, onDismiss }) {
   };
 
   const icon = iconMap[toast.type] || 'ℹ';
-  const modifier = toast.type === 'error' ? 'toast-card--sale' : `toast-card--${toast.type || 'info'}`;
+  const modifier =
+    toast.type === 'error' ? 'toast-card--sale' : `toast-card--${toast.type || 'info'}`;
 
   return (
     <div className={`toast-card ${modifier}`} role="status" aria-live="polite">
@@ -49,11 +50,7 @@ export function ToastStack() {
   return (
     <div className="toast-stack" aria-label="System Notifications">
       {toasts.map((toast) => (
-        <ToastItem
-          key={toast.id}
-          toast={toast}
-          onDismiss={(id) => dispatch(dismissToast(id))}
-        />
+        <ToastItem key={toast.id} toast={toast} onDismiss={(id) => dispatch(dismissToast(id))} />
       ))}
     </div>
   );

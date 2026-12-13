@@ -40,5 +40,11 @@ export function useWorldClocks() {
     return () => clearInterval(id);
   }, []);
 
-  return { data: clocks, isLoading: clocks.length === 0, isStale: false, error: null, lastUpdated: Date.now() };
+  return {
+    data: clocks,
+    isLoading: clocks.length === 0,
+    isStale: false,
+    error: null,
+    lastUpdated: Date.now(),
+  };
 }

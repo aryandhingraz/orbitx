@@ -15,8 +15,13 @@ export function CompareCityCard({ city, weatherData, aqiData, onRemove }) {
     <div className="compare-card data-widget-card" style={{ gap: 'var(--space-md)' }}>
       <div className="compare-card__header">
         <div style={{ minWidth: 0 }}>
-          <h2 className="compare-card__name" title={city.name}>{city.name}</h2>
-          <span className="compare-card__country" title={`${city.country} • ${formatCoordinate(city.latitude, city.longitude)}`}>
+          <h2 className="compare-card__name" title={city.name}>
+            {city.name}
+          </h2>
+          <span
+            className="compare-card__country"
+            title={`${city.country} • ${formatCoordinate(city.latitude, city.longitude)}`}
+          >
             {city.country} • {formatCoordinate(city.latitude, city.longitude)}
           </span>
           {airQuality.category && (
@@ -44,7 +49,14 @@ export function CompareCityCard({ city, weatherData, aqiData, onRemove }) {
         </button>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 120px), 1fr))', gap: 'var(--space-sm)', minWidth: 0 }}>
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 120px), 1fr))',
+          gap: 'var(--space-sm)',
+          minWidth: 0,
+        }}
+      >
         {!weather.temperature && weather.temperature !== 0 ? (
           <SkeletonPulse width="100%" height="84px" />
         ) : (
@@ -68,7 +80,14 @@ export function CompareCityCard({ city, weatherData, aqiData, onRemove }) {
         )}
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 120px), 1fr))', gap: 'var(--space-sm)', minWidth: 0 }}>
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 120px), 1fr))',
+          gap: 'var(--space-sm)',
+          minWidth: 0,
+        }}
+      >
         <InstrumentGauge
           label="Wind Speed"
           value={formatWindSpeed(weather.windSpeed, units)}
@@ -86,10 +105,35 @@ export function CompareCityCard({ city, weatherData, aqiData, onRemove }) {
 
       <div className="instrument-gauge" style={{ minHeight: '76px' }}>
         <span className="instrument-gauge__label">Solar Schedule</span>
-        <div style={{ display: 'flex', gap: '12px', fontSize: 'var(--text-caption-sm)', fontFamily: 'var(--font-mono)', paddingTop: '4px', flexWrap: 'wrap' }}>
-          <span>🌅 {sunMoon.data?.sunrise ? new Date(sunMoon.data.sunrise).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '06:12 AM'}</span>
+        <div
+          style={{
+            display: 'flex',
+            gap: '12px',
+            fontSize: 'var(--text-caption-sm)',
+            fontFamily: 'var(--font-mono)',
+            paddingTop: '4px',
+            flexWrap: 'wrap',
+          }}
+        >
+          <span>
+            🌅{' '}
+            {sunMoon.data?.sunrise
+              ? new Date(sunMoon.data.sunrise).toLocaleTimeString([], {
+                  hour: '2-digit',
+                  minute: '2-digit',
+                })
+              : '06:12 AM'}
+          </span>
           <span style={{ color: 'var(--color-mute)' }}>|</span>
-          <span>🌇 {sunMoon.data?.sunset ? new Date(sunMoon.data.sunset).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '06:45 PM'}</span>
+          <span>
+            🌇{' '}
+            {sunMoon.data?.sunset
+              ? new Date(sunMoon.data.sunset).toLocaleTimeString([], {
+                  hour: '2-digit',
+                  minute: '2-digit',
+                })
+              : '06:45 PM'}
+          </span>
         </div>
       </div>
     </div>

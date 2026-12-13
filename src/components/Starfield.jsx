@@ -16,7 +16,11 @@ export function Starfield() {
 
     // Draw 150 low-opacity brass and parchment star dots
     const numStars = 150;
-    const colors = ['rgba(201, 162, 39, 0.4)', 'rgba(236, 230, 214, 0.3)', 'rgba(95, 191, 169, 0.25)'];
+    const colors = [
+      'rgba(201, 162, 39, 0.4)',
+      'rgba(236, 230, 214, 0.3)',
+      'rgba(95, 191, 169, 0.25)',
+    ];
 
     for (let i = 0; i < numStars; i++) {
       const x = Math.random() * width;

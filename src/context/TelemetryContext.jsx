@@ -3,11 +3,7 @@ import { createContext, useContext } from 'react';
 const TelemetryContext = createContext(null);
 
 export function TelemetryProvider({ value, children }) {
-  return (
-    <TelemetryContext.Provider value={value}>
-      {children}
-    </TelemetryContext.Provider>
-  );
+  return <TelemetryContext.Provider value={value}>{children}</TelemetryContext.Provider>;
 }
 
 export function useTelemetry() {

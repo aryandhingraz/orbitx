@@ -1,6 +1,14 @@
 import { useMemo } from 'react';
 
-export function calculateAlertCount({ weatherData, aqiData, quakesData, issData, currencyData, userLat, userLon }) {
+export function calculateAlertCount({
+  weatherData,
+  aqiData,
+  quakesData,
+  issData,
+  currencyData,
+  userLat,
+  userLon,
+}) {
   let count = 0;
 
   // 1. Seismic alerts (mag >= 3.5)
@@ -15,7 +23,13 @@ export function calculateAlertCount({ weatherData, aqiData, quakesData, issData,
   }
 
   // 3. ISS Overhead & Visible Alert (§1.4)
-  if (issData?.visibility === 'visible' && userLat != null && userLon != null && issData?.latitude != null && issData?.longitude != null) {
+  if (
+    issData?.visibility === 'visible' &&
+    userLat != null &&
+    userLon != null &&
+    issData?.latitude != null &&
+    issData?.longitude != null
+  ) {
     const latDiff = Math.abs(userLat - issData.latitude);
     const lonDiff = Math.abs(userLon - issData.longitude);
     if (latDiff <= 30 && lonDiff <= 30) {
@@ -39,13 +53,16 @@ export function calculateAlertCount({ weatherData, aqiData, quakesData, issData,
 }
 
 export function useAlertCount(telemetry = {}) {
-  return useMemo(() => calculateAlertCount(telemetry), [
-    telemetry.weatherData,
-    telemetry.aqiData,
-    telemetry.quakesData,
-    telemetry.issData,
-    telemetry.currencyData,
-    telemetry.userLat,
-    telemetry.userLon,
-  ]);
+  return useMemo(
+    () => calculateAlertCount(telemetry),
+    [
+      telemetry.weatherData,
+      telemetry.aqiData,
+      telemetry.quakesData,
+      telemetry.issData,
+      telemetry.currencyData,
+      telemetry.userLat,
+      telemetry.userLon,
+    ]
+  );
 }

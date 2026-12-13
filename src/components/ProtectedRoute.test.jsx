@@ -3,11 +3,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { Provider } from 'react-redux';
 import { store } from '../store/store.js';
-import {
-  ProtectedRoute,
-  PRIVACY_LOCK_KEY,
-  SESSION_UNLOCK_KEY,
-} from './ProtectedRoute.jsx';
+import { ProtectedRoute, PRIVACY_LOCK_KEY, SESSION_UNLOCK_KEY } from './ProtectedRoute.jsx';
 
 function renderProtected() {
   return render(

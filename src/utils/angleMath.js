@@ -8,7 +8,7 @@
 export function longitudeToAngle(longitude) {
   if (longitude == null || isNaN(longitude)) return 0;
   // Map -180..180 to 0..360
-  return ((longitude + 180) % 360 + 360) % 360;
+  return (((longitude + 180) % 360) + 360) % 360;
 }
 
 /**
@@ -35,5 +35,5 @@ export function timeToAngle(date = new Date()) {
  */
 export function fractionToAngle(fraction) {
   if (fraction == null || isNaN(fraction)) return 0;
-  return (Math.max(0, Math.min(1, fraction))) * 360;
+  return Math.max(0, Math.min(1, fraction)) * 360;
 }

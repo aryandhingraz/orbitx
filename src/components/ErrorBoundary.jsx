@@ -29,7 +29,7 @@ export class ErrorBoundary extends Component {
   handleReturnHome = () => {
     this.setState({ hasError: false, error: null });
     if (typeof window !== 'undefined') {
-      window.location.hash = '#/';
+      window.location.assign(import.meta.env.BASE_URL || '/');
     }
   };
 
@@ -48,7 +48,10 @@ export class ErrorBoundary extends Component {
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-xs)' }}>
               <span className="swatch-dot swatch-dot--alert"></span>
-              <span className="badge-promo" style={{ color: 'var(--color-sale)', borderColor: 'var(--color-sale)' }}>
+              <span
+                className="badge-promo"
+                style={{ color: 'var(--color-sale)', borderColor: 'var(--color-sale)' }}
+              >
                 STATION TELEMETRY INTERRUPTED
               </span>
             </div>
@@ -64,8 +67,15 @@ export class ErrorBoundary extends Component {
               Something Went Wrong
             </h1>
 
-            <p style={{ fontSize: 'var(--text-caption-md)', color: 'var(--color-mute)', lineHeight: 1.6 }}>
-              This observatory station encountered an unexpected display error. Your saved journal logs, settings, and compared cities remain intact.
+            <p
+              style={{
+                fontSize: 'var(--text-caption-md)',
+                color: 'var(--color-mute)',
+                lineHeight: 1.6,
+              }}
+            >
+              This observatory station encountered an unexpected display error. Your saved journal
+              logs, settings, and compared cities remain intact.
             </p>
 
             {this.state.error?.message && (
@@ -83,7 +93,14 @@ export class ErrorBoundary extends Component {
               </div>
             )}
 
-            <div style={{ display: 'flex', gap: 'var(--space-sm)', flexWrap: 'wrap', marginTop: 'var(--space-xs)' }}>
+            <div
+              style={{
+                display: 'flex',
+                gap: 'var(--space-sm)',
+                flexWrap: 'wrap',
+                marginTop: 'var(--space-xs)',
+              }}
+            >
               <button type="button" className="btn-primary" onClick={this.handleRetry}>
                 Retry Station
               </button>

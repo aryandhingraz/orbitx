@@ -6,7 +6,7 @@ const recentFailureToasts = new Map();
 
 /**
  * Fetch wrapper with exponential backoff retry and global error toast dispatch.
- * 
+ *
  * @param {string} url - Target URL to fetch
  * @param {RequestInit} [options={}] - Fetch configuration options
  * @param {number} [retries=2] - Number of retry attempts before surfacing error
@@ -14,7 +14,13 @@ const recentFailureToasts = new Map();
  * @param {string} [serviceName='Telemetry API'] - Friendly name of the service for toast notifications
  * @returns {Promise<Response>}
  */
-export async function fetchWithRetry(url, options = {}, retries = 2, backoff = 500, serviceName = 'Telemetry API') {
+export async function fetchWithRetry(
+  url,
+  options = {},
+  retries = 2,
+  backoff = 500,
+  serviceName = 'Telemetry API'
+) {
   try {
     const res = await fetch(url, options);
     if (!res.ok) {

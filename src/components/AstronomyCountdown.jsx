@@ -31,9 +31,15 @@ export function AstronomyCountdown({ sunrise, sunset, moonPhaseName }) {
       }
 
       const diffMs = Math.max(0, targetTime - now);
-      const hours = Math.floor(diffMs / (1000 * 60 * 60)).toString().padStart(2, '0');
-      const mins = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
-      const secs = Math.floor((diffMs % (1000 * 60)) / 1000).toString().padStart(2, '0');
+      const hours = Math.floor(diffMs / (1000 * 60 * 60))
+        .toString()
+        .padStart(2, '0');
+      const mins = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60))
+        .toString()
+        .padStart(2, '0');
+      const secs = Math.floor((diffMs % (1000 * 60)) / 1000)
+        .toString()
+        .padStart(2, '0');
 
       setTimeLeft({ label: targetLabel, text: `${hours}h ${mins}m ${secs}s` });
     }
@@ -45,16 +51,43 @@ export function AstronomyCountdown({ sunrise, sunset, moonPhaseName }) {
 
   return (
     <div className="data-widget-card" style={{ padding: 'var(--space-md) var(--space-lg)' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 'var(--space-xs)' }}>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: 'var(--space-xs)',
+        }}
+      >
         <div>
           <span className="instrument-gauge__label">{timeLeft.label}</span>
-          <span className="mono-num" style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-heading-md)', fontWeight: 700, color: 'var(--color-accent-teal)', display: 'block', marginTop: '2px' }}>
+          <span
+            className="mono-num"
+            style={{
+              fontFamily: 'var(--font-mono)',
+              fontSize: 'var(--text-heading-md)',
+              fontWeight: 700,
+              color: 'var(--color-accent-teal)',
+              display: 'block',
+              marginTop: '2px',
+            }}
+          >
             {timeLeft.text}
           </span>
         </div>
         <div style={{ textAlign: 'right' }}>
           <span className="instrument-gauge__label">Lunar Phase</span>
-          <span style={{ fontFamily: 'var(--font-body)', fontSize: 'var(--text-caption-md)', fontWeight: 500, color: 'var(--color-ink)', display: 'block', marginTop: '2px' }}>
+          <span
+            style={{
+              fontFamily: 'var(--font-body)',
+              fontSize: 'var(--text-caption-md)',
+              fontWeight: 500,
+              color: 'var(--color-ink)',
+              display: 'block',
+              marginTop: '2px',
+            }}
+          >
             {moonPhaseName || 'Synodic Moon'}
           </span>
         </div>

@@ -19,7 +19,13 @@ export function useISS() {
       controller = new AbortController();
       try {
         const url = 'https://api.wheretheiss.at/v1/satellites/25544';
-        const res = await fetchWithRetry(url, { signal: controller.signal }, 2, 500, 'ISS Telemetry API');
+        const res = await fetchWithRetry(
+          url,
+          { signal: controller.signal },
+          2,
+          500,
+          'ISS Telemetry API'
+        );
         const json = await res.json();
 
         const transformed = {

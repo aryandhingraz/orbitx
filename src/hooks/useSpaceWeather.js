@@ -39,7 +39,13 @@ export function useSpaceWeather() {
         const [kRes, wRes, mRes] = await Promise.allSettled([
           fetchWithRetry(kIndexUrl, { signal: controller.signal }, 2, 500, 'NOAA SWPC 24h K-Index'),
           fetchWithRetry(windUrl, { signal: controller.signal }, 2, 500, 'NOAA Solar Wind API'),
-          fetchWithRetry(magUrl, { signal: controller.signal }, 2, 500, 'NOAA RTSW Magnetometer API'),
+          fetchWithRetry(
+            magUrl,
+            { signal: controller.signal },
+            2,
+            500,
+            'NOAA RTSW Magnetometer API'
+          ),
         ]);
 
         let kIndexVal = 2; // Default nominal
@@ -50,9 +56,14 @@ export function useSpaceWeather() {
           if (Array.isArray(json) && json.length > 0) {
             const last8 = json.slice(-8);
             kHistory = last8.map((item) => {
-              const kpNum = typeof item.Kp === 'number' ? Math.round(item.Kp * 10) / 10 : parseFloat(item.Kp) || 2;
+              const kpNum =
+                typeof item.Kp === 'number'
+                  ? Math.round(item.Kp * 10) / 10
+                  : parseFloat(item.Kp) || 2;
               const timeStr = item.time_tag ? item.time_tag.substring(11, 16) : '00:00';
-              const fullStr = item.time_tag ? item.time_tag.replace('T', ' ') + ' UTC' : `${timeStr} UTC`;
+              const fullStr = item.time_tag
+                ? item.time_tag.replace('T', ' ') + ' UTC'
+                : `${timeStr} UTC`;
               return {
                 time: timeStr,
                 timeFull: fullStr,
@@ -115,8 +126,20 @@ export function useSpaceWeather() {
         }
 
         const kStatus = kIndexVal >= 5 ? 'alert' : kIndexVal >= 4 ? 'warning' : 'nominal';
-        const auroraLikelihood = kIndexVal >= 6 ? 'High (Geomagnetic Storm)' : kIndexVal >= 4 ? 'Moderate' : 'Low';
-        const gScale = kIndexVal >= 9 ? 'G5' : kIndexVal >= 8 ? 'G4' : kIndexVal >= 7 ? 'G3' : kIndexVal >= 6 ? 'G2' : kIndexVal >= 5 ? 'G1' : 'G0';
+        const auroraLikelihood =
+          kIndexVal >= 6 ? 'High (Geomagnetic Storm)' : kIndexVal >= 4 ? 'Moderate' : 'Low';
+        const gScale =
+          kIndexVal >= 9
+            ? 'G5'
+            : kIndexVal >= 8
+              ? 'G4'
+              : kIndexVal >= 7
+                ? 'G3'
+                : kIndexVal >= 6
+                  ? 'G2'
+                  : kIndexVal >= 5
+                    ? 'G1'
+                    : 'G0';
         const auroraMinLat = Math.max(38, Math.round(66 - kIndexVal * 3.2));
         const auroraPowerGW = Math.round(15 + Math.pow(kIndexVal, 2.1) * 3);
 

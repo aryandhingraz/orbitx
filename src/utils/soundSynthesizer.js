@@ -106,7 +106,6 @@ export function playAlertBeep(enabled = true) {
   }
 }
 
-
 let ambientOsc = null;
 let ambientGain = null;
 

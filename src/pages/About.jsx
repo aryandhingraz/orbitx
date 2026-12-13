@@ -59,7 +59,8 @@ const SYLLABUS_MODULES = [
       'Encapsulating telemetry side effects inside custom hooks (weather, AQI, seismic, ISS, space weather).',
       'Multi-page SPA routing: dynamic params (/explore/:citySlug), nested routes (/satellites/* <Outlet />), protected routes (/journal), and custom 404 recovery.',
     ],
-    orbitxImpl: 'router.jsx, Satellites.jsx, Explore.jsx, ProtectedRoute.jsx, NotFound.jsx, and 12 hooks.',
+    orbitxImpl:
+      'router.jsx, Satellites.jsx, Explore.jsx, ProtectedRoute.jsx, NotFound.jsx, and 12 hooks.',
   },
   {
     lectures: 'Lectures 49–72 (PBE-II)',
@@ -70,7 +71,8 @@ const SYLLABUS_MODULES = [
       'Reusable ValidatedField with touched tracking, custom validator functions, and inline alerts.',
       'Resilient REST workflows using fetchWithRetry exponential backoff, debouncing, and infinite scroll.',
     ],
-    orbitxImpl: 'compareCitiesSlice.js, uiSlice.js, ValidatedField.jsx, fetchWithRetry.js, and EarthWatch.jsx.',
+    orbitxImpl:
+      'compareCitiesSlice.js, uiSlice.js, ValidatedField.jsx, fetchWithRetry.js, and EarthWatch.jsx.',
   },
   {
     lectures: 'Lectures 73–90 (PBE-III)',
@@ -81,7 +83,8 @@ const SYLLABUS_MODULES = [
       'Route-level React.lazy() + Suspense fallback alongside Vite vendor chunk splitting.',
       'Targeted memoization (useMemo, useCallback, React.memo) and Netlify SPA redirect configuration.',
     ],
-    orbitxImpl: '7 colocated test suites, router.jsx Suspense, ErrorBoundary, Globe/RadarChart/EarthWatch memoization, public/_redirects, netlify.toml.',
+    orbitxImpl:
+      '8 colocated test suites, router.jsx Suspense, ErrorBoundary, Globe/RadarChart/EarthWatch memoization, public/_redirects, netlify.toml.',
   },
 ];
 
@@ -215,21 +218,42 @@ export function About() {
           <span className="page-title__tag">PBE-III SPECIFICATION</span>
         </h1>
         <p className="page-subtitle">
-          Real-time planetary monitoring platform, cumulative syllabus alignment (Lectures 1–90), testing & optimization architecture, and public API attributions
+          Real-time planetary monitoring platform, cumulative syllabus alignment (Lectures 1–90),
+          testing & optimization architecture, and public API attributions
         </p>
       </header>
 
       <article className="about-article">
         {/* Executive Platform Summary */}
         <div className="about-highlight-box">
-          <p style={{ color: 'var(--color-accent-teal)', fontWeight: 700, marginBottom: '6px', letterSpacing: '0.04em' }}>
+          <p
+            style={{
+              color: 'var(--color-accent-teal)',
+              fontWeight: 700,
+              marginBottom: '6px',
+              letterSpacing: '0.04em',
+            }}
+          >
             🛰️ PLATFORM OVERVIEW & ENGINEERING PHILOSOPHY
           </p>
           <p>
-            <strong>OrbitX Observatory</strong> is a real-time planetary monitoring application that consolidates live streams across atmospheric physics, geophysics, satellite orbital tracking, solar plasma, and space weather into a unified instrument panel. Built with <strong>zero external UI component libraries or CSS frameworks</strong>, OrbitX demonstrates React 18 composition, vanilla Three.js WebGL rendering, HTML5 Canvas 2D data visualization, and custom CSS3 token engineering.
+            <strong>OrbitX Observatory</strong> is a real-time planetary monitoring application that
+            consolidates live streams across atmospheric physics, geophysics, satellite orbital
+            tracking, solar plasma, and space weather into a unified instrument panel. Built with{' '}
+            <strong>zero external UI component libraries or CSS frameworks</strong>, OrbitX
+            demonstrates React 18 composition, vanilla Three.js WebGL rendering, HTML5 Canvas 2D
+            data visualization, and custom CSS3 token engineering.
           </p>
           <p style={{ marginTop: '8px' }}>
-            Runtime dependencies are strictly constrained to React 18, React Router v6, Three.js, and Redux Toolkit (<code style={{ color: 'var(--color-accent-teal)' }}>@reduxjs/toolkit</code> & <code style={{ color: 'var(--color-accent-teal)' }}>react-redux</code>). Testing relies exclusively on development-only packages (<strong>Vitest</strong>, <strong>React Testing Library</strong>, and <strong>jest-dom</strong>), keeping the production bundle lean via route-level <code style={{ color: 'var(--color-accent-teal)' }}>React.lazy()</code> + <code style={{ color: 'var(--color-accent-teal)' }}>Suspense</code> code splitting.
+            Runtime dependencies are strictly constrained to React 18, React Router v6, Three.js,
+            and Redux Toolkit (
+            <code style={{ color: 'var(--color-accent-teal)' }}>@reduxjs/toolkit</code> &{' '}
+            <code style={{ color: 'var(--color-accent-teal)' }}>react-redux</code>). Testing relies
+            exclusively on development-only packages (<strong>Vitest</strong>,{' '}
+            <strong>React Testing Library</strong>, and <strong>jest-dom</strong>), keeping the
+            production bundle lean via route-level{' '}
+            <code style={{ color: 'var(--color-accent-teal)' }}>React.lazy()</code> +{' '}
+            <code style={{ color: 'var(--color-accent-teal)' }}>Suspense</code> code splitting.
           </p>
         </div>
 
@@ -240,28 +264,41 @@ export function About() {
             <div className="about-pillar-card">
               <span className="about-pillar-card__title">🪐 Pure Vanilla WebGL 3D</span>
               <p className="about-pillar-card__text">
-                Direct DOM Three.js manipulation with procedural Canvas texture generation, cached pin vector projections, dynamic atmospheric lighting, and explicit GPU resource disposal (<code style={{ color: 'var(--color-accent-teal)' }}>dispose()</code>) on unmount.
+                Direct DOM Three.js manipulation with procedural Canvas texture generation, cached
+                pin vector projections, dynamic atmospheric lighting, and explicit GPU resource
+                disposal (<code style={{ color: 'var(--color-accent-teal)' }}>dispose()</code>) on
+                unmount.
               </p>
             </div>
 
             <div className="about-pillar-card">
               <span className="about-pillar-card__title">⚛️ React 18 & Route Splitting</span>
               <p className="about-pillar-card__text">
-                Lazy-loaded route chunks inside <code style={{ color: 'var(--color-accent-teal)' }}>Suspense</code>, targeted memoization on expensive render paths, Context API shell sharing, and Redux Toolkit global slices.
+                Lazy-loaded route chunks inside{' '}
+                <code style={{ color: 'var(--color-accent-teal)' }}>Suspense</code>, targeted
+                memoization on expensive render paths, Context API shell sharing, and Redux Toolkit
+                global slices.
               </p>
             </div>
 
             <div className="about-pillar-card">
               <span className="about-pillar-card__title">🧪 Automated Test Verification</span>
               <p className="about-pillar-card__text">
-                Colocated Vitest + React Testing Library suites validating fetch retry backoffs, unit math, input validation states, protected privacy gates, 404 fallback routing, and Compare data consistency.
+                Colocated Vitest + React Testing Library suites validating fetch retry backoffs,
+                unit math, input validation states, protected privacy gates, 404 fallback routing,
+                and Compare data consistency.
               </p>
             </div>
 
             <div className="about-pillar-card">
               <span className="about-pillar-card__title">📡 Resilient REST & SPA Hosting</span>
               <p className="about-pillar-card__text">
-                Consumes 9 keyless public APIs via shared <code style={{ color: 'var(--color-accent-teal)' }}>fetchWithRetry.js</code>, ships complete Netlify SPA fallback rules (<code style={{ color: 'var(--color-accent-teal)' }}>_redirects</code> & <code style={{ color: 'var(--color-accent-teal)' }}>netlify.toml</code>), and auto-deploys via GitHub Actions.
+                Consumes 9 keyless public APIs via shared{' '}
+                <code style={{ color: 'var(--color-accent-teal)' }}>fetchWithRetry.js</code>, ships
+                complete Netlify SPA fallback rules (
+                <code style={{ color: 'var(--color-accent-teal)' }}>_redirects</code> &{' '}
+                <code style={{ color: 'var(--color-accent-teal)' }}>netlify.toml</code>), and
+                auto-deploys via GitHub Actions.
               </p>
             </div>
           </div>
@@ -271,17 +308,32 @@ export function About() {
         <section style={{ marginTop: 'var(--space-md)' }}>
           <h2 className="about-section-title">PBE-III Component 2 Criteria Coverage</h2>
           <p style={{ color: 'var(--color-mute)', marginBottom: 'var(--space-md)' }}>
-            Direct mapping of the five final evaluation (PBE-III) Component 2 criteria to the live OrbitX architecture:
+            Direct mapping of the five final evaluation (PBE-III) Component 2 criteria to the live
+            OrbitX architecture:
           </p>
 
           <div className="about-syllabus-grid">
             {PBE3_CRITERIA.map((item) => (
               <div key={item.criterion} className="about-syllabus-card">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    gap: '6px',
+                    flexWrap: 'wrap',
+                  }}
+                >
                   <span className="about-lecture-badge">{item.scope}</span>
                 </div>
                 <h3 className="about-syllabus-card__title">{item.criterion}</h3>
-                <p style={{ fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)', lineHeight: 1.5 }}>
+                <p
+                  style={{
+                    fontSize: 'var(--text-caption-sm)',
+                    color: 'var(--color-mute)',
+                    lineHeight: 1.5,
+                  }}
+                >
                   {item.details}
                 </p>
                 <div className="about-station-card__tech">
@@ -296,13 +348,22 @@ export function About() {
         <section style={{ marginTop: 'var(--space-md)' }}>
           <h2 className="about-section-title">Cumulative Syllabus Progression (Lectures 1–90)</h2>
           <p style={{ color: 'var(--color-mute)', marginBottom: 'var(--space-md)' }}>
-            Overview of how each curriculum block across PBE-I, PBE-II, and PBE-III integrates into OrbitX:
+            Overview of how each curriculum block across PBE-I, PBE-II, and PBE-III integrates into
+            OrbitX:
           </p>
 
           <div className="about-syllabus-grid">
             {SYLLABUS_MODULES.map((mod) => (
               <div key={mod.lectures} className="about-syllabus-card">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    gap: '6px',
+                    flexWrap: 'wrap',
+                  }}
+                >
                   <span className="about-lecture-badge">{mod.lectures}</span>
                   <span className="badge-promo">{mod.phase}</span>
                 </div>
@@ -324,7 +385,8 @@ export function About() {
         <section style={{ marginTop: 'var(--space-md)' }}>
           <h2 className="about-section-title">What You Can Do Here — 10 Observatory Stations</h2>
           <p style={{ color: 'var(--color-mute)', marginBottom: 'var(--space-md)' }}>
-            Operational overview of each routed station, route pattern, and supporting frontend architecture:
+            Operational overview of each routed station, route pattern, and supporting frontend
+            architecture:
           </p>
 
           <div className="about-stations-grid">
@@ -334,7 +396,14 @@ export function About() {
                   <h3 className="about-station-card__title">{tab.name}</h3>
                   <span className="about-station-card__route">{tab.route}</span>
                 </div>
-                <span className="badge-promo" style={{ alignSelf: 'flex-start', color: 'var(--color-accent-teal)', borderColor: 'var(--color-accent-teal)' }}>
+                <span
+                  className="badge-promo"
+                  style={{
+                    alignSelf: 'flex-start',
+                    color: 'var(--color-accent-teal)',
+                    borderColor: 'var(--color-accent-teal)',
+                  }}
+                >
                   {tab.badge}
                 </span>
                 <p className="about-station-card__desc">{tab.desc}</p>
@@ -348,19 +417,46 @@ export function About() {
 
         {/* Telemetry Data Sources & API Attribution */}
         <section style={{ marginTop: 'var(--space-md)' }}>
-          <h2 className="about-section-title">Telemetry Data Sources & API Attribution (9 Keyless Public Endpoints)</h2>
+          <h2 className="about-section-title">
+            Telemetry Data Sources & API Attribution (9 Keyless Public Endpoints)
+          </h2>
           <p style={{ color: 'var(--color-mute)', marginBottom: 'var(--space-md)' }}>
-            OrbitX operates exclusively on keyless, public-domain scientific endpoints without proprietary tokens or paywalls:
+            OrbitX operates exclusively on keyless, public-domain scientific endpoints without
+            proprietary tokens or paywalls:
           </p>
 
           <div className="about-api-grid">
             {API_ATTRIBUTIONS.map((api) => (
               <div key={api.name} className="about-api-card">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '6px', flexWrap: 'wrap' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'baseline',
+                    gap: '6px',
+                    flexWrap: 'wrap',
+                  }}
+                >
                   <span style={{ fontWeight: 700, color: 'var(--color-ink)' }}>{api.name}</span>
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--color-accent-teal)' }}>{api.endpoint}</span>
+                  <span
+                    style={{
+                      fontFamily: 'var(--font-mono)',
+                      fontSize: '11px',
+                      color: 'var(--color-accent-teal)',
+                    }}
+                  >
+                    {api.endpoint}
+                  </span>
                 </div>
-                <p style={{ marginTop: '6px', color: 'var(--color-mute)', fontSize: 'var(--text-caption-sm)' }}>{api.desc}</p>
+                <p
+                  style={{
+                    marginTop: '6px',
+                    color: 'var(--color-mute)',
+                    fontSize: 'var(--text-caption-sm)',
+                  }}
+                >
+                  {api.desc}
+                </p>
               </div>
             ))}
           </div>

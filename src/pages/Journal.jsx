@@ -17,7 +17,13 @@ import '../styles/components/journal.css';
 
 const JOURNAL_KEY = 'orbitx-journal';
 
-const TAG_OPTIONS = ['Climate Record', 'Seismic Alert', 'Solar Event', 'ISS Sighting', 'Animal Behavior Note'];
+const TAG_OPTIONS = [
+  'Climate Record',
+  'Seismic Alert',
+  'Solar Event',
+  'ISS Sighting',
+  'Animal Behavior Note',
+];
 
 function validateNote(val) {
   if (!val || val.trim().length === 0) {
@@ -40,6 +46,7 @@ export function Journal() {
   const sunMoon = useSunAndMoon(geo.data?.latitude, geo.data?.longitude);
 
   const [noteInput, setNoteInput] = useState('');
+  const [noteFieldKey, setNoteFieldKey] = useState(0);
   const [forceNoteError, setForceNoteError] = useState(false);
   const [selectedTag, setSelectedTag] = useState('Climate Record');
   const [activeFilter, setActiveFilter] = useState('All');
@@ -88,7 +95,10 @@ export function Journal() {
 
     setEntries((prev) => [newEntry, ...prev]);
     setNoteInput('');
-    dispatch(showToast({ message: 'Journal observation log recorded successfully!', type: 'success' }));
+    setNoteFieldKey((k) => k + 1);
+    dispatch(
+      showToast({ message: 'Journal observation log recorded successfully!', type: 'success' })
+    );
   }
 
   function handleClearJournal() {
@@ -121,7 +131,12 @@ export function Journal() {
         return;
       }
       setEntries(importedData);
-      dispatch(showToast({ message: `Successfully restored ${importedData.length} journal logs!`, type: 'success' }));
+      dispatch(
+        showToast({
+          message: `Successfully restored ${importedData.length} journal logs!`,
+          type: 'success',
+        })
+      );
     });
     e.target.value = '';
   }
@@ -139,39 +154,73 @@ export function Journal() {
           <span className="page-title__tag">PERSISTED LEDGER</span>
         </h1>
         <p className="page-subtitle">
-          Save a note about today's weather, air quality, or anything notable you want to remember — like a diary entry with real data attached.
+          Save a note about today's weather, air quality, or anything notable you want to remember —
+          like a diary entry with real data attached.
         </p>
       </header>
 
       {/* Snapshot Pinning Card with Custom Notes (§5.2) */}
       <section className="data-widget-card" style={{ gap: 'var(--space-md)' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 'var(--space-xs)' }}>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: 'var(--space-xs)',
+          }}
+        >
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-xs)' }}>
             <span className="swatch-dot"></span>
             <span className="badge-promo">CREATE NEW JOURNAL ENTRY</span>
           </div>
           {selectedTag === 'Animal Behavior Note' && (
-            <span style={{ fontSize: 'var(--text-caption-sm)', color: 'var(--color-info)', fontStyle: 'italic' }}>
-              ℹ️ Personal log only — no scientific link between animal behavior and earthquake prediction has been established (USGS).
+            <span
+              style={{
+                fontSize: 'var(--text-caption-sm)',
+                color: 'var(--color-info)',
+                fontStyle: 'italic',
+              }}
+            >
+              ℹ️ Personal log only — no scientific link between animal behavior and earthquake
+              prediction has been established (USGS).
             </span>
           )}
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-sm)' }}>
-          <div style={{ display: 'flex', gap: 'var(--space-md)', flexWrap: 'wrap', alignItems: 'center' }}>
+          <div
+            style={{
+              display: 'flex',
+              gap: 'var(--space-md)',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+            }}
+          >
             <select
               value={selectedTag}
               onChange={(e) => setSelectedTag(e.target.value)}
               aria-label="Select observation category"
-              style={{ background: 'var(--color-canvas)', border: '1px solid var(--color-hairline)', color: 'var(--color-ink)', padding: '10px 16px', borderRadius: 'var(--radius-lg)', fontFamily: 'var(--font-body)', fontSize: 'var(--text-caption-md)' }}
+              style={{
+                background: 'var(--color-canvas)',
+                border: '1px solid var(--color-hairline)',
+                color: 'var(--color-ink)',
+                padding: '10px 16px',
+                borderRadius: 'var(--radius-lg)',
+                fontFamily: 'var(--font-body)',
+                fontSize: 'var(--text-caption-md)',
+              }}
             >
               {TAG_OPTIONS.map((tag) => (
-                <option key={tag} value={tag}>{tag}</option>
+                <option key={tag} value={tag}>
+                  {tag}
+                </option>
               ))}
             </select>
 
             <div style={{ flex: 1, minWidth: '260px' }}>
               <ValidatedField
+                key={noteFieldKey}
                 value={noteInput}
                 onChange={(e) => {
                   setNoteInput(e.target.value);
@@ -198,7 +247,15 @@ export function Journal() {
       {/* Filter Chips & Action Controls Bar */}
       <div className="journal-actions">
         <div className="tab-strip">
-          <span style={{ fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)', marginRight: '4px' }}>FILTER:</span>
+          <span
+            style={{
+              fontSize: 'var(--text-caption-sm)',
+              color: 'var(--color-mute)',
+              marginRight: '4px',
+            }}
+          >
+            FILTER:
+          </span>
           {['All', ...TAG_OPTIONS].map((tag) => (
             <button
               key={tag}
@@ -212,12 +269,31 @@ export function Journal() {
         </div>
 
         <div style={{ display: 'flex', gap: 'var(--space-xs)', flexWrap: 'wrap' }}>
-          <button type="button" className="btn-secondary" onClick={handleJSONExport} disabled={entries.length === 0} style={{ height: '40px', padding: '0 16px', fontSize: 'var(--text-caption-md)' }}>
+          <button
+            type="button"
+            className="btn-secondary"
+            onClick={handleJSONExport}
+            disabled={entries.length === 0}
+            style={{ height: '40px', padding: '0 16px', fontSize: 'var(--text-caption-md)' }}
+          >
             💾 JSON EXPORT
           </button>
-          <label className="btn-secondary" style={{ height: '40px', padding: '0 16px', fontSize: 'var(--text-caption-md)', cursor: 'pointer' }}>
+          <label
+            className="btn-secondary"
+            style={{
+              height: '40px',
+              padding: '0 16px',
+              fontSize: 'var(--text-caption-md)',
+              cursor: 'pointer',
+            }}
+          >
             📂 RESTORE
-            <input type="file" accept=".json" onChange={handleJSONImport} style={{ display: 'none' }} />
+            <input
+              type="file"
+              accept=".json"
+              onChange={handleJSONImport}
+              style={{ display: 'none' }}
+            />
           </label>
           {entries.length > 0 && (
             <button
@@ -242,14 +318,44 @@ export function Journal() {
 
       {/* Timeline List or Designed Empty State */}
       {filteredEntries.length === 0 ? (
-        <section className="data-widget-card" style={{ padding: 'var(--space-section) var(--space-xl)', textAlign: 'center', alignItems: 'center', justifyContent: 'center' }}>
-          <div style={{ width: '64px', height: '64px', borderRadius: '50%', border: '1px solid var(--color-hairline)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px', color: 'var(--color-mute)', marginBottom: 'var(--space-md)' }}>
+        <section
+          className="data-widget-card"
+          style={{
+            padding: 'var(--space-section) var(--space-xl)',
+            textAlign: 'center',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <div
+            style={{
+              width: '64px',
+              height: '64px',
+              borderRadius: '50%',
+              border: '1px solid var(--color-hairline)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: '28px',
+              color: 'var(--color-mute)',
+              marginBottom: 'var(--space-md)',
+            }}
+          >
             📖
           </div>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-heading-md)', color: 'var(--color-ink)', textTransform: 'uppercase' }}>
+          <h2
+            style={{
+              fontFamily: 'var(--font-display)',
+              fontSize: 'var(--text-heading-md)',
+              color: 'var(--color-ink)',
+              textTransform: 'uppercase',
+            }}
+          >
             No Journal Entries Logged
           </h2>
-          <p style={{ color: 'var(--color-mute)', maxWidth: '460px', marginTop: 'var(--space-xs)' }}>
+          <p
+            style={{ color: 'var(--color-mute)', maxWidth: '460px', marginTop: 'var(--space-xs)' }}
+          >
             {activeFilter !== 'All'
               ? `No entry matches the "${activeFilter}" filter category.`
               : 'Save your first entry above to create a persistent diary record with real data attached.'}
@@ -266,7 +372,8 @@ export function Journal() {
                     <span className="badge-promo">{entry.tag || 'Observation'}</span>
                   </div>
                   <span className="timeline-card__timestamp">
-                    {new Date(entry.timestamp).toLocaleString()} • {entry.location} ({entry.coordinates})
+                    {new Date(entry.timestamp).toLocaleString()} • {entry.location} (
+                    {entry.coordinates})
                   </span>
                 </div>
 
@@ -274,7 +381,11 @@ export function Journal() {
                   <button
                     type="button"
                     className="btn-secondary"
-                    style={{ height: '36px', padding: '0 12px', fontSize: 'var(--text-caption-sm)' }}
+                    style={{
+                      height: '36px',
+                      padding: '0 12px',
+                      fontSize: 'var(--text-caption-sm)',
+                    }}
                     onClick={() => exportSnapshotAsImage(entry)}
                     title="Export snapshot as PNG image"
                   >
@@ -283,7 +394,12 @@ export function Journal() {
                   <button
                     type="button"
                     className="btn-icon-circular"
-                    style={{ width: '36px', height: '36px', fontSize: '12px', color: 'var(--color-sale)' }}
+                    style={{
+                      width: '36px',
+                      height: '36px',
+                      fontSize: '12px',
+                      color: 'var(--color-sale)',
+                    }}
                     onClick={() => handleDeleteEntry(entry.id)}
                     aria-label={`Delete journal entry ${entry.id.toString().slice(-4)}`}
                     title="Delete log"
@@ -293,7 +409,13 @@ export function Journal() {
                 </div>
               </div>
 
-              <p style={{ fontStyle: 'italic', fontSize: 'var(--text-body-md)', color: 'var(--color-ink)' }}>
+              <p
+                style={{
+                  fontStyle: 'italic',
+                  fontSize: 'var(--text-body-md)',
+                  color: 'var(--color-ink)',
+                }}
+              >
                 "{entry.note}"
               </p>
 
@@ -304,7 +426,9 @@ export function Journal() {
                 </div>
                 <div className="timeline-card__data-item">
                   <span style={{ color: 'var(--color-mute)' }}>Air Quality: </span>
-                  <span style={{ color: 'var(--color-success-bright)', fontWeight: 600 }}>{entry.aqi} AQI</span>
+                  <span style={{ color: 'var(--color-success-bright)', fontWeight: 600 }}>
+                    {entry.aqi} AQI
+                  </span>
                 </div>
                 <div className="timeline-card__data-item">
                   <span style={{ color: 'var(--color-mute)' }}>Earthquakes: </span>

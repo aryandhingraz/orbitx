@@ -1,6 +1,13 @@
 import '../styles/components/orbitMarker.css';
 
-export function OrbitMarker({ isActive, isStale, onClick, label, angleDeg = 0, radiusPercent = 45 }) {
+export function OrbitMarker({
+  isActive,
+  isStale,
+  onClick,
+  label,
+  angleDeg = 0,
+  radiusPercent = 45,
+}) {
   // Convert angle in degrees to X/Y percentage position from center (50%, 50%)
   const rad = (angleDeg - 90) * (Math.PI / 180);
   const left = 50 + radiusPercent * Math.cos(rad);

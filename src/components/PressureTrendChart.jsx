@@ -16,7 +16,13 @@ export function PressureTrendChart({ hourlyPressure = [] }) {
 
     ctx.clearRect(0, 0, width, height);
 
-    const data = hourlyPressure.length > 0 ? hourlyPressure : [1013, 1014, 1015, 1012, 1010, 1011, 1013, 1016, 1018, 1015, 1013, 1012, 1014, 1016, 1015, 1013, 1012, 1014, 1015, 1016, 1014, 1013, 1012, 1013];
+    const data =
+      hourlyPressure.length > 0
+        ? hourlyPressure
+        : [
+            1013, 1014, 1015, 1012, 1010, 1011, 1013, 1016, 1018, 1015, 1013, 1012, 1014, 1016,
+            1015, 1013, 1012, 1014, 1015, 1016, 1014, 1013, 1012, 1013,
+          ];
 
     const padding = 70;
     const chartW = width - padding * 2;
@@ -140,7 +146,10 @@ export function PressureTrendChart({ hourlyPressure = [] }) {
     const padding = 35;
     const chartW = rect.width - padding * 2;
     const count = hourlyPressure.length || 24;
-    const idx = Math.max(0, Math.min(count - 1, Math.round(((clientX - padding) / chartW) * (count - 1))));
+    const idx = Math.max(
+      0,
+      Math.min(count - 1, Math.round(((clientX - padding) / chartW) * (count - 1)))
+    );
     setActiveIndex(idx);
   }
 
@@ -149,12 +158,15 @@ export function PressureTrendChart({ hourlyPressure = [] }) {
       <div className="chart-card__header">
         <div>
           <h2 className="chart-card__title">24-Hour Atmospheric Pressure Trend</h2>
-          <span className="chart-card__subtitle">👆 Drag cursor / touch across graph to inspect hourly hPa readout</span>
+          <span className="chart-card__subtitle">
+            👆 Drag cursor / touch across graph to inspect hourly hPa readout
+          </span>
         </div>
         {activeIndex !== null && (
           <span className="chart-tracking-pill">
             <span className="chart-tracking-dot"></span>
-            TRACKING: {activeIndex.toString().padStart(2, '0')}:00 → {hourlyPressure[activeIndex] || 1013} hPa
+            TRACKING: {activeIndex.toString().padStart(2, '0')}:00 →{' '}
+            {hourlyPressure[activeIndex] || 1013} hPa
           </span>
         )}
       </div>

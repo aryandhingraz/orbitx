@@ -48,7 +48,13 @@ export function Alerts() {
   }
 
   // 3. ISS Orbital Visibility Alert
-  if (iss.data?.visibility === 'visible' && userLat != null && userLon != null && iss.data?.latitude != null && iss.data?.longitude != null) {
+  if (
+    iss.data?.visibility === 'visible' &&
+    userLat != null &&
+    userLon != null &&
+    iss.data?.latitude != null &&
+    iss.data?.longitude != null
+  ) {
     const latDiff = Math.abs(userLat - iss.data.latitude);
     const lonDiff = Math.abs(userLon - iss.data.longitude);
     if (latDiff <= 30 && lonDiff <= 30) {
@@ -82,7 +88,10 @@ export function Alerts() {
 
   // 5. Currency Forex Shift Alert
   if (currency.data?.hasShift) {
-    const deltaStr = currency.data.rateDeltaPct >= 0 ? `▲ +${currency.data.rateDeltaPct}%` : `▼ ${currency.data.rateDeltaPct}%`;
+    const deltaStr =
+      currency.data.rateDeltaPct >= 0
+        ? `▲ +${currency.data.rateDeltaPct}%`
+        : `▼ ${currency.data.rateDeltaPct}%`;
     alertItems.push({
       id: 'forex-alert',
       category: 'Currency',
@@ -121,31 +130,69 @@ export function Alerts() {
           <span className="page-title__tag">ONE-STOP FEED</span>
         </h1>
         <p className="page-subtitle">
-          Aggregated real-time telemetry alert feed across climate, seismic events, orbital passes, & forex shifts
+          Aggregated real-time telemetry alert feed across climate, seismic events, orbital passes,
+          & forex shifts
         </p>
       </header>
 
       {/* Campaign Tile Banner */}
-      <section className="campaign-tile" style={{ padding: 'var(--space-xl)', border: `1px solid ${activeAlertCount > 0 ? 'var(--color-sale)' : 'var(--color-hairline)'}`, backgroundColor: 'var(--color-soft-cloud)' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 'var(--space-md)' }}>
+      <section
+        className="campaign-tile"
+        style={{
+          padding: 'var(--space-xl)',
+          border: `1px solid ${activeAlertCount > 0 ? 'var(--color-sale)' : 'var(--color-hairline)'}`,
+          backgroundColor: 'var(--color-soft-cloud)',
+        }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: 'var(--space-md)',
+          }}
+        >
           <div>
             <span className="badge-promo">SYSTEM MONITORING STATUS</span>
-            <h2 style={{ fontFamily: 'var(--font-display)', color: activeAlertCount > 0 ? 'var(--color-sale)' : 'var(--color-success-bright)', marginTop: '4px', textTransform: 'uppercase', overflowWrap: 'break-word', wordBreak: 'break-word', fontSize: 'clamp(1rem, 3vw, 2rem)' }}>
-              {activeAlertCount > 0 ? `🚨 ${activeAlertCount} ACTIVE TELEMETRY ALERTS` : '✅ ALL PLANETARY SYSTEMS NOMINAL'}
+            <h2
+              style={{
+                fontFamily: 'var(--font-display)',
+                color: activeAlertCount > 0 ? 'var(--color-sale)' : 'var(--color-success-bright)',
+                marginTop: '4px',
+                textTransform: 'uppercase',
+                overflowWrap: 'break-word',
+                wordBreak: 'break-word',
+                fontSize: 'clamp(1rem, 3vw, 2rem)',
+              }}
+            >
+              {activeAlertCount > 0
+                ? `🚨 ${activeAlertCount} ACTIVE TELEMETRY ALERTS`
+                : '✅ ALL PLANETARY SYSTEMS NOMINAL'}
             </h2>
           </div>
           <span className="badge-promo">{alertItems.length} TOTAL FEED ITEMS</span>
         </div>
 
         {/* Alert Severity Color Legend (§2.2 Item 3) */}
-        <Legend title="ALERT SEVERITY KEY" items={[
-          { color: 'var(--color-sale)', label: 'Alert (High Severity)' },
-          { color: 'var(--color-info)', label: 'Warning / Caution' },
-          { color: 'var(--color-success-bright)', label: 'Nominal / Informational' },
-        ]} />
+        <Legend
+          title="ALERT SEVERITY KEY"
+          items={[
+            { color: 'var(--color-sale)', label: 'Alert (High Severity)' },
+            { color: 'var(--color-info)', label: 'Warning / Caution' },
+            { color: 'var(--color-success-bright)', label: 'Nominal / Informational' },
+          ]}
+        />
 
         {/* Filter Chips */}
-        <div className="tab-strip" style={{ marginTop: 'var(--space-xl)', paddingTop: 'var(--space-md)', borderTop: '1px solid var(--color-hairline-soft)' }}>
+        <div
+          className="tab-strip"
+          style={{
+            marginTop: 'var(--space-xl)',
+            paddingTop: 'var(--space-md)',
+            borderTop: '1px solid var(--color-hairline-soft)',
+          }}
+        >
           {['All', 'Weather & Air', 'Seismic', 'Orbital', 'Currency'].map((cat) => (
             <button
               key={cat}
@@ -162,7 +209,10 @@ export function Alerts() {
       {/* Alert Feed Cards */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-md)' }}>
         {filteredAlerts.length === 0 ? (
-          <div className="data-widget-card" style={{ padding: 'var(--space-xl)', textAlign: 'center', color: 'var(--color-mute)' }}>
+          <div
+            className="data-widget-card"
+            style={{ padding: 'var(--space-xl)', textAlign: 'center', color: 'var(--color-mute)' }}
+          >
             No active alerts in this category right now.
           </div>
         ) : (
@@ -170,16 +220,57 @@ export function Alerts() {
             <article
               key={item.id}
               className="data-widget-card"
-              style={{ borderLeft: `4px solid ${item.severity === 'alert' ? 'var(--color-sale)' : item.severity === 'warning' ? 'var(--color-info)' : 'var(--color-success-bright)'}` }}
+              style={{
+                borderLeft: `4px solid ${item.severity === 'alert' ? 'var(--color-sale)' : item.severity === 'warning' ? 'var(--color-info)' : 'var(--color-success-bright)'}`,
+              }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 'var(--space-sm)' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'flex-start',
+                  flexWrap: 'wrap',
+                  gap: 'var(--space-sm)',
+                }}
+              >
                 <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-                    <span className="swatch-dot" style={{ backgroundColor: item.severity === 'alert' ? 'var(--color-sale)' : item.severity === 'warning' ? 'var(--color-info)' : 'var(--color-success-bright)' }}></span>
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                      marginBottom: '4px',
+                    }}
+                  >
+                    <span
+                      className="swatch-dot"
+                      style={{
+                        backgroundColor:
+                          item.severity === 'alert'
+                            ? 'var(--color-sale)'
+                            : item.severity === 'warning'
+                              ? 'var(--color-info)'
+                              : 'var(--color-success-bright)',
+                      }}
+                    ></span>
                     <span className="badge-promo">{item.category.toUpperCase()}</span>
-                    <span style={{ fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)', fontFamily: 'var(--font-mono)' }}>{item.timestamp}</span>
+                    <span
+                      style={{
+                        fontSize: 'var(--text-caption-sm)',
+                        color: 'var(--color-mute)',
+                        fontFamily: 'var(--font-mono)',
+                      }}
+                    >
+                      {item.timestamp}
+                    </span>
                   </div>
-                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-heading-md)', color: 'var(--color-ink)' }}>
+                  <h3
+                    style={{
+                      fontFamily: 'var(--font-display)',
+                      fontSize: 'var(--text-heading-md)',
+                      color: 'var(--color-ink)',
+                    }}
+                  >
                     {item.title}
                   </h3>
                 </div>

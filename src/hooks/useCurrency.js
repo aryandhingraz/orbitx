@@ -28,7 +28,13 @@ export function useCurrency(baseCurrency = 'USD') {
       controller = new AbortController();
       try {
         const url = `https://open.er-api.com/v6/latest/${baseCurrency}`;
-        const res = await fetchWithRetry(url, { signal: controller.signal }, 2, 500, 'Currency Exchange API');
+        const res = await fetchWithRetry(
+          url,
+          { signal: controller.signal },
+          2,
+          500,
+          'Currency Exchange API'
+        );
         const json = await res.json();
 
         if (!cancelled && json.rates) {

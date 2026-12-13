@@ -39,8 +39,14 @@
 }
 
 @keyframes pageFadeIn {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Page Header Title Block */
@@ -98,6 +104,11 @@
 
 /* Responsive Vertical Rhythm (§6, Mobile Hamburger Header Layout) */
 @media (max-width: 1023px) {
+  .tab-strip {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    row-gap: var(--space-xs);
+  }
   .app-shell {
     flex-direction: column;
   }
@@ -133,10 +144,19 @@
 
 /* Print Stylesheet (§14) */
 @media print {
-  .nav-rail, .mobile-header-bar, .nav-drawer-backdrop, .starfield, .globe-wrapper, .orbit-ring-system, .live-ticker, .shortcut-badge-trigger {
+  .nav-rail,
+  .mobile-header-bar,
+  .nav-drawer-backdrop,
+  .starfield,
+  .globe-wrapper,
+  .orbit-ring-system,
+  .live-ticker,
+  .shortcut-badge-trigger {
     display: none !important;
   }
-  body, .app-shell, .main-viewport {
+  body,
+  .app-shell,
+  .main-viewport {
     background: #ffffff !important;
     color: #000000 !important;
     height: auto !important;

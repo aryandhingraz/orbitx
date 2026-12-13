@@ -139,7 +139,11 @@ export function TempTrendChart({ dailyData = [], unit = '°C' }) {
       ctx.arc(x, yMin, 8, 0, Math.PI * 2);
       ctx.fill();
 
-      const dateStr = new Date(target.time).toLocaleDateString([], { month: 'short', day: 'numeric', weekday: 'short' });
+      const dateStr = new Date(target.time).toLocaleDateString([], {
+        month: 'short',
+        day: 'numeric',
+        weekday: 'short',
+      });
       const maxStr = `Max Temp: ${target.maxTemp}${unit}`;
       const minStr = `Min Temp: ${target.minTemp}${unit}`;
 
@@ -211,12 +215,16 @@ export function TempTrendChart({ dailyData = [], unit = '°C' }) {
       <div className="chart-card__header">
         <div>
           <h2 className="chart-card__title">7-Day Temperature Trend</h2>
-          <span className="chart-card__subtitle">👆 Drag cursor / touch across graph to track data points</span>
+          <span className="chart-card__subtitle">
+            👆 Drag cursor / touch across graph to track data points
+          </span>
         </div>
         {activeIndex !== null && dailyData[activeIndex] && (
           <span className="chart-tracking-pill">
             <span className="chart-tracking-dot"></span>
-            TRACKING: {dailyData[activeIndex].maxTemp}{unit} / {dailyData[activeIndex].minTemp}{unit}
+            TRACKING: {dailyData[activeIndex].maxTemp}
+            {unit} / {dailyData[activeIndex].minTemp}
+            {unit}
           </span>
         )}
       </div>

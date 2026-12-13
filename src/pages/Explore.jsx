@@ -25,14 +25,26 @@ import { Legend } from '../components/Legend.jsx';
 
 const DEFAULT_CITIES = [
   { name: 'New Delhi', latitude: 28.6139, longitude: 77.209, country: 'India', slug: 'new-delhi' },
-  { name: 'Mumbai', latitude: 19.0760, longitude: 72.8777, country: 'India', slug: 'mumbai' },
+  { name: 'Mumbai', latitude: 19.076, longitude: 72.8777, country: 'India', slug: 'mumbai' },
   { name: 'Bengaluru', latitude: 12.9716, longitude: 77.5946, country: 'India', slug: 'bengaluru' },
   { name: 'Kolkata', latitude: 22.5726, longitude: 88.3639, country: 'India', slug: 'kolkata' },
   { name: 'Chennai', latitude: 13.0827, longitude: 80.2707, country: 'India', slug: 'chennai' },
-  { name: 'Hyderabad', latitude: 17.3850, longitude: 78.4867, country: 'India', slug: 'hyderabad' },
-  { name: 'London', latitude: 51.5074, longitude: -0.1278, country: 'United Kingdom', slug: 'london' },
+  { name: 'Hyderabad', latitude: 17.385, longitude: 78.4867, country: 'India', slug: 'hyderabad' },
+  {
+    name: 'London',
+    latitude: 51.5074,
+    longitude: -0.1278,
+    country: 'United Kingdom',
+    slug: 'london',
+  },
   { name: 'Tokyo', latitude: 35.6762, longitude: 139.6503, country: 'Japan', slug: 'tokyo' },
-  { name: 'New York', latitude: 40.7128, longitude: -74.0060, country: 'United States', slug: 'new-york' },
+  {
+    name: 'New York',
+    latitude: 40.7128,
+    longitude: -74.006,
+    country: 'United States',
+    slug: 'new-york',
+  },
   { name: 'Sydney', latitude: -33.8688, longitude: 151.2093, country: 'Australia', slug: 'sydney' },
   { name: 'Cairo', latitude: 30.0444, longitude: 31.2357, country: 'Egypt', slug: 'cairo' },
 ];
@@ -59,7 +71,8 @@ export function Explore() {
     if (citySlug) {
       const normalized = citySlug.toLowerCase();
       const matched = DEFAULT_CITIES.find(
-        (c) => c.slug === normalized || c.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') === normalized
+        (c) =>
+          c.slug === normalized || c.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') === normalized
       );
       if (matched) {
         setSelectedLocation(matched);
@@ -117,22 +130,19 @@ export function Explore() {
   }
 
   // Dynamic Chart Legend Items (§2.2 Item 9)
-  const chartLegendItems = {
-    temp: [
-      { color: 'var(--color-sale)', label: 'Daily Max Temperature Curve' },
-      { color: 'var(--color-info)', label: 'Daily Min Temperature Curve' },
-    ],
-    aqi: [
-      { color: 'var(--color-accent-teal)', label: '24-Hour Air Quality Index' },
-      { color: 'var(--color-info)', label: 'Scrubber Active Index Readout' },
-    ],
-    pressure: [
-      { color: 'var(--color-accent-teal)', label: 'Surface Pressure Curve (hPa)' },
-    ],
-    humidity: [
-      { color: 'var(--color-info)', label: 'Relative Humidity Curve (% RH)' },
-    ],
-  }[activeChartTab] || [];
+  const chartLegendItems =
+    {
+      temp: [
+        { color: 'var(--color-sale)', label: 'Daily Max Temperature Curve' },
+        { color: 'var(--color-info)', label: 'Daily Min Temperature Curve' },
+      ],
+      aqi: [
+        { color: 'var(--color-accent-teal)', label: '24-Hour Air Quality Index' },
+        { color: 'var(--color-info)', label: 'Scrubber Active Index Readout' },
+      ],
+      pressure: [{ color: 'var(--color-accent-teal)', label: 'Surface Pressure Curve (hPa)' }],
+      humidity: [{ color: 'var(--color-info)', label: 'Relative Humidity Curve (% RH)' }],
+    }[activeChartTab] || [];
 
   return (
     <div className="page-container">
@@ -142,7 +152,8 @@ export function Explore() {
           <span className="page-title__tag">TELEMETRY MATRIX</span>
         </h1>
         <p className="page-subtitle">
-          Hand-drawn Canvas 2D telemetry trend charts & environmental analytics for <strong>{activeLabel}</strong>
+          Hand-drawn Canvas 2D telemetry trend charts & environmental analytics for{' '}
+          <strong>{activeLabel}</strong>
         </p>
       </header>
 
@@ -163,23 +174,49 @@ export function Explore() {
           </div>
 
           {geocode.results.length > 0 && (
-            <div style={{ background: 'var(--color-canvas)', border: '1px solid var(--color-hairline)', borderRadius: 'var(--radius-none)', marginTop: '4px', maxWidth: '600px', zIndex: 10 }}>
+            <div
+              style={{
+                background: 'var(--color-canvas)',
+                border: '1px solid var(--color-hairline)',
+                borderRadius: 'var(--radius-none)',
+                marginTop: '4px',
+                maxWidth: '600px',
+                zIndex: 10,
+              }}
+            >
               {geocode.results.map((city) => (
                 <div
                   key={city.id}
-                  style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 16px', borderBottom: '1px solid var(--color-hairline-soft)' }}
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    padding: '10px 16px',
+                    borderBottom: '1px solid var(--color-hairline-soft)',
+                  }}
                 >
                   <button
                     type="button"
-                    style={{ textAlign: 'left', color: 'var(--color-ink)', cursor: 'pointer', background: 'transparent', flex: 1 }}
+                    style={{
+                      textAlign: 'left',
+                      color: 'var(--color-ink)',
+                      cursor: 'pointer',
+                      background: 'transparent',
+                      flex: 1,
+                    }}
                     onClick={() => handleSelectCity(city)}
                   >
-                    <strong>{city.name}</strong>, {city.country} ({city.latitude.toFixed(2)}°, {city.longitude.toFixed(2)}°)
+                    <strong>{city.name}</strong>, {city.country} ({city.latitude.toFixed(2)}°,{' '}
+                    {city.longitude.toFixed(2)}°)
                   </button>
                   <button
                     type="button"
                     className="btn-secondary"
-                    style={{ height: '32px', padding: '0 10px', fontSize: 'var(--text-caption-sm)' }}
+                    style={{
+                      height: '32px',
+                      padding: '0 10px',
+                      fontSize: 'var(--text-caption-sm)',
+                    }}
                     onClick={() => handlePinToCompare(city)}
                   >
                     + Compare
@@ -191,8 +228,24 @@ export function Explore() {
         </div>
 
         {/* Quick Location Chips */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-xs)', flexWrap: 'wrap', marginTop: 'var(--space-xs)' }}>
-          <span style={{ fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)', marginRight: '8px' }}>QUICK SELECT:</span>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 'var(--space-xs)',
+            flexWrap: 'wrap',
+            marginTop: 'var(--space-xs)',
+          }}
+        >
+          <span
+            style={{
+              fontSize: 'var(--text-caption-sm)',
+              color: 'var(--color-mute)',
+              marginRight: '8px',
+            }}
+          >
+            QUICK SELECT:
+          </span>
           {DEFAULT_CITIES.map((city) => (
             <button
               key={city.name}
@@ -208,10 +261,25 @@ export function Explore() {
 
       {/* Main Tabbed Chart Frame */}
       <section className="data-widget-card" style={{ gap: 'var(--space-md)' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 'var(--space-sm)' }}>
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: 'var(--space-sm)',
+          }}
+        >
           <div>
             <span className="badge-promo">ENVIRONMENTAL TREND FRAME</span>
-            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-heading-lg)', color: 'var(--color-ink)', marginTop: '4px' }}>
+            <h2
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: 'var(--text-heading-lg)',
+                color: 'var(--color-ink)',
+                marginTop: '4px',
+              }}
+            >
               {activeChartTab === 'temp' && '7-Day Temperature Trend'}
               {activeChartTab === 'aqi' && '24-Hour Air Quality Index'}
               {activeChartTab === 'pressure' && '24-Hour Atmospheric Pressure Trend'}
@@ -252,7 +320,10 @@ export function Explore() {
         </div>
 
         {/* Chart Color Legend (§2.2 Item 9) */}
-        <Legend title={`${activeChartTab.toUpperCase()} CHART COLOR KEY`} items={chartLegendItems} />
+        <Legend
+          title={`${activeChartTab.toUpperCase()} CHART COLOR KEY`}
+          items={chartLegendItems}
+        />
 
         {/* Active Chart Frame Render */}
         <div style={{ marginTop: 'var(--space-md)' }}>
@@ -274,7 +345,14 @@ export function Explore() {
       </section>
 
       {/* 4 Secondary Telemetry Analytics Canvas Charts with Dedicated Legends (§2.3) */}
-      <div className="explore-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 'var(--space-xl)' }}>
+      <div
+        className="explore-grid"
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+          gap: 'var(--space-xl)',
+        }}
+      >
         <div>
           <QuakeDistChart quakes={quakes.data?.quakes || []} />
           <div style={{ marginTop: 'var(--space-xs)' }}>

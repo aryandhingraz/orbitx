@@ -21,6 +21,9 @@ describe('NotFound 404 Route', () => {
     expect(await screen.findByText('404')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Lost In Space/i })).toBeInTheDocument();
     expect(screen.getByText(/ORBITAL COORDINATE UNRESOLVED/i)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Return to Mission Control/i })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: /Return to Mission Control/i })).toHaveAttribute(
+      'href',
+      '/'
+    );
   });
 });

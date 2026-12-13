@@ -49,7 +49,9 @@ export function formatTime(date = new Date()) {
 export function formatCurrency(value, currencyCode = 'USD') {
   if (value == null || isNaN(value)) return '—';
   try {
-    return new Intl.NumberFormat('en-US', { style: 'currency', currency: currencyCode }).format(value);
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: currencyCode }).format(
+      value
+    );
   } catch {
     return `${Number(value).toFixed(2)} ${currencyCode}`;
   }

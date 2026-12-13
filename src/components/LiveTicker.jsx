@@ -7,10 +7,10 @@ export function LiveTicker({ issSpeed, issAlt, temp, aqi, aqiCategory, quakeCoun
     (numericAqi > 150
       ? 'UNHEALTHY'
       : numericAqi > 100
-      ? 'UNHEALTHY (SENSITIVE)'
-      : numericAqi > 50
-      ? 'MODERATE'
-      : 'GOOD')
+        ? 'UNHEALTHY (SENSITIVE)'
+        : numericAqi > 50
+          ? 'MODERATE'
+          : 'GOOD')
   ).toUpperCase();
 
   const tickerItems = [

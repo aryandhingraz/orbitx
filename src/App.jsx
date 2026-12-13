@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { HashRouter } from 'react-router-dom';
+import { BrowserRouter } from 'react-router-dom';
 import { Provider } from 'react-redux';
 import { store } from './store/store.js';
 import { SettingsProvider, useSettings } from './context/SettingsContext.jsx';
@@ -53,7 +53,9 @@ function ShellContent() {
         <NavRail alertCount={alertCount} onOpenShortcuts={toggleShortcuts} />
         <main className="main-viewport">
           <LiveTicker
-            issSpeed={iss.data?.velocity ? Math.round(iss.data.velocity).toLocaleString() : '27,580'}
+            issSpeed={
+              iss.data?.velocity ? Math.round(iss.data.velocity).toLocaleString() : '27,580'
+            }
             issAlt={iss.data?.altitude ?? 418}
             temp={formatTemperature(weather.data?.temperature, units)}
             aqi={airQuality.data?.aqi ?? 25}
@@ -80,11 +82,11 @@ export default function App() {
   return (
     <Provider store={store}>
       <SettingsProvider>
-        <HashRouter>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
           <Starfield />
           <OfflineBanner />
           <ShellContent />
-        </HashRouter>
+        </BrowserRouter>
       </SettingsProvider>
     </Provider>
   );

@@ -9,11 +9,14 @@ import '../styles/components/settings.css';
 
 export function Settings() {
   const dispatch = useDispatch();
-  const { units, theme, refreshRate, defaultCity, soundEnabled, updateSetting, resetSettings } = useSettings();
+  const { units, theme, refreshRate, defaultCity, soundEnabled, updateSetting, resetSettings } =
+    useSettings();
 
   const [passcode, setPasscode] = useState('');
   const [passcodeError, setPasscodeError] = useState(false);
-  const [currentPasscode, setCurrentPasscode] = useState(() => localStorage.getItem(PRIVACY_LOCK_KEY) || '');
+  const [currentPasscode, setCurrentPasscode] = useState(
+    () => localStorage.getItem(PRIVACY_LOCK_KEY) || ''
+  );
   const [confirmReset, setConfirmReset] = useState(false);
 
   const [openSections, setOpenSections] = useState({
@@ -53,7 +56,9 @@ export function Settings() {
     setCurrentPasscode(passcode);
     setPasscode('');
     setPasscodeError(false);
-    dispatch(showToast({ message: 'Journal Privacy Lock enabled (4-digit code saved).', type: 'success' }));
+    dispatch(
+      showToast({ message: 'Journal Privacy Lock enabled (4-digit code saved).', type: 'success' })
+    );
   }
 
   function handleRemovePasscode() {
@@ -85,11 +90,17 @@ export function Settings() {
             onClick={() => toggleSection('units')}
           >
             <span className="pdp-disclosure-title">1. Units & Locale Settings</span>
-            <span className={`pdp-disclosure-chevron ${openSections.units ? 'pdp-disclosure-chevron--open' : ''}`}>▼</span>
+            <span
+              className={`pdp-disclosure-chevron ${openSections.units ? 'pdp-disclosure-chevron--open' : ''}`}
+            >
+              ▼
+            </span>
           </button>
           {openSections.units && (
             <div className="pdp-disclosure-body">
-              <p style={{ color: 'var(--color-mute)' }}>Choose measurement units for temperature (°C / °F) and wind speed (km/h / mph).</p>
+              <p style={{ color: 'var(--color-mute)' }}>
+                Choose measurement units for temperature (°C / °F) and wind speed (km/h / mph).
+              </p>
               <div className="tab-strip">
                 <button
                   type="button"
@@ -108,13 +119,24 @@ export function Settings() {
               </div>
 
               <div style={{ marginTop: 'var(--space-md)' }}>
-                <span style={{ fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)' }}>Station Location Mode: </span>
-                <strong>{defaultCity ? defaultCity.name : 'Browser Geolocation (Auto — Default: New Delhi, India)'}</strong>
+                <span style={{ fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)' }}>
+                  Station Location Mode:{' '}
+                </span>
+                <strong>
+                  {defaultCity
+                    ? defaultCity.name
+                    : 'Browser Geolocation (Auto — Default: New Delhi, India)'}
+                </strong>
                 {defaultCity && (
                   <button
                     type="button"
                     className="btn-secondary"
-                    style={{ marginLeft: '12px', height: '32px', padding: '0 12px', fontSize: 'var(--text-caption-sm)' }}
+                    style={{
+                      marginLeft: '12px',
+                      height: '32px',
+                      padding: '0 12px',
+                      fontSize: 'var(--text-caption-sm)',
+                    }}
                     onClick={() => handleOptionChange('defaultCity', null)}
                   >
                     Reset to Auto
@@ -122,13 +144,20 @@ export function Settings() {
                 )}
 
                 <div style={{ marginTop: 'var(--space-sm)' }}>
-                  <span style={{ fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)', display: 'block', marginBottom: '6px' }}>
+                  <span
+                    style={{
+                      fontSize: 'var(--text-caption-sm)',
+                      color: 'var(--color-mute)',
+                      display: 'block',
+                      marginBottom: '6px',
+                    }}
+                  >
                     Quick Station Presets (India & Global):
                   </span>
                   <div className="tab-strip">
                     {[
                       { name: 'New Delhi, India', lat: 28.6139, lon: 77.209 },
-                      { name: 'Mumbai, India', lat: 19.0760, lon: 72.8777 },
+                      { name: 'Mumbai, India', lat: 19.076, lon: 72.8777 },
                       { name: 'Bengaluru, India', lat: 12.9716, lon: 77.5946 },
                       { name: 'Kolkata, India', lat: 22.5726, lon: 88.3639 },
                       { name: 'London, UK', lat: 51.5074, lon: -0.1278 },
@@ -159,11 +188,18 @@ export function Settings() {
             onClick={() => toggleSection('dataSources')}
           >
             <span className="pdp-disclosure-title">2. Data Sources & Refresh Cadence</span>
-            <span className={`pdp-disclosure-chevron ${openSections.dataSources ? 'pdp-disclosure-chevron--open' : ''}`}>▼</span>
+            <span
+              className={`pdp-disclosure-chevron ${openSections.dataSources ? 'pdp-disclosure-chevron--open' : ''}`}
+            >
+              ▼
+            </span>
           </button>
           {openSections.dataSources && (
             <div className="pdp-disclosure-body">
-              <p style={{ color: 'var(--color-mute)' }}>Control network fetch frequency for public Earth API endpoints (Open-Meteo, USGS, ISS, NOAA SWPC, NASA EONET).</p>
+              <p style={{ color: 'var(--color-mute)' }}>
+                Control network fetch frequency for public Earth API endpoints (Open-Meteo, USGS,
+                ISS, NOAA SWPC, NASA EONET).
+              </p>
               <div className="tab-strip">
                 <button
                   type="button"
@@ -199,11 +235,17 @@ export function Settings() {
             onClick={() => toggleSection('appearance')}
           >
             <span className="pdp-disclosure-title">3. Appearance & Theme Mode</span>
-            <span className={`pdp-disclosure-chevron ${openSections.appearance ? 'pdp-disclosure-chevron--open' : ''}`}>▼</span>
+            <span
+              className={`pdp-disclosure-chevron ${openSections.appearance ? 'pdp-disclosure-chevron--open' : ''}`}
+            >
+              ▼
+            </span>
           </button>
           {openSections.appearance && (
             <div className="pdp-disclosure-body">
-              <p style={{ color: 'var(--color-mute)' }}>Switch between Dark Observatory (Void) and Light Mode (Parchment).</p>
+              <p style={{ color: 'var(--color-mute)' }}>
+                Switch between Dark Observatory (Void) and Light Mode (Parchment).
+              </p>
               <div className="tab-strip">
                 <button
                   type="button"
@@ -239,11 +281,18 @@ export function Settings() {
             onClick={() => toggleSection('accessibility')}
           >
             <span className="pdp-disclosure-title">4. Accessibility & Audio Feedback</span>
-            <span className={`pdp-disclosure-chevron ${openSections.accessibility ? 'pdp-disclosure-chevron--open' : ''}`}>▼</span>
+            <span
+              className={`pdp-disclosure-chevron ${openSections.accessibility ? 'pdp-disclosure-chevron--open' : ''}`}
+            >
+              ▼
+            </span>
           </button>
           {openSections.accessibility && (
             <div className="pdp-disclosure-body">
-              <p style={{ color: 'var(--color-mute)' }}>Synthesize observatory audio clicks using Web Audio API and respect reduced motion preferences.</p>
+              <p style={{ color: 'var(--color-mute)' }}>
+                Synthesize observatory audio clicks using Web Audio API and respect reduced motion
+                preferences.
+              </p>
               <div className="tab-strip">
                 <button
                   type="button"
@@ -272,25 +321,65 @@ export function Settings() {
             onClick={() => toggleSection('shortcuts')}
           >
             <span className="pdp-disclosure-title">5. Keyboard Shortcuts Reference</span>
-            <span className={`pdp-disclosure-chevron ${openSections.shortcuts ? 'pdp-disclosure-chevron--open' : ''}`}>▼</span>
+            <span
+              className={`pdp-disclosure-chevron ${openSections.shortcuts ? 'pdp-disclosure-chevron--open' : ''}`}
+            >
+              ▼
+            </span>
           </button>
           {openSections.shortcuts && (
             <div className="pdp-disclosure-body">
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '8px', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-caption-sm)' }}>
-                <div><code>Cmd+K / Ctrl+K</code> — Command Palette</div>
-                <div><code>0 or H</code> — Home (Observatory)</div>
-                <div><code>1</code> — Explore Analytics</div>
-                <div><code>2</code> — City Comparator</div>
-                <div><code>3</code> — Satellites (ISS)</div>
-                <div><code>4</code> — Alerts Center</div>
-                <div><code>5</code> — Space Weather &amp; Aurora</div>
-                <div><code>6</code> — Earth Watch</div>
-                <div><code>7</code> — Personal Journal</div>
-                <div><code>8</code> — Settings</div>
-                <div><code>9</code> — About OrbitX</div>
-                <div><code>Esc</code> — Close drawers / panels</div>
-                <div><code>/</code> — Focus search pill input</div>
-                <div><code>?</code> — Toggle keybindings</div>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+                  gap: '8px',
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: 'var(--text-caption-sm)',
+                }}
+              >
+                <div>
+                  <code>Cmd+K / Ctrl+K</code> — Command Palette
+                </div>
+                <div>
+                  <code>0 or H</code> — Home (Observatory)
+                </div>
+                <div>
+                  <code>1</code> — Explore Analytics
+                </div>
+                <div>
+                  <code>2</code> — City Comparator
+                </div>
+                <div>
+                  <code>3</code> — Satellites (ISS)
+                </div>
+                <div>
+                  <code>4</code> — Alerts Center
+                </div>
+                <div>
+                  <code>5</code> — Space Weather &amp; Aurora
+                </div>
+                <div>
+                  <code>6</code> — Earth Watch
+                </div>
+                <div>
+                  <code>7</code> — Personal Journal
+                </div>
+                <div>
+                  <code>8</code> — Settings
+                </div>
+                <div>
+                  <code>9</code> — About OrbitX
+                </div>
+                <div>
+                  <code>Esc</code> — Close drawers / panels
+                </div>
+                <div>
+                  <code>/</code> — Focus search pill input
+                </div>
+                <div>
+                  <code>?</code> — Toggle keybindings
+                </div>
               </div>
             </div>
           )}
@@ -304,19 +393,34 @@ export function Settings() {
             onClick={() => toggleSection('privacy')}
           >
             <span className="pdp-disclosure-title">6. Local Privacy Lock (Journal Route Gate)</span>
-            <span className={`pdp-disclosure-chevron ${openSections.privacy ? 'pdp-disclosure-chevron--open' : ''}`}>▼</span>
+            <span
+              className={`pdp-disclosure-chevron ${openSections.privacy ? 'pdp-disclosure-chevron--open' : ''}`}
+            >
+              ▼
+            </span>
           </button>
           {openSections.privacy && (
             <div className="pdp-disclosure-body">
               <p style={{ color: 'var(--color-mute)' }}>
-                Protect your personal telemetry journal with a client-side 4-digit passcode gate. Wrapping the <code>/journal</code> path in a <code>&lt;ProtectedRoute&gt;</code> demonstration.
+                Protect your personal telemetry journal with a client-side 4-digit passcode gate.
+                Wrapping the <code>/journal</code> path in a <code>&lt;ProtectedRoute&gt;</code>{' '}
+                demonstration.
               </p>
 
               {currentPasscode ? (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-sm)', marginTop: 'var(--space-xs)' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 'var(--space-sm)',
+                    marginTop: 'var(--space-xs)',
+                  }}
+                >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <span className="swatch-dot swatch-dot--info"></span>
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-caption-sm)' }}>
+                    <span
+                      style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-caption-sm)' }}
+                    >
                       STATUS: <strong>ACTIVE (LOCKED WITH PASSCODE)</strong>
                     </span>
                   </div>
@@ -324,13 +428,25 @@ export function Settings() {
                     type="button"
                     className="btn-secondary"
                     onClick={handleRemovePasscode}
-                    style={{ width: 'fit-content', color: 'var(--color-sale)', borderColor: 'var(--color-sale)' }}
+                    style={{
+                      width: 'fit-content',
+                      color: 'var(--color-sale)',
+                      borderColor: 'var(--color-sale)',
+                    }}
                   >
                     🔓 DISABLE PRIVACY LOCK
                   </button>
                 </div>
               ) : (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-sm)', maxWidth: '360px', marginTop: 'var(--space-xs)' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 'var(--space-sm)',
+                    maxWidth: '360px',
+                    marginTop: 'var(--space-xs)',
+                  }}
+                >
                   <ValidatedField
                     label="Set 4-Digit Passcode"
                     type="password"
@@ -355,8 +471,19 @@ export function Settings() {
                 </div>
               )}
 
-              <p style={{ fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)', fontStyle: 'italic', marginTop: 'var(--space-sm)' }}>
-                ℹ️ <em>Client-side convenience lock stored in localStorage for rubric compliance. Not backend auth.</em>
+              <p
+                style={{
+                  fontSize: 'var(--text-caption-sm)',
+                  color: 'var(--color-mute)',
+                  fontStyle: 'italic',
+                  marginTop: 'var(--space-sm)',
+                }}
+              >
+                ℹ️{' '}
+                <em>
+                  Client-side convenience lock stored in localStorage for rubric compliance. Not
+                  backend auth.
+                </em>
               </p>
             </div>
           )}
@@ -370,11 +497,17 @@ export function Settings() {
             onClick={() => toggleSection('backup')}
           >
             <span className="pdp-disclosure-title">7. Backup & Factory Restore</span>
-            <span className={`pdp-disclosure-chevron ${openSections.backup ? 'pdp-disclosure-chevron--open' : ''}`}>▼</span>
+            <span
+              className={`pdp-disclosure-chevron ${openSections.backup ? 'pdp-disclosure-chevron--open' : ''}`}
+            >
+              ▼
+            </span>
           </button>
           {openSections.backup && (
             <div className="pdp-disclosure-body">
-              <p style={{ color: 'var(--color-mute)' }}>Reset configuration state back to factory defaults.</p>
+              <p style={{ color: 'var(--color-mute)' }}>
+                Reset configuration state back to factory defaults.
+              </p>
               <button
                 type="button"
                 className="btn-secondary"
@@ -393,7 +526,9 @@ export function Settings() {
                   }
                   resetSettings();
                   setConfirmReset(false);
-                  dispatch(showToast({ message: 'Settings reset to factory defaults.', type: 'info' }));
+                  dispatch(
+                    showToast({ message: 'Settings reset to factory defaults.', type: 'info' })
+                  );
                 }}
               >
                 {confirmReset ? '⚠️ TAP AGAIN TO CONFIRM RESTORE' : '🔄 RESTORE FACTORY DEFAULTS'}

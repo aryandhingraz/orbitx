@@ -96,17 +96,28 @@ export function KeyboardShortcutOverlay({ isOpen, onClose, onToggle }) {
 
         {/* City Search Results */}
         {geocode.results.length > 0 && (
-          <div style={{ background: 'var(--color-canvas)', border: '1px solid var(--color-hairline)' }}>
+          <div
+            style={{ background: 'var(--color-canvas)', border: '1px solid var(--color-hairline)' }}
+          >
             {geocode.results.map((c) => {
               const slug = c.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
               return (
                 <button
                   key={c.id}
                   type="button"
-                  style={{ width: '100%', padding: '10px 12px', textAlign: 'left', borderBottom: '1px solid var(--color-hairline-soft)', color: 'var(--color-ink)', cursor: 'pointer', background: 'transparent' }}
+                  style={{
+                    width: '100%',
+                    padding: '10px 12px',
+                    textAlign: 'left',
+                    borderBottom: '1px solid var(--color-hairline-soft)',
+                    color: 'var(--color-ink)',
+                    cursor: 'pointer',
+                    background: 'transparent',
+                  }}
                   onClick={() => handleJump(`/explore/${slug}`, { selectedCity: c })}
                 >
-                  <strong>{c.name}</strong>, {c.country} ({c.latitude.toFixed(1)}°, {c.longitude.toFixed(1)}°)
+                  <strong>{c.name}</strong>, {c.country} ({c.latitude.toFixed(1)}°,{' '}
+                  {c.longitude.toFixed(1)}°)
                 </button>
               );
             })}
@@ -115,14 +126,27 @@ export function KeyboardShortcutOverlay({ isOpen, onClose, onToggle }) {
 
         {/* Quick Nav Links */}
         <div>
-          <span style={{ fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)', textTransform: 'uppercase' }}>Quick Navigation</span>
+          <span
+            style={{
+              fontSize: 'var(--text-caption-sm)',
+              color: 'var(--color-mute)',
+              textTransform: 'uppercase',
+            }}
+          >
+            Quick Navigation
+          </span>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', marginTop: '6px' }}>
             {quickNavs.map((nav) => (
               <button
                 key={nav.path}
                 type="button"
                 className="btn-secondary"
-                style={{ justifyContent: 'flex-start', height: '36px', padding: '0 12px', fontSize: 'var(--text-caption-md)' }}
+                style={{
+                  justifyContent: 'flex-start',
+                  height: '36px',
+                  padding: '0 12px',
+                  fontSize: 'var(--text-caption-md)',
+                }}
                 onClick={() => handleJump(nav.path)}
               >
                 {nav.label}

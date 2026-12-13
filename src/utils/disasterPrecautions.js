@@ -45,7 +45,8 @@ export function getPrecautionsForCategory(categoryStr = '') {
   const cat = categoryStr.toLowerCase();
   if (cat.includes('fire')) return DISASTER_PRECAUTIONS.Wildfire;
   if (cat.includes('quake') || cat.includes('seismic')) return DISASTER_PRECAUTIONS.Seismic;
-  if (cat.includes('storm') || cat.includes('cyclone') || cat.includes('hurricane')) return DISASTER_PRECAUTIONS.Storm;
+  if (cat.includes('storm') || cat.includes('cyclone') || cat.includes('hurricane'))
+    return DISASTER_PRECAUTIONS.Storm;
   if (cat.includes('flood')) return DISASTER_PRECAUTIONS.Flood;
   if (cat.includes('volcano')) return DISASTER_PRECAUTIONS.Volcano;
   return DISASTER_PRECAUTIONS.Other;

@@ -39,7 +39,8 @@ export function ValidatedField({
   const hasError = Boolean(errorMessage);
   const shouldDisplayError = (touched || forceShowError) && hasError;
 
-  const inputId = id || (label ? `field-${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}` : undefined);
+  const inputId =
+    id || (label ? `field-${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}` : undefined);
   const inputClassName = `validated-field__input ${isTextArea ? 'validated-field__textarea' : ''} ${
     shouldDisplayError ? 'validated-field__input--error' : ''
   }`;

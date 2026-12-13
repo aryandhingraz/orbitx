@@ -53,7 +53,13 @@ export function useNaturalEvents() {
       controller = new AbortController();
       try {
         const url = 'https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=30';
-        const res = await fetchWithRetry(url, { signal: controller.signal }, 2, 500, 'NASA EONET Events API');
+        const res = await fetchWithRetry(
+          url,
+          { signal: controller.signal },
+          2,
+          500,
+          'NASA EONET Events API'
+        );
         const json = await res.json();
 
         if (!cancelled && json.events && Array.isArray(json.events)) {
@@ -69,7 +75,10 @@ export function useNaturalEvents() {
               categorySlug: catObj.id || 'other',
               lat: coords[1] ?? 0,
               lon: coords[0] ?? 0,
-              date: geoObj.date || item.geometry?.[item.geometry.length - 1]?.date || new Date().toISOString(),
+              date:
+                geoObj.date ||
+                item.geometry?.[item.geometry.length - 1]?.date ||
+                new Date().toISOString(),
               link: item.sources?.[0]?.url || 'https://eonet.gsfc.nasa.gov',
             };
           });

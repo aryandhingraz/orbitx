@@ -22,8 +22,20 @@ export function useMultiCityTelemetry(cities = []) {
         const aqiUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi&forecast_days=1`;
 
         const [wResult, aResult] = await Promise.allSettled([
-          fetchWithRetry(weatherUrl, { signal: controller.signal }, 2, 500, `Compare Weather (${city.name})`),
-          fetchWithRetry(aqiUrl, { signal: controller.signal }, 2, 500, `Compare AQI (${city.name})`),
+          fetchWithRetry(
+            weatherUrl,
+            { signal: controller.signal },
+            2,
+            500,
+            `Compare Weather (${city.name})`
+          ),
+          fetchWithRetry(
+            aqiUrl,
+            { signal: controller.signal },
+            2,
+            500,
+            `Compare AQI (${city.name})`
+          ),
         ]);
 
         let weatherData = null;

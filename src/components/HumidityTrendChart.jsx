@@ -16,7 +16,13 @@ export function HumidityTrendChart({ hourlyHumidity = [] }) {
 
     ctx.clearRect(0, 0, width, height);
 
-    const data = hourlyHumidity.length > 0 ? hourlyHumidity : [65, 68, 70, 72, 75, 74, 70, 65, 60, 55, 50, 48, 52, 55, 58, 62, 65, 68, 70, 72, 74, 72, 68, 65];
+    const data =
+      hourlyHumidity.length > 0
+        ? hourlyHumidity
+        : [
+            65, 68, 70, 72, 75, 74, 70, 65, 60, 55, 50, 48, 52, 55, 58, 62, 65, 68, 70, 72, 74, 72,
+            68, 65,
+          ];
 
     const padding = 70;
     const chartW = width - padding * 2;
@@ -140,7 +146,10 @@ export function HumidityTrendChart({ hourlyHumidity = [] }) {
     const padding = 35;
     const chartW = rect.width - padding * 2;
     const count = hourlyHumidity.length || 24;
-    const idx = Math.max(0, Math.min(count - 1, Math.round(((clientX - padding) / chartW) * (count - 1))));
+    const idx = Math.max(
+      0,
+      Math.min(count - 1, Math.round(((clientX - padding) / chartW) * (count - 1)))
+    );
     setActiveIndex(idx);
   }
 
@@ -149,12 +158,15 @@ export function HumidityTrendChart({ hourlyHumidity = [] }) {
       <div className="chart-card__header">
         <div>
           <h2 className="chart-card__title">24-Hour Relative Humidity Telemetry</h2>
-          <span className="chart-card__subtitle">👆 Drag cursor / touch across graph to inspect hourly humidity %</span>
+          <span className="chart-card__subtitle">
+            👆 Drag cursor / touch across graph to inspect hourly humidity %
+          </span>
         </div>
         {activeIndex !== null && (
           <span className="chart-tracking-pill">
             <span className="chart-tracking-dot"></span>
-            TRACKING: {activeIndex.toString().padStart(2, '0')}:00 → {hourlyHumidity[activeIndex] || 65}% RH
+            TRACKING: {activeIndex.toString().padStart(2, '0')}:00 →{' '}
+            {hourlyHumidity[activeIndex] || 65}% RH
           </span>
         )}
       </div>

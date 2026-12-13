@@ -2,12 +2,18 @@ import { useState, useEffect } from 'react';
 import { useSettings } from '../context/SettingsContext.jsx';
 
 // New Delhi, India as default fallback geography (§7 Rubric Alignment)
-const FALLBACK_LOCATION = { latitude: 28.6139, longitude: 77.209, cityLabel: 'New Delhi, India (Default)' };
+const FALLBACK_LOCATION = {
+  latitude: 28.6139,
+  longitude: 77.209,
+  cityLabel: 'New Delhi, India (Default)',
+};
 
 export function useGeolocation() {
   const { defaultCity } = useSettings();
   const [state, setState] = useState({
-    data: defaultCity ? { latitude: defaultCity.lat, longitude: defaultCity.lon, cityLabel: defaultCity.name } : null,
+    data: defaultCity
+      ? { latitude: defaultCity.lat, longitude: defaultCity.lon, cityLabel: defaultCity.name }
+      : null,
     isLoading: !defaultCity,
     isStale: false,
     error: null,
@@ -17,7 +23,11 @@ export function useGeolocation() {
   useEffect(() => {
     if (defaultCity) {
       setState({
-        data: { latitude: defaultCity.lat, longitude: defaultCity.lon, cityLabel: defaultCity.name },
+        data: {
+          latitude: defaultCity.lat,
+          longitude: defaultCity.lon,
+          cityLabel: defaultCity.name,
+        },
         isLoading: false,
         isStale: false,
         error: null,

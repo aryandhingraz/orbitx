@@ -23,7 +23,14 @@ export function SatelliteScheduleTab() {
   const { upcomingPasses } = useOutletContext();
   return (
     <section className="data-widget-card">
-      <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-heading-md)', color: 'var(--color-ink)', marginBottom: 'var(--space-md)' }}>
+      <h2
+        style={{
+          fontFamily: 'var(--font-display)',
+          fontSize: 'var(--text-heading-md)',
+          color: 'var(--color-ink)',
+          marginBottom: 'var(--space-md)',
+        }}
+      >
         ESTIMATED OVERHEAD ISS PASS SCHEDULE
       </h2>
       <div className="compare-table-container">
@@ -40,11 +47,18 @@ export function SatelliteScheduleTab() {
           <tbody>
             {upcomingPasses.map((pass) => (
               <tr key={pass.id}>
-                <td className="font-mono" style={{ fontWeight: 600, color: 'var(--color-accent-teal)' }}>{pass.time}</td>
+                <td
+                  className="font-mono"
+                  style={{ fontWeight: 600, color: 'var(--color-accent-teal)' }}
+                >
+                  {pass.time}
+                </td>
                 <td>{pass.maxElev}</td>
                 <td>{pass.direction}</td>
                 <td className="font-mono">{pass.duration}</td>
-                <td><span className="badge-promo">{pass.visibility}</span></td>
+                <td>
+                  <span className="badge-promo">{pass.visibility}</span>
+                </td>
               </tr>
             ))}
           </tbody>
@@ -57,16 +71,43 @@ export function SatelliteScheduleTab() {
 export function SatelliteInfoTab() {
   return (
     <section className="data-widget-card">
-      <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-heading-md)', color: 'var(--color-ink)', marginBottom: 'var(--space-md)' }}>
+      <h2
+        style={{
+          fontFamily: 'var(--font-display)',
+          fontSize: 'var(--text-heading-md)',
+          color: 'var(--color-ink)',
+          marginBottom: 'var(--space-md)',
+        }}
+      >
         ISS SPACE STATION TECHNICAL SPECIFICATIONS
       </h2>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 'var(--space-md)', fontFamily: 'var(--font-body)', fontSize: 'var(--text-caption-md)' }}>
-        <div><strong>Launch Date:</strong> Nov 20, 1998</div>
-        <div><strong>Orbital Period:</strong> 92.68 min</div>
-        <div><strong>Inclination:</strong> 51.64°</div>
-        <div><strong>Mass:</strong> 450,000 kg</div>
-        <div><strong>Pressurized Vol:</strong> 916 m³</div>
-        <div><strong>Crew Size:</strong> 7 Astronauts</div>
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+          gap: 'var(--space-md)',
+          fontFamily: 'var(--font-body)',
+          fontSize: 'var(--text-caption-md)',
+        }}
+      >
+        <div>
+          <strong>Launch Date:</strong> Nov 20, 1998
+        </div>
+        <div>
+          <strong>Orbital Period:</strong> 92.68 min
+        </div>
+        <div>
+          <strong>Inclination:</strong> 51.64°
+        </div>
+        <div>
+          <strong>Mass:</strong> 450,000 kg
+        </div>
+        <div>
+          <strong>Pressurized Vol:</strong> 916 m³
+        </div>
+        <div>
+          <strong>Crew Size:</strong> 7 Astronauts
+        </div>
       </div>
     </section>
   );
@@ -155,19 +196,45 @@ export function Satellites() {
           <span className="page-title__tag">ORBITAL-CATALOG</span>
         </h1>
         <p className="page-subtitle">
-          Real-time low Earth orbit satellite telemetry, 2D tracking map, & pass predictions for <strong>{geo.data?.cityLabel || 'New Delhi, India (Default)'}</strong>
+          Real-time low Earth orbit satellite telemetry, 2D tracking map, & pass predictions for{' '}
+          <strong>{geo.data?.cityLabel || 'New Delhi, India (Default)'}</strong>
         </p>
       </header>
 
       {/* Primary ISS Feature Highlight */}
-      <section className="data-widget-card" style={{ borderLeft: '4px solid var(--color-accent-teal)' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 'var(--space-md)' }}>
+      <section
+        className="data-widget-card"
+        style={{ borderLeft: '4px solid var(--color-accent-teal)' }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: 'var(--space-md)',
+          }}
+        >
           <div>
             <span className="instrument-gauge__label">Primary Orbital Target</span>
-            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-heading-lg)', color: 'var(--color-ink)', textTransform: 'uppercase', marginTop: 'var(--space-xs)' }}>
+            <h2
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: 'var(--text-heading-lg)',
+                color: 'var(--color-ink)',
+                textTransform: 'uppercase',
+                marginTop: 'var(--space-xs)',
+              }}
+            >
               International Space Station (ISS)
             </h2>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)' }}>
+            <span
+              style={{
+                fontFamily: 'var(--font-mono)',
+                fontSize: 'var(--text-caption-sm)',
+                color: 'var(--color-mute)',
+              }}
+            >
               NORAD ID: 25544 • Live 5-Second Telemetry Ping
             </span>
           </div>
@@ -195,11 +262,38 @@ export function Satellites() {
           </div>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: 'var(--space-md)', marginTop: 'var(--space-md)' }}>
-          <InstrumentGauge label="Latitude / Longitude" value={formatCoordinate(iss.data?.latitude, iss.data?.longitude)} unit="" status="nominal" />
-          <InstrumentGauge label="Orbital Altitude" value={iss.data?.altitude ?? 418} unit="km" status="nominal" />
-          <InstrumentGauge label="Orbital Speed" value={iss.data?.velocity ? Math.round(iss.data.velocity).toLocaleString() : '27,580'} unit="km/h" status="nominal" />
-          <InstrumentGauge label="Visibility" value={iss.data?.visibility || 'Daylight'} unit="" status="nominal" />
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))',
+            gap: 'var(--space-md)',
+            marginTop: 'var(--space-md)',
+          }}
+        >
+          <InstrumentGauge
+            label="Latitude / Longitude"
+            value={formatCoordinate(iss.data?.latitude, iss.data?.longitude)}
+            unit=""
+            status="nominal"
+          />
+          <InstrumentGauge
+            label="Orbital Altitude"
+            value={iss.data?.altitude ?? 418}
+            unit="km"
+            status="nominal"
+          />
+          <InstrumentGauge
+            label="Orbital Speed"
+            value={iss.data?.velocity ? Math.round(iss.data.velocity).toLocaleString() : '27,580'}
+            unit="km/h"
+            status="nominal"
+          />
+          <InstrumentGauge
+            label="Visibility"
+            value={iss.data?.visibility || 'Daylight'}
+            unit=""
+            status="nominal"
+          />
         </div>
       </section>
 
@@ -208,10 +302,13 @@ export function Satellites() {
 
       {/* Orbit Catalog Grid with Legend */}
       <div style={{ marginTop: 'var(--space-lg)' }}>
-        <Legend title="SATELLITE CATALOG BADGE KEY" items={[
-          { color: 'var(--color-success-bright)', label: 'Live Real-Time Telemetry' },
-          { color: 'var(--color-mute)', label: 'Static Reference Catalog Entry' },
-        ]} />
+        <Legend
+          title="SATELLITE CATALOG BADGE KEY"
+          items={[
+            { color: 'var(--color-success-bright)', label: 'Live Real-Time Telemetry' },
+            { color: 'var(--color-mute)', label: 'Static Reference Catalog Entry' },
+          ]}
+        />
 
         <div className="satellites-grid" style={{ marginTop: 'var(--space-xs)' }}>
           {satelliteList.map((sat) => (
@@ -219,27 +316,77 @@ export function Satellites() {
               <div className="satellite-card__header">
                 <div>
                   <h3 className="satellite-card__name">{sat.name}</h3>
-                  <span className="satellite-card__norad" style={{ marginTop: '4px', display: 'inline-block' }}>{sat.norad}</span>
+                  <span
+                    className="satellite-card__norad"
+                    style={{ marginTop: '4px', display: 'inline-block' }}
+                  >
+                    {sat.norad}
+                  </span>
                 </div>
-                <span className="badge-promo" style={{ color: sat.isLive ? 'var(--color-success-bright)' : 'var(--color-mute)' }}>
+                <span
+                  className="badge-promo"
+                  style={{
+                    color: sat.isLive ? 'var(--color-success-bright)' : 'var(--color-mute)',
+                  }}
+                >
                   {sat.isLive ? 'LIVE TELEMETRY' : 'Static Reference Entry'}
                 </span>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 130px), 1fr))', gap: '8px', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-caption-sm)' }}>
-                <div style={{ background: 'var(--color-canvas)', padding: '8px 10px', border: '1px solid var(--color-hairline-soft)', wordBreak: 'break-word', overflowWrap: 'break-word' }}>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 130px), 1fr))',
+                  gap: '8px',
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: 'var(--text-caption-sm)',
+                }}
+              >
+                <div
+                  style={{
+                    background: 'var(--color-canvas)',
+                    padding: '8px 10px',
+                    border: '1px solid var(--color-hairline-soft)',
+                    wordBreak: 'break-word',
+                    overflowWrap: 'break-word',
+                  }}
+                >
                   <span style={{ color: 'var(--color-mute)' }}>Altitude: </span>
                   <strong>{sat.altitude}</strong>
                 </div>
-                <div style={{ background: 'var(--color-canvas)', padding: '8px 10px', border: '1px solid var(--color-hairline-soft)', wordBreak: 'break-word', overflowWrap: 'break-word' }}>
+                <div
+                  style={{
+                    background: 'var(--color-canvas)',
+                    padding: '8px 10px',
+                    border: '1px solid var(--color-hairline-soft)',
+                    wordBreak: 'break-word',
+                    overflowWrap: 'break-word',
+                  }}
+                >
                   <span style={{ color: 'var(--color-mute)' }}>Velocity: </span>
                   <strong>{sat.velocity}</strong>
                 </div>
-                <div style={{ background: 'var(--color-canvas)', padding: '8px 10px', border: '1px solid var(--color-hairline-soft)', wordBreak: 'break-word', overflowWrap: 'break-word' }}>
+                <div
+                  style={{
+                    background: 'var(--color-canvas)',
+                    padding: '8px 10px',
+                    border: '1px solid var(--color-hairline-soft)',
+                    wordBreak: 'break-word',
+                    overflowWrap: 'break-word',
+                  }}
+                >
                   <span style={{ color: 'var(--color-mute)' }}>Inclination: </span>
                   <strong>{sat.inclination}</strong>
                 </div>
-                <div style={{ background: 'var(--color-canvas)', padding: '8px 10px', border: '1px solid var(--color-hairline-soft)', wordBreak: 'break-word', overflowWrap: 'break-word' }}>
+                <div
+                  style={{
+                    background: 'var(--color-canvas)',
+                    padding: '8px 10px',
+                    border: '1px solid var(--color-hairline-soft)',
+                    wordBreak: 'break-word',
+                    overflowWrap: 'break-word',
+                  }}
+                >
                   <span style={{ color: 'var(--color-mute)' }}>Period: </span>
                   <strong>{sat.period}</strong>
                 </div>

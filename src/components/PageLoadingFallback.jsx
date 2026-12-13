@@ -1,6 +1,11 @@
 export function PageLoadingFallback() {
   return (
-    <div className="page-container" role="status" aria-live="polite" aria-label="Loading station telemetry">
+    <div
+      className="page-container"
+      role="status"
+      aria-live="polite"
+      aria-label="Loading station telemetry"
+    >
       <div
         className="data-widget-card"
         style={{
@@ -13,7 +18,10 @@ export function PageLoadingFallback() {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-sm)' }}>
-          <span className="swatch-dot" style={{ backgroundColor: 'var(--color-accent-teal)' }}></span>
+          <span
+            className="swatch-dot"
+            style={{ backgroundColor: 'var(--color-accent-teal)' }}
+          ></span>
           <span className="badge-promo" style={{ color: 'var(--color-accent-teal)' }}>
             ORBITX TELEMETRY LINK
           </span>

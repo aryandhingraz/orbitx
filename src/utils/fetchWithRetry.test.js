@@ -19,7 +19,13 @@ describe('fetchWithRetry', () => {
     const fetchMock = vi.fn().mockResolvedValueOnce(okResponse);
     vi.stubGlobal('fetch', fetchMock);
 
-    const res = await fetchWithRetry('https://api.example.com/weather', {}, 2, 500, 'UnitTestImmediate');
+    const res = await fetchWithRetry(
+      'https://api.example.com/weather',
+      {},
+      2,
+      500,
+      'UnitTestImmediate'
+    );
 
     expect(res).toBe(okResponse);
     expect(fetchMock).toHaveBeenCalledTimes(1);
@@ -57,10 +63,16 @@ describe('fetchWithRetry', () => {
     const fetchMock = vi.fn().mockRejectedValue(new Error('Network offline'));
     vi.stubGlobal('fetch', fetchMock);
 
-    const promise = fetchWithRetry('https://api.example.com/fail', {}, 2, 500, 'UnitTestFailService');
+    const promise = fetchWithRetry(
+      'https://api.example.com/fail',
+      {},
+      2,
+      500,
+      'UnitTestFailService'
+    );
     const rejection = expect(promise).rejects.toThrow('Network offline');
 
-    await vi.advanceTimersByTimeAsync(500);  // Retry 1
+    await vi.advanceTimersByTimeAsync(500); // Retry 1
     await vi.advanceTimersByTimeAsync(1500); // Retry 2
 
     await rejection;
@@ -79,7 +91,13 @@ describe('fetchWithRetry', () => {
 
     abortController.abort();
     await expect(
-      fetchWithRetry('https://api.example.com/abort', { signal: abortController.signal }, 2, 500, 'AbortService')
+      fetchWithRetry(
+        'https://api.example.com/abort',
+        { signal: abortController.signal },
+        2,
+        500,
+        'AbortService'
+      )
     ).rejects.toThrow();
 
     expect(fetchMock).toHaveBeenCalledTimes(1);

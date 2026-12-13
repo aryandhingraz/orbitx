@@ -2,22 +2,80 @@ import * as THREE from 'three';
 import { COLOR_TOKENS } from '../utils/colorTokens.js';
 
 const LANDMASS_POLYGONS = {
-  'North America': [[-160,70], [-140,65], [-120,60], [-100,50], [-75,45], [-60,45], [-70,30], [-90,20], [-105,25], [-125,35], [-145,55]],
-  'South America': [[-80,10], [-60,10], [-35,-5], [-40,-20], [-60,-40], [-70,-55], [-75,-45], [-80,-20]],
-  'Europe': [[-10,35], [20,38], [35,45], [30,65], [10,60], [-5,50]],
-  'Africa': [[-15,35], [30,32], [50,12], [40,-15], [30,-34], [18,-34], [10,-5], [-15,12]],
-  'Asia': [[35,45], [60,60], [100,70], [140,65], [140,35], [100,10], [80,8], [65,25], [45,25]],
-  'Australia': [[115,-15], [150,-15], [150,-38], [115,-35]],
-  'Antarctica': [[-180,-75], [180,-75], [180,-90], [-180,-90]],
+  'North America': [
+    [-160, 70],
+    [-140, 65],
+    [-120, 60],
+    [-100, 50],
+    [-75, 45],
+    [-60, 45],
+    [-70, 30],
+    [-90, 20],
+    [-105, 25],
+    [-125, 35],
+    [-145, 55],
+  ],
+  'South America': [
+    [-80, 10],
+    [-60, 10],
+    [-35, -5],
+    [-40, -20],
+    [-60, -40],
+    [-70, -55],
+    [-75, -45],
+    [-80, -20],
+  ],
+  Europe: [
+    [-10, 35],
+    [20, 38],
+    [35, 45],
+    [30, 65],
+    [10, 60],
+    [-5, 50],
+  ],
+  Africa: [
+    [-15, 35],
+    [30, 32],
+    [50, 12],
+    [40, -15],
+    [30, -34],
+    [18, -34],
+    [10, -5],
+    [-15, 12],
+  ],
+  Asia: [
+    [35, 45],
+    [60, 60],
+    [100, 70],
+    [140, 65],
+    [140, 35],
+    [100, 10],
+    [80, 8],
+    [65, 25],
+    [45, 25],
+  ],
+  Australia: [
+    [115, -15],
+    [150, -15],
+    [150, -38],
+    [115, -35],
+  ],
+  Antarctica: [
+    [-180, -75],
+    [180, -75],
+    [180, -90],
+    [-180, -90],
+  ],
 };
 
 function pointInPolygon(lon, lat, polygon) {
   let inside = false;
   for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
-    const xi = polygon[i][0], yi = polygon[i][1];
-    const xj = polygon[j][0], yj = polygon[j][1];
-    const intersect = ((yi > lat) !== (yj > lat)) &&
-      (lon < (xj - xi) * (lat - yi) / (yj - yi) + xi);
+    const xi = polygon[i][0],
+      yi = polygon[i][1];
+    const xj = polygon[j][0],
+      yj = polygon[j][1];
+    const intersect = yi > lat !== yj > lat && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi;
     if (intersect) inside = !inside;
   }
   return inside;
@@ -116,7 +174,13 @@ export function vector3ToLatLon(vec) {
   return { lat, lon };
 }
 
-export function initGlobeEngine(container, activeLayer = 'overview', telemetryData = {}, onMarkerSelect, onGlobeSurfaceSelect) {
+export function initGlobeEngine(
+  container,
+  activeLayer = 'overview',
+  telemetryData = {},
+  onMarkerSelect,
+  onGlobeSurfaceSelect
+) {
   if (!container) return null;
 
   const width = container.clientWidth || 400;
@@ -190,8 +254,22 @@ export function initGlobeEngine(container, activeLayer = 'overview', telemetryDa
 
     if (layer === 'seismic') {
       const quakesList = data?.quakeData?.quakes || [
-        { lat: 37.77, lon: -122.41, mag: 4.2, place: 'San Francisco, CA', time: Date.now() - 3600000, url: 'https://earthquake.usgs.gov' },
-        { lat: 35.67, lon: 139.65, mag: 5.4, place: 'Tokyo, Japan', time: Date.now() - 7200000, url: 'https://earthquake.usgs.gov' },
+        {
+          lat: 37.77,
+          lon: -122.41,
+          mag: 4.2,
+          place: 'San Francisco, CA',
+          time: Date.now() - 3600000,
+          url: 'https://earthquake.usgs.gov',
+        },
+        {
+          lat: 35.67,
+          lon: 139.65,
+          mag: 5.4,
+          place: 'Tokyo, Japan',
+          time: Date.now() - 7200000,
+          url: 'https://earthquake.usgs.gov',
+        },
       ];
 
       quakesList.slice(0, 20).forEach((q) => {
@@ -214,17 +292,63 @@ export function initGlobeEngine(container, activeLayer = 'overview', telemetryDa
         layerGroup.add(pin);
       });
     } else if (layer === 'aqi') {
-      const cityList = data?.citySnapshots?.length ? data.citySnapshots : [
-        { name: 'New Delhi', lat: 28.61, lon: 77.21, aqi: 120, category: 'Moderate', statusObj: COLOR_TOKENS.info },
-        { name: 'Mumbai', lat: 19.08, lon: 72.88, aqi: 75, category: 'Moderate', statusObj: COLOR_TOKENS.info },
-        { name: 'Bengaluru', lat: 12.97, lon: 77.59, aqi: 45, category: 'Good', statusObj: COLOR_TOKENS.success },
-        { name: 'London', lat: 51.5, lon: -0.1, aqi: 28, category: 'Good', statusObj: COLOR_TOKENS.success },
-        { name: 'Tokyo', lat: 35.68, lon: 139.65, aqi: 35, category: 'Good', statusObj: COLOR_TOKENS.success },
-        { name: 'New York', lat: 40.7, lon: -74.0, aqi: 42, category: 'Good', statusObj: COLOR_TOKENS.success },
-      ];
+      const cityList = data?.citySnapshots?.length
+        ? data.citySnapshots
+        : [
+            {
+              name: 'New Delhi',
+              lat: 28.61,
+              lon: 77.21,
+              aqi: 120,
+              category: 'Moderate',
+              statusObj: COLOR_TOKENS.info,
+            },
+            {
+              name: 'Mumbai',
+              lat: 19.08,
+              lon: 72.88,
+              aqi: 75,
+              category: 'Moderate',
+              statusObj: COLOR_TOKENS.info,
+            },
+            {
+              name: 'Bengaluru',
+              lat: 12.97,
+              lon: 77.59,
+              aqi: 45,
+              category: 'Good',
+              statusObj: COLOR_TOKENS.success,
+            },
+            {
+              name: 'London',
+              lat: 51.5,
+              lon: -0.1,
+              aqi: 28,
+              category: 'Good',
+              statusObj: COLOR_TOKENS.success,
+            },
+            {
+              name: 'Tokyo',
+              lat: 35.68,
+              lon: 139.65,
+              aqi: 35,
+              category: 'Good',
+              statusObj: COLOR_TOKENS.success,
+            },
+            {
+              name: 'New York',
+              lat: 40.7,
+              lon: -74.0,
+              aqi: 42,
+              category: 'Good',
+              statusObj: COLOR_TOKENS.success,
+            },
+          ];
       cityList.forEach((c) => {
         const geo = new THREE.SphereGeometry(0.028, 16, 16);
-        const mat = new THREE.MeshBasicMaterial({ color: c.statusObj?.threeHex || COLOR_TOKENS.success.threeHex });
+        const mat = new THREE.MeshBasicMaterial({
+          color: c.statusObj?.threeHex || COLOR_TOKENS.success.threeHex,
+        });
         const pin = new THREE.Mesh(geo, mat);
         pin.position.copy(getCachedMarkerPos(c.lat, c.lon, 1.02));
         pin.userData = {
@@ -260,17 +384,75 @@ export function initGlobeEngine(container, activeLayer = 'overview', telemetryDa
       };
       layerGroup.add(issPin);
     } else if (layer === 'weather') {
-      const cityList = data?.citySnapshots?.length ? data.citySnapshots : [
-        { name: 'New Delhi', lat: 28.61, lon: 77.21, temp: 26, windSpeed: 10, humidity: 58, pressure: 1012, statusObj: COLOR_TOKENS.success },
-        { name: 'Mumbai', lat: 19.08, lon: 72.88, temp: 29, windSpeed: 14, humidity: 74, pressure: 1011, statusObj: COLOR_TOKENS.success },
-        { name: 'Bengaluru', lat: 12.97, lon: 77.59, temp: 22, windSpeed: 11, humidity: 62, pressure: 1014, statusObj: COLOR_TOKENS.success },
-        { name: 'London', lat: 51.5, lon: -0.1, temp: 18, windSpeed: 12, humidity: 70, pressure: 1013, statusObj: COLOR_TOKENS.success },
-        { name: 'Tokyo', lat: 35.68, lon: 139.65, temp: 20, windSpeed: 13, humidity: 64, pressure: 1015, statusObj: COLOR_TOKENS.success },
-        { name: 'New York', lat: 40.7, lon: -74.0, temp: 24, windSpeed: 15, humidity: 60, pressure: 1016, statusObj: COLOR_TOKENS.info },
-      ];
+      const cityList = data?.citySnapshots?.length
+        ? data.citySnapshots
+        : [
+            {
+              name: 'New Delhi',
+              lat: 28.61,
+              lon: 77.21,
+              temp: 26,
+              windSpeed: 10,
+              humidity: 58,
+              pressure: 1012,
+              statusObj: COLOR_TOKENS.success,
+            },
+            {
+              name: 'Mumbai',
+              lat: 19.08,
+              lon: 72.88,
+              temp: 29,
+              windSpeed: 14,
+              humidity: 74,
+              pressure: 1011,
+              statusObj: COLOR_TOKENS.success,
+            },
+            {
+              name: 'Bengaluru',
+              lat: 12.97,
+              lon: 77.59,
+              temp: 22,
+              windSpeed: 11,
+              humidity: 62,
+              pressure: 1014,
+              statusObj: COLOR_TOKENS.success,
+            },
+            {
+              name: 'London',
+              lat: 51.5,
+              lon: -0.1,
+              temp: 18,
+              windSpeed: 12,
+              humidity: 70,
+              pressure: 1013,
+              statusObj: COLOR_TOKENS.success,
+            },
+            {
+              name: 'Tokyo',
+              lat: 35.68,
+              lon: 139.65,
+              temp: 20,
+              windSpeed: 13,
+              humidity: 64,
+              pressure: 1015,
+              statusObj: COLOR_TOKENS.success,
+            },
+            {
+              name: 'New York',
+              lat: 40.7,
+              lon: -74.0,
+              temp: 24,
+              windSpeed: 15,
+              humidity: 60,
+              pressure: 1016,
+              statusObj: COLOR_TOKENS.info,
+            },
+          ];
       cityList.forEach((c) => {
         const geo = new THREE.SphereGeometry(0.025, 16, 16);
-        const mat = new THREE.MeshBasicMaterial({ color: c.statusObj?.threeHex || COLOR_TOKENS.success.threeHex });
+        const mat = new THREE.MeshBasicMaterial({
+          color: c.statusObj?.threeHex || COLOR_TOKENS.success.threeHex,
+        });
         const pin = new THREE.Mesh(geo, mat);
         pin.position.copy(getCachedMarkerPos(c.lat, c.lon, 1.02));
         pin.userData = {
@@ -441,7 +623,8 @@ export function initGlobeEngine(container, activeLayer = 'overview', telemetryDa
     const clientX = e.clientX || e.changedTouches?.[0]?.clientX || 0;
     const clientY = e.clientY || e.changedTouches?.[0]?.clientY || 0;
 
-    const distSq = Math.pow(clientX - startPointerPos.x, 2) + Math.pow(clientY - startPointerPos.y, 2);
+    const distSq =
+      Math.pow(clientX - startPointerPos.x, 2) + Math.pow(clientY - startPointerPos.y, 2);
 
     if (distSq < 16) {
       const rect = renderer.domElement.getBoundingClientRect();

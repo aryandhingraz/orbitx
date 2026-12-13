@@ -59,7 +59,12 @@ export function SeismicScatterChart({ quakes = [] }) {
       const isSelected = activeQuake?.id === q.id;
 
       const radius = isSelected ? Math.max(8, mag * 3.5) : Math.max(4, mag * 2.5);
-      const color = mag >= 5.0 ? COLOR_TOKENS.sale.hexStr : mag >= 3.5 ? COLOR_TOKENS.info.hexStr : COLOR_TOKENS.success.hexStr;
+      const color =
+        mag >= 5.0
+          ? COLOR_TOKENS.sale.hexStr
+          : mag >= 3.5
+            ? COLOR_TOKENS.info.hexStr
+            : COLOR_TOKENS.success.hexStr;
 
       ctx.fillStyle = isSelected ? COLOR_TOKENS.white.hexStr : color;
       ctx.beginPath();
@@ -166,11 +171,16 @@ export function SeismicScatterChart({ quakes = [] }) {
       <div className="chart-card__header">
         <div>
           <h2 className="chart-card__title">Seismic Energy & Depth Matrix</h2>
-          <span className="chart-card__subtitle">👆 Move cursor / touch over dots to inspect epicenter details</span>
+          <span className="chart-card__subtitle">
+            👆 Move cursor / touch over dots to inspect epicenter details
+          </span>
         </div>
         {activeQuake && (
           <span className="chart-tracking-pill">
-            <span className="chart-tracking-dot" style={{ backgroundColor: COLOR_TOKENS.alertRed.hexStr }}></span>
+            <span
+              className="chart-tracking-dot"
+              style={{ backgroundColor: COLOR_TOKENS.alertRed.hexStr }}
+            ></span>
             TRACKING: M {activeQuake.mag} • {activeQuake.place}
           </span>
         )}

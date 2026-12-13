@@ -56,7 +56,10 @@ export function ProtectedRoute({ children }) {
   }
 
   return (
-    <div className="page-container" style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+    <div
+      className="page-container"
+      style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+    >
       <div
         className="data-widget-card"
         style={{
@@ -85,19 +88,45 @@ export function ProtectedRoute({ children }) {
         </div>
 
         <div>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-heading-md)', textTransform: 'uppercase', color: 'var(--color-ink)' }}>
+          <h2
+            style={{
+              fontFamily: 'var(--font-display)',
+              fontSize: 'var(--text-heading-md)',
+              textTransform: 'uppercase',
+              color: 'var(--color-ink)',
+            }}
+          >
             Local Privacy Lock
           </h2>
-          <span className="badge-promo" style={{ marginTop: 'var(--space-xs)', color: 'var(--color-accent-teal)' }}>
+          <span
+            className="badge-promo"
+            style={{ marginTop: 'var(--space-xs)', color: 'var(--color-accent-teal)' }}
+          >
             PROTECTED ROUTE GATEWAY
           </span>
         </div>
 
-        <p style={{ fontSize: 'var(--text-caption-md)', color: 'var(--color-mute)', lineHeight: 1.5 }}>
-          Your personal telemetry journal is locked. Enter your 4-digit passcode configured in Settings to proceed.
+        <p
+          style={{
+            fontSize: 'var(--text-caption-md)',
+            color: 'var(--color-mute)',
+            lineHeight: 1.5,
+          }}
+        >
+          Your personal telemetry journal is locked. Enter your 4-digit passcode configured in
+          Settings to proceed.
         </p>
 
-        <form onSubmit={handleUnlock} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-md)', width: '100%', marginTop: 'var(--space-xs)' }}>
+        <form
+          onSubmit={handleUnlock}
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 'var(--space-md)',
+            width: '100%',
+            marginTop: 'var(--space-xs)',
+          }}
+        >
           <ValidatedField
             label="Security Passcode"
             type="password"
@@ -117,19 +146,29 @@ export function ProtectedRoute({ children }) {
             <button type="submit" className="btn-primary" style={{ flex: 1 }}>
               Unlock Journal
             </button>
-            <button
-              type="button"
-              className="btn-secondary"
-              onClick={() => navigate('/')}
-            >
+            <button type="button" className="btn-secondary" onClick={() => navigate('/')}>
               Cancel
             </button>
           </div>
         </form>
 
-        <div style={{ borderTop: '1px solid var(--color-hairline)', paddingTop: 'var(--space-sm)', marginTop: 'var(--space-xs)' }}>
-          <p style={{ fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)', fontStyle: 'italic', lineHeight: 1.4 }}>
-            ℹ️ <strong>Client-Side Notice:</strong> This privacy lock is a local convenience gate for your browser session. It does not provide cryptographic backend security.
+        <div
+          style={{
+            borderTop: '1px solid var(--color-hairline)',
+            paddingTop: 'var(--space-sm)',
+            marginTop: 'var(--space-xs)',
+          }}
+        >
+          <p
+            style={{
+              fontSize: 'var(--text-caption-sm)',
+              color: 'var(--color-mute)',
+              fontStyle: 'italic',
+              lineHeight: 1.4,
+            }}
+          >
+            ℹ️ <strong>Client-Side Notice:</strong> This privacy lock is a local convenience gate
+            for your browser session. It does not provide cryptographic backend security.
           </p>
         </div>
       </div>

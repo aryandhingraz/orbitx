@@ -17,7 +17,12 @@ import { useSunAndMoon } from '../hooks/useSunAndMoon.js';
 import { useWorldClocks } from '../hooks/useWorldClocks.js';
 import { useGlobalCitySnapshot } from '../hooks/useGlobalCitySnapshot.js';
 import { useSettings } from '../context/SettingsContext.jsx';
-import { formatTemperature, formatWindSpeed, formatCoordinate, formatCurrency } from '../utils/formatters.js';
+import {
+  formatTemperature,
+  formatWindSpeed,
+  formatCoordinate,
+  formatCurrency,
+} from '../utils/formatters.js';
 
 const VISITED_KEY = 'orbitx-visited';
 
@@ -87,19 +92,24 @@ export function Home() {
   }
 
   // Stabilized with useCallback so 1Hz worldClocks ticks in Home don't invalidate memoized <Globe /> props
-  const handleGlobeMarkerSelect = useCallback((userData) => {
-    if (!userData) return;
-    if (userData.kind === 'overview') {
-      const slug = userData.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-      navigate(`/explore/${slug}`, {
-        state: { selectedCity: { name: userData.name, latitude: userData.lat, longitude: userData.lon } },
-      });
-      return;
-    }
-    setActivePanelRing(null);
-    setClickedCoord(null);
-    setSelectedGlobeMarker(userData);
-  }, [navigate]);
+  const handleGlobeMarkerSelect = useCallback(
+    (userData) => {
+      if (!userData) return;
+      if (userData.kind === 'overview') {
+        const slug = userData.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        navigate(`/explore/${slug}`, {
+          state: {
+            selectedCity: { name: userData.name, latitude: userData.lat, longitude: userData.lon },
+          },
+        });
+        return;
+      }
+      setActivePanelRing(null);
+      setClickedCoord(null);
+      setSelectedGlobeMarker(userData);
+    },
+    [navigate]
+  );
 
   // 3D Globe Surface Point/Region Click Handler (§3)
   const handleGlobeSurfaceSelect = useCallback(({ region, lat, lon }) => {
@@ -116,44 +126,82 @@ export function Home() {
 
   const utcClock = worldClocks.data?.find((c) => c.code === 'UTC')?.timeString || '12:00:00 UTC';
 
-  const layerLegendItems = {
-    overview: [
-      { color: 'var(--color-accent-teal)', label: 'Station Telemetry Waypoint (Click to Explore)' },
-    ],
-    weather: [
-      { color: 'var(--color-success-bright)', label: 'Nominal / Mild Temp' },
-      { color: 'var(--color-info)', label: 'Moderate Temp' },
-      { color: 'var(--color-sale)', label: 'Extreme Temp Alert' },
-    ],
-    aqi: [
-      { color: 'var(--color-success-bright)', label: 'Good AQI (0 - 50)' },
-      { color: 'var(--color-info)', label: 'Moderate AQI (51 - 150)' },
-      { color: 'var(--color-sale)', label: 'Unhealthy AQI (> 150)' },
-    ],
-    seismic: [
-      { color: 'var(--color-info)', label: 'Mag < 5.0 (Moderate Quake)' },
-      { color: 'var(--color-sale)', label: 'Mag ≥ 5.0 (Severe Quake)' },
-    ],
-    satellites: [
-      { color: 'var(--color-accent-teal)', label: 'Live ISS Position Marker' },
-    ],
-  }[activeLayer] || [];
+  const layerLegendItems =
+    {
+      overview: [
+        {
+          color: 'var(--color-accent-teal)',
+          label: 'Station Telemetry Waypoint (Click to Explore)',
+        },
+      ],
+      weather: [
+        { color: 'var(--color-success-bright)', label: 'Nominal / Mild Temp' },
+        { color: 'var(--color-info)', label: 'Moderate Temp' },
+        { color: 'var(--color-sale)', label: 'Extreme Temp Alert' },
+      ],
+      aqi: [
+        { color: 'var(--color-success-bright)', label: 'Good AQI (0 - 50)' },
+        { color: 'var(--color-info)', label: 'Moderate AQI (51 - 150)' },
+        { color: 'var(--color-sale)', label: 'Unhealthy AQI (> 150)' },
+      ],
+      seismic: [
+        { color: 'var(--color-info)', label: 'Mag < 5.0 (Moderate Quake)' },
+        { color: 'var(--color-sale)', label: 'Mag ≥ 5.0 (Severe Quake)' },
+      ],
+      satellites: [{ color: 'var(--color-accent-teal)', label: 'Live ISS Position Marker' }],
+    }[activeLayer] || [];
 
   return (
     <div className="page-container" style={{ position: 'relative' }}>
       {/* Campaign Tile Hero Section */}
-      <section className="campaign-tile" style={{ padding: 'var(--space-xl)', border: '1px solid var(--color-hairline)', backgroundColor: 'var(--color-soft-cloud)' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 'var(--space-md)' }}>
+      <section
+        className="campaign-tile"
+        style={{
+          padding: 'var(--space-xl)',
+          border: '1px solid var(--color-hairline)',
+          backgroundColor: 'var(--color-soft-cloud)',
+        }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'flex-start',
+            flexWrap: 'wrap',
+            gap: 'var(--space-md)',
+          }}
+        >
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-sm)', marginBottom: 'var(--space-xs)' }}>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 'var(--space-sm)',
+                marginBottom: 'var(--space-xs)',
+              }}
+            >
               <span className="swatch-dot"></span>
               <span className="badge-promo">ORBITX OBSERVATORY STATION 01</span>
             </div>
-            <h1 className="mono-num" style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.8rem, 6vw, 4.25rem)', fontWeight: 700, lineHeight: 0.9, textTransform: 'uppercase', color: 'var(--color-ink)', margin: 'var(--space-xs) 0', overflowWrap: 'break-word', wordBreak: 'break-word' }}>
+            <h1
+              className="mono-num"
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: 'clamp(1.8rem, 6vw, 4.25rem)',
+                fontWeight: 700,
+                lineHeight: 0.9,
+                textTransform: 'uppercase',
+                color: 'var(--color-ink)',
+                margin: 'var(--space-xs) 0',
+                overflowWrap: 'break-word',
+                wordBreak: 'break-word',
+              }}
+            >
               {utcClock}
             </h1>
             <p className="page-subtitle" style={{ marginTop: 'var(--space-xs)' }}>
-              Telemetry Location: <strong>{geo.data?.cityLabel || 'NEW DELHI OBSERVATORY'}</strong> ({formatCoordinate(lat, lon)})
+              Telemetry Location: <strong>{geo.data?.cityLabel || 'NEW DELHI OBSERVATORY'}</strong>{' '}
+              ({formatCoordinate(lat, lon)})
             </p>
           </div>
 
@@ -165,7 +213,14 @@ export function Home() {
         </div>
 
         {/* Globe Dataset Layer Tab Strip */}
-        <div className="tab-strip" style={{ marginTop: 'var(--space-xl)', paddingTop: 'var(--space-md)', borderTop: '1px solid var(--color-hairline-soft)' }}>
+        <div
+          className="tab-strip"
+          style={{
+            marginTop: 'var(--space-xl)',
+            paddingTop: 'var(--space-md)',
+            borderTop: '1px solid var(--color-hairline-soft)',
+          }}
+        >
           {GLOBE_LAYERS.map((layer) => (
             <button
               key={layer.id}
@@ -209,7 +264,11 @@ export function Home() {
           isPaused={activePanelRing === 'inner'}
           onMarkerClick={handleMarkerClick}
           activeMarkerId={activePanelRing}
-          markerAngle={sunMoon.data?.moonPhase?.illuminationPercent ? (sunMoon.data.moonPhase.illuminationPercent / 100) * 360 : 90}
+          markerAngle={
+            sunMoon.data?.moonPhase?.illuminationPercent
+              ? (sunMoon.data.moonPhase.illuminationPercent / 100) * 360
+              : 90
+          }
           markerLabel={`LUNAR ${sunMoon.data?.moonPhase?.illuminationPercent ?? 50}%`}
           isStale={sunMoon.isStale}
         />
@@ -241,11 +300,14 @@ export function Home() {
 
       {/* 6-Gauge Planetary Status Matrix */}
       <div style={{ marginTop: 'var(--space-md)' }}>
-        <Legend title="GAUGE STATUS INDICATOR KEY" items={[
-          { color: 'var(--color-success-bright)', label: 'Nominal Telemetry' },
-          { color: 'var(--color-info)', label: 'Warning / Elevated' },
-          { color: 'var(--color-sale)', label: 'Alert / Threshold Exceeded' },
-        ]} />
+        <Legend
+          title="GAUGE STATUS INDICATOR KEY"
+          items={[
+            { color: 'var(--color-success-bright)', label: 'Nominal Telemetry' },
+            { color: 'var(--color-info)', label: 'Warning / Elevated' },
+            { color: 'var(--color-sale)', label: 'Alert / Threshold Exceeded' },
+          ]}
+        />
 
         <InstrumentStrip>
           {weather.isLoading ? (
@@ -307,7 +369,9 @@ export function Home() {
 
           <InstrumentGauge
             label="Forex EUR"
-            value={currency.data?.rates?.EUR ? formatCurrency(currency.data.rates.EUR, 'EUR') : '€0.92'}
+            value={
+              currency.data?.rates?.EUR ? formatCurrency(currency.data.rates.EUR, 'EUR') : '€0.92'
+            }
             unit=""
             status="nominal"
           />
@@ -316,13 +380,19 @@ export function Home() {
 
       {/* First-Visit Onboarding Guide Modal */}
       {showOnboarding && (
-        <DataPanel isOpen={true} title="Welcome to OrbitX Observatory" onClose={handleDismissOnboarding}>
+        <DataPanel
+          isOpen={true}
+          title="Welcome to OrbitX Observatory"
+          onClose={handleDismissOnboarding}
+        >
           <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-md)' }}>
             <p style={{ fontWeight: 600, color: 'var(--color-ink)' }}>
               🌍 AN ANTIQUE OBSERVATORY DESK REBUILT WITH MODERN TELEMETRY SENSORS
             </p>
             <p style={{ color: 'var(--color-mute)' }}>
-              OrbitX tracks planet Earth in real time using concentric orbit rings surrounding an interactive WebGL globe. Click any region or 3D pin marker on the sphere to view detailed telemetry popups!
+              OrbitX tracks planet Earth in real time using concentric orbit rings surrounding an
+              interactive WebGL globe. Click any region or 3D pin marker on the sphere to view
+              detailed telemetry popups!
             </p>
             <button
               type="button"
@@ -338,11 +408,21 @@ export function Home() {
 
       {/* Interactive 3D Globe Region Point-Click Detail Panel (§3) */}
       {clickedCoord && (
-        <DataPanel isOpen={true} title={`Region Detail — ${clickedCoord.region}`} onClose={handleClosePanel}>
+        <DataPanel
+          isOpen={true}
+          title={`Region Detail — ${clickedCoord.region}`}
+          onClose={handleClosePanel}
+        >
           <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-md)' }}>
-            <div className="data-widget-card" style={{ borderLeft: '4px solid var(--color-accent-teal)' }}>
+            <div
+              className="data-widget-card"
+              style={{ borderLeft: '4px solid var(--color-accent-teal)' }}
+            >
               <span className="instrument-gauge__label">Geographic Region & Coordinates</span>
-              <span className="instrument-gauge__value" style={{ color: 'var(--color-accent-teal)' }}>
+              <span
+                className="instrument-gauge__value"
+                style={{ color: 'var(--color-accent-teal)' }}
+              >
                 {clickedCoord.region}
               </span>
               <span style={{ fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)' }}>
@@ -360,7 +440,9 @@ export function Home() {
                 </span>
               )}
               <span style={{ fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)' }}>
-                Wind: {formatWindSpeed(coordWeather.data?.windSpeed ?? 12, units)} • Humidity: {coordWeather.data?.humidity ?? 65}% • Pressure: {coordWeather.data?.pressure ?? 1013} hPa
+                Wind: {formatWindSpeed(coordWeather.data?.windSpeed ?? 12, units)} • Humidity:{' '}
+                {coordWeather.data?.humidity ?? 65}% • Pressure:{' '}
+                {coordWeather.data?.pressure ?? 1013} hPa
               </span>
             </div>
 
@@ -376,8 +458,8 @@ export function Home() {
                       coordAQI.data?.statusColor === 'alert'
                         ? 'var(--color-sale)'
                         : coordAQI.data?.statusColor === 'warning'
-                        ? 'var(--color-info)'
-                        : 'var(--color-success-bright)',
+                          ? 'var(--color-info)'
+                          : 'var(--color-success-bright)',
                   }}
                 >
                   {coordAQI.data?.aqi ?? 30} AQI ({coordAQI.data?.category || 'Good'})
@@ -410,22 +492,36 @@ export function Home() {
 
       {/* Interactive 3D Globe Marker Detail Panel */}
       {selectedGlobeMarker && (
-        <DataPanel isOpen={true} title={`Globe Marker — ${selectedGlobeMarker.name}`} onClose={handleClosePanel}>
+        <DataPanel
+          isOpen={true}
+          title={`Globe Marker — ${selectedGlobeMarker.name}`}
+          onClose={handleClosePanel}
+        >
           <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-md)' }}>
             {selectedGlobeMarker.kind === 'seismic' && (
               <>
-                <div className="data-widget-card" style={{ borderLeft: '4px solid var(--color-sale)' }}>
+                <div
+                  className="data-widget-card"
+                  style={{ borderLeft: '4px solid var(--color-sale)' }}
+                >
                   <span className="instrument-gauge__label">Seismic Event Magnitude</span>
-                  <span className="instrument-gauge__value" style={{ color: 'var(--color-sale)', fontSize: 'var(--text-heading-xl)' }}>
+                  <span
+                    className="instrument-gauge__value"
+                    style={{ color: 'var(--color-sale)', fontSize: 'var(--text-heading-xl)' }}
+                  >
                     Mag {selectedGlobeMarker.mag?.toFixed(1)}
                   </span>
                   <span style={{ fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)' }}>
-                    {selectedGlobeMarker.name} ({formatCoordinate(selectedGlobeMarker.lat, selectedGlobeMarker.lon)})
+                    {selectedGlobeMarker.name} (
+                    {formatCoordinate(selectedGlobeMarker.lat, selectedGlobeMarker.lon)})
                   </span>
                 </div>
                 <div className="data-widget-card">
                   <span className="instrument-gauge__label">Timestamp</span>
-                  <span className="instrument-gauge__value" style={{ fontSize: 'var(--text-body-md)' }}>
+                  <span
+                    className="instrument-gauge__value"
+                    style={{ fontSize: 'var(--text-body-md)' }}
+                  >
                     {new Date(selectedGlobeMarker.time).toLocaleString()}
                   </span>
                 </div>
@@ -452,9 +548,13 @@ export function Home() {
                 </div>
                 <div className="data-widget-card">
                   <span className="instrument-gauge__label">Temperature & Atmosphere</span>
-                  <span className="instrument-gauge__value">{formatTemperature(selectedGlobeMarker.temp, units)}</span>
+                  <span className="instrument-gauge__value">
+                    {formatTemperature(selectedGlobeMarker.temp, units)}
+                  </span>
                   <span style={{ fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)' }}>
-                    Wind: {formatWindSpeed(selectedGlobeMarker.wind, units)} • Humidity: {selectedGlobeMarker.humidity ?? 60}% • Pressure: {selectedGlobeMarker.pressure} hPa
+                    Wind: {formatWindSpeed(selectedGlobeMarker.wind, units)} • Humidity:{' '}
+                    {selectedGlobeMarker.humidity ?? 60}% • Pressure: {selectedGlobeMarker.pressure}{' '}
+                    hPa
                   </span>
                 </div>
               </>
@@ -462,9 +562,18 @@ export function Home() {
 
             {selectedGlobeMarker.kind === 'aqi' && (
               <>
-                <div className="data-widget-card" style={{ borderLeft: `4px solid ${selectedGlobeMarker.status}` }}>
+                <div
+                  className="data-widget-card"
+                  style={{ borderLeft: `4px solid ${selectedGlobeMarker.status}` }}
+                >
                   <span className="instrument-gauge__label">Air Quality Index</span>
-                  <span className="instrument-gauge__value" style={{ color: selectedGlobeMarker.status, fontSize: 'var(--text-heading-xl)' }}>
+                  <span
+                    className="instrument-gauge__value"
+                    style={{
+                      color: selectedGlobeMarker.status,
+                      fontSize: 'var(--text-heading-xl)',
+                    }}
+                  >
                     {selectedGlobeMarker.aqi} AQI
                   </span>
                   <span style={{ fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)' }}>
@@ -480,7 +589,9 @@ export function Home() {
                   <span className="instrument-gauge__label">Live Satellite Telemetry</span>
                   <span className="instrument-gauge__value">{selectedGlobeMarker.name}</span>
                   <span style={{ fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)' }}>
-                    Altitude: {selectedGlobeMarker.altitude}km • Speed: {selectedGlobeMarker.velocity}km/h • Visibility: {selectedGlobeMarker.visibility}
+                    Altitude: {selectedGlobeMarker.altitude}km • Speed:{' '}
+                    {selectedGlobeMarker.velocity}km/h • Visibility:{' '}
+                    {selectedGlobeMarker.visibility}
                   </span>
                 </div>
               </>
@@ -491,13 +602,15 @@ export function Home() {
 
       {/* Orbit Ring Sliding Telemetry Data Panels */}
       <DataPanel
-        isOpen={activePanelRing !== null && !showOnboarding && !selectedGlobeMarker && !clickedCoord}
+        isOpen={
+          activePanelRing !== null && !showOnboarding && !selectedGlobeMarker && !clickedCoord
+        }
         title={
           activePanelRing === 'inner'
             ? 'Solar Terminator & Lunar Telemetry'
             : activePanelRing === 'mid'
-            ? 'ISS Satellite Orbit (ZARYA-25544)'
-            : 'World Clocks & Currency Rates'
+              ? 'ISS Satellite Orbit (ZARYA-25544)'
+              : 'World Clocks & Currency Rates'
         }
         onClose={handleClosePanel}
       >
@@ -515,10 +628,19 @@ export function Home() {
             <div className="data-widget-card">
               <span className="instrument-gauge__label">Sunrise & Sunset</span>
               <span className="instrument-gauge__value" style={{ fontSize: 'var(--text-body-md)' }}>
-                🌅 {sunMoon.data?.sunrise ? new Date(sunMoon.data.sunrise).toLocaleTimeString() : '06:12 AM'}
+                🌅{' '}
+                {sunMoon.data?.sunrise
+                  ? new Date(sunMoon.data.sunrise).toLocaleTimeString()
+                  : '06:12 AM'}
               </span>
-              <span className="instrument-gauge__value" style={{ fontSize: 'var(--text-body-md)', marginTop: '4px' }}>
-                🌇 {sunMoon.data?.sunset ? new Date(sunMoon.data.sunset).toLocaleTimeString() : '06:45 PM'}
+              <span
+                className="instrument-gauge__value"
+                style={{ fontSize: 'var(--text-body-md)', marginTop: '4px' }}
+              >
+                🌇{' '}
+                {sunMoon.data?.sunset
+                  ? new Date(sunMoon.data.sunset).toLocaleTimeString()
+                  : '06:45 PM'}
               </span>
             </div>
           </div>
@@ -535,7 +657,8 @@ export function Home() {
             <div className="data-widget-card">
               <span className="instrument-gauge__label">Altitude & Speed</span>
               <span className="instrument-gauge__value">
-                {iss.data?.altitude ?? 418} km @ {iss.data?.velocity ? Math.round(iss.data.velocity).toLocaleString() : 27580} km/h
+                {iss.data?.altitude ?? 418} km @{' '}
+                {iss.data?.velocity ? Math.round(iss.data.velocity).toLocaleString() : 27580} km/h
               </span>
             </div>
             <div className="data-widget-card">
@@ -550,31 +673,80 @@ export function Home() {
         {activePanelRing === 'outer' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-md)' }}>
             <div>
-              <h3 style={{ fontFamily: 'var(--font-body)', fontSize: 'var(--text-caption-md)', color: 'var(--color-mute)', marginBottom: '8px', textTransform: 'uppercase' }}>
+              <h3
+                style={{
+                  fontFamily: 'var(--font-body)',
+                  fontSize: 'var(--text-caption-md)',
+                  color: 'var(--color-mute)',
+                  marginBottom: '8px',
+                  textTransform: 'uppercase',
+                }}
+              >
                 GLOBAL CLOCKS (1s Tick)
               </h3>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                 {worldClocks.data?.map((clock) => (
-                  <div key={clock.code} style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-caption-sm)', background: 'var(--color-soft-cloud)', padding: '8px 12px', border: '1px solid var(--color-hairline)' }}>
-                    <span>{clock.name} ({clock.code})</span>
-                    <span style={{ color: 'var(--color-accent-teal)', fontWeight: 600 }}>{clock.timeString}</span>
+                  <div
+                    key={clock.code}
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      fontFamily: 'var(--font-mono)',
+                      fontSize: 'var(--text-caption-sm)',
+                      background: 'var(--color-soft-cloud)',
+                      padding: '8px 12px',
+                      border: '1px solid var(--color-hairline)',
+                    }}
+                  >
+                    <span>
+                      {clock.name} ({clock.code})
+                    </span>
+                    <span style={{ color: 'var(--color-accent-teal)', fontWeight: 600 }}>
+                      {clock.timeString}
+                    </span>
                   </div>
                 ))}
               </div>
             </div>
 
             <div>
-              <h3 style={{ fontFamily: 'var(--font-body)', fontSize: 'var(--text-caption-md)', color: 'var(--color-mute)', marginBottom: '8px', marginTop: '12px', textTransform: 'uppercase' }}>
+              <h3
+                style={{
+                  fontFamily: 'var(--font-body)',
+                  fontSize: 'var(--text-caption-md)',
+                  color: 'var(--color-mute)',
+                  marginBottom: '8px',
+                  marginTop: '12px',
+                  textTransform: 'uppercase',
+                }}
+              >
                 FOREX RATES (1 USD Base)
               </h3>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-caption-sm)' }}>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: '1fr 1fr',
+                  gap: '6px',
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: 'var(--text-caption-sm)',
+                }}
+              >
                 {currency.data?.rates &&
-                  Object.entries(currency.data.rates).slice(0, 6).map(([curr, rate]) => (
-                    <div key={curr} style={{ background: 'var(--color-soft-cloud)', padding: '8px', border: '1px solid var(--color-hairline)' }}>
-                      <span style={{ color: 'var(--color-mute)' }}>{curr}: </span>
-                      <span>{formatCurrency(rate, curr)}</span>
-                    </div>
-                  ))}
+                  Object.entries(currency.data.rates)
+                    .slice(0, 6)
+                    .map(([curr, rate]) => (
+                      <div
+                        key={curr}
+                        style={{
+                          background: 'var(--color-soft-cloud)',
+                          padding: '8px',
+                          border: '1px solid var(--color-hairline)',
+                        }}
+                      >
+                        <span style={{ color: 'var(--color-mute)' }}>{curr}: </span>
+                        <span>{formatCurrency(rate, curr)}</span>
+                      </div>
+                    ))}
               </div>
             </div>
           </div>

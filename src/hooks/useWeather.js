@@ -43,8 +43,14 @@ export function useWeather(rawLat, rawLon) {
           hourlyHumidity: (json.hourly?.relative_humidity_2m || []).slice(0, 24),
           daily: json.daily.time.map((time, idx) => ({
             time,
-            maxTemp: units === 'imperial' ? celsiusToFahrenheit(json.daily.temperature_2m_max[idx]) : json.daily.temperature_2m_max[idx],
-            minTemp: units === 'imperial' ? celsiusToFahrenheit(json.daily.temperature_2m_min[idx]) : json.daily.temperature_2m_min[idx],
+            maxTemp:
+              units === 'imperial'
+                ? celsiusToFahrenheit(json.daily.temperature_2m_max[idx])
+                : json.daily.temperature_2m_max[idx],
+            minTemp:
+              units === 'imperial'
+                ? celsiusToFahrenheit(json.daily.temperature_2m_min[idx])
+                : json.daily.temperature_2m_min[idx],
             weatherCode: json.daily.weather_code[idx],
           })),
         };

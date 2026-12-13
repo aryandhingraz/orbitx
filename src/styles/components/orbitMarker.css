@@ -14,7 +14,9 @@
   cursor: pointer;
   pointer-events: auto;
   transform: translate(-50%, -50%);
-  transition: transform 200ms ease, background-color 200ms ease;
+  transition:
+    transform 200ms ease,
+    background-color 200ms ease;
   box-shadow: none;
   z-index: 5;
 }
@@ -60,10 +62,48 @@
   pointer-events: none;
 }
 
+@media (max-width: 1023px) {
+  .orbit-marker-btn {
+    width: 44px;
+    height: 44px;
+    border: none;
+    background-color: transparent;
+  }
+
+  .orbit-marker-btn::before {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-canvas);
+    border: 2px solid var(--color-accent-teal);
+    z-index: -1;
+  }
+
+  .orbit-marker-btn--active {
+    background-color: transparent;
+    color: var(--color-on-primary);
+  }
+
+  .orbit-marker-btn--active::before {
+    background-color: var(--color-ink);
+    border-color: var(--color-ink);
+  }
+
+  .orbit-marker-btn--stale::before {
+    border-color: var(--color-sale);
+  }
+
+  .orbit-marker-label {
+    top: 36px;
+  }
+}
+
 @media (max-width: 639px) {
   .orbit-marker-label {
     font-size: 8px;
     padding: 1px 5px;
-    top: 24px;
+    top: 34px;
   }
 }

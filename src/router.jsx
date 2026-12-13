@@ -7,13 +7,25 @@ import { PageLoadingFallback } from './components/PageLoadingFallback.jsx';
 const Home = lazy(() => import('./pages/Home.jsx').then((m) => ({ default: m.Home })));
 const Explore = lazy(() => import('./pages/Explore.jsx').then((m) => ({ default: m.Explore })));
 const Compare = lazy(() => import('./pages/Compare.jsx').then((m) => ({ default: m.Compare })));
-const Satellites = lazy(() => import('./pages/Satellites.jsx').then((m) => ({ default: m.Satellites })));
-const SatelliteMapTab = lazy(() => import('./pages/Satellites.jsx').then((m) => ({ default: m.SatelliteMapTab })));
-const SatelliteScheduleTab = lazy(() => import('./pages/Satellites.jsx').then((m) => ({ default: m.SatelliteScheduleTab })));
-const SatelliteInfoTab = lazy(() => import('./pages/Satellites.jsx').then((m) => ({ default: m.SatelliteInfoTab })));
+const Satellites = lazy(() =>
+  import('./pages/Satellites.jsx').then((m) => ({ default: m.Satellites }))
+);
+const SatelliteMapTab = lazy(() =>
+  import('./pages/Satellites.jsx').then((m) => ({ default: m.SatelliteMapTab }))
+);
+const SatelliteScheduleTab = lazy(() =>
+  import('./pages/Satellites.jsx').then((m) => ({ default: m.SatelliteScheduleTab }))
+);
+const SatelliteInfoTab = lazy(() =>
+  import('./pages/Satellites.jsx').then((m) => ({ default: m.SatelliteInfoTab }))
+);
 const Alerts = lazy(() => import('./pages/Alerts.jsx').then((m) => ({ default: m.Alerts })));
-const SpaceWeather = lazy(() => import('./pages/SpaceWeather.jsx').then((m) => ({ default: m.SpaceWeather })));
-const EarthWatch = lazy(() => import('./pages/EarthWatch.jsx').then((m) => ({ default: m.EarthWatch })));
+const SpaceWeather = lazy(() =>
+  import('./pages/SpaceWeather.jsx').then((m) => ({ default: m.SpaceWeather }))
+);
+const EarthWatch = lazy(() =>
+  import('./pages/EarthWatch.jsx').then((m) => ({ default: m.EarthWatch }))
+);
 const Journal = lazy(() => import('./pages/Journal.jsx').then((m) => ({ default: m.Journal })));
 const Settings = lazy(() => import('./pages/Settings.jsx').then((m) => ({ default: m.Settings })));
 const About = lazy(() => import('./pages/About.jsx').then((m) => ({ default: m.About })));

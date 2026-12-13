@@ -13,7 +13,9 @@
   min-width: 0;
   box-shadow: none; /* Zero drop shadow */
   position: relative;
-  transition: background-color 150ms ease, border-color 150ms ease;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
   overflow: visible;
 }
 

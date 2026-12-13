@@ -1,12 +1,15 @@
 /* OrbitX Base Styles, Resets & Global Component Primitives */
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-html, body {
+html,
+body {
   width: 100%;
   height: 100%;
   overflow-x: hidden;
@@ -28,7 +31,18 @@ html, body {
 }
 
 /* Global Text Overflow Protocol (§3) */
-p, h1, h2, h3, h4, h5, h6, span, div, td, th, label {
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+span,
+div,
+td,
+th,
+label {
   overflow-wrap: break-word;
   word-break: break-word;
 }
@@ -65,7 +79,10 @@ p, h1, h2, h3, h4, h5, h6, span, div, td, th, label {
 }
 
 /* Buttons and Inputs */
-button, input, select, textarea {
+button,
+input,
+select,
+textarea {
   font: inherit;
   color: inherit;
 }
@@ -78,7 +95,10 @@ button {
   align-items: center;
   justify-content: center;
   gap: var(--space-xs);
-  transition: background-color 150ms ease, border-color 150ms ease, opacity 150ms ease;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    opacity 150ms ease;
 }
 
 /* Nike Component Primitives (§2.4, §5.1) */
@@ -133,6 +153,12 @@ button {
   text-decoration: none;
 }
 
+.btn-secondary--compact {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 11px;
+}
+
 .btn-secondary:hover {
   background-color: var(--color-soft-cloud-subtle);
   border-color: var(--color-ash);
@@ -163,6 +189,7 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   background-color: transparent;
   color: var(--color-ink);
   font-family: var(--font-body);
@@ -179,7 +206,8 @@ button {
   border-color: var(--color-ash);
 }
 
-.filter-chip--active, .filter-chip[data-active="true"] {
+.filter-chip--active,
+.filter-chip[data-active='true'] {
   background-color: var(--color-ink);
   color: var(--color-on-primary);
   border-color: var(--color-ink);
@@ -203,7 +231,9 @@ button {
   padding: 0 16px 0 40px;
   font-family: var(--font-body);
   font-size: var(--text-body-md);
-  transition: border-color 150ms ease, background-color 150ms ease;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
 }
 
 .search-pill:focus {
@@ -302,7 +332,9 @@ button {
 
 /* Reduced Motion Support (§2.6) */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -313,8 +345,16 @@ button {
 /* Minimum ~44x44px touch targets on phone and tablet viewports (§1) */
 @media (max-width: 1023px) {
   .filter-chip,
+  .btn-primary,
+  .btn-secondary,
   .btn-icon-circular {
     min-height: 44px;
     min-width: 44px;
+  }
+
+  .btn-secondary--compact {
+    height: auto;
+    min-height: 44px;
+    padding: 6px 12px;
   }
 }

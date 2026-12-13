@@ -24,7 +24,13 @@ export function useSunAndMoon(rawLat, rawLon) {
         const queryLat = lat ?? 28.6139;
         const queryLon = lon ?? 77.209;
         const url = `https://api.sunrise-sunset.org/json?lat=${queryLat}&lng=${queryLon}&formatted=0`;
-        const res = await fetchWithRetry(url, { signal: controller.signal }, 2, 500, 'Solar / Lunar Ephemeris API');
+        const res = await fetchWithRetry(
+          url,
+          { signal: controller.signal },
+          2,
+          500,
+          'Solar / Lunar Ephemeris API'
+        );
         const json = await res.json();
 
         const moon = getMoonPhase(new Date());

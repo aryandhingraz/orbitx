@@ -1,10 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import {
-  celsiusToFahrenheit,
-  fahrenheitToCelsius,
-  kmhToMph,
-  mphToKmh,
-} from './unitConversion.js';
+import { celsiusToFahrenheit, fahrenheitToCelsius, kmhToMph, mphToKmh } from './unitConversion.js';
 
 describe('unitConversion utilities', () => {
   it('converts Celsius to Fahrenheit accurately', () => {

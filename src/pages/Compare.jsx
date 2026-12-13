@@ -22,11 +22,15 @@ export function Compare() {
 
   function handleSelectCity(city) {
     if (cities.length >= 4) {
-      dispatch(showToast({ message: 'Maximum of 4 cities can be compared simultaneously.', type: 'sale' }));
+      dispatch(
+        showToast({ message: 'Maximum of 4 cities can be compared simultaneously.', type: 'sale' })
+      );
       return;
     }
     if (cities.some((c) => c.name.toLowerCase() === city.name.toLowerCase())) {
-      dispatch(showToast({ message: `${city.name} is already in comparison matrix.`, type: 'info' }));
+      dispatch(
+        showToast({ message: `${city.name} is already in comparison matrix.`, type: 'info' })
+      );
       setSearchTerm('');
       return;
     }
@@ -38,7 +42,9 @@ export function Compare() {
   function handleRemoveCity(id) {
     const target = cities.find((c) => c.id === id);
     dispatch(removeCity(id));
-    dispatch(showToast({ message: `${target?.name || 'City'} removed from comparison.`, type: 'info' }));
+    dispatch(
+      showToast({ message: `${target?.name || 'City'} removed from comparison.`, type: 'info' })
+    );
   }
 
   // Memoized so city-search keystrokes and Gauge/Table view toggles don't re-normalize telemetry or redraw the HiDPI radar canvas
@@ -52,7 +58,7 @@ export function Compare() {
       const hum = t?.weather?.humidity ?? 65;
 
       const tempNorm = Math.max(0.1, Math.min(1.0, (temp + 10) / 50));
-      const aqiNorm = Math.max(0.1, Math.min(1.0, 1.0 - (aqi / 200)));
+      const aqiNorm = Math.max(0.1, Math.min(1.0, 1.0 - aqi / 200));
       const windNorm = Math.max(0.1, Math.min(1.0, wind / 60));
       const pressNorm = Math.max(0.1, Math.min(1.0, (press - 980) / 60));
       const humNorm = Math.max(0.1, Math.min(1.0, hum / 100));
@@ -83,7 +89,15 @@ export function Compare() {
       </header>
 
       {/* Control Bar */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 'var(--space-md)' }}>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: 'var(--space-md)',
+        }}
+      >
         <div className="compare-search min-w-0">
           <div className="search-pill-wrapper">
             <span className="search-pill-icon">🔍</span>
@@ -99,14 +113,29 @@ export function Compare() {
 
           {/* Quick Preset Cities to Add (§7 India-First) */}
           {cities.length < 4 && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', marginTop: '8px' }}>
-              <span style={{ fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)' }}>Quick Add:</span>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                flexWrap: 'wrap',
+                marginTop: '8px',
+              }}
+            >
+              <span style={{ fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)' }}>
+                Quick Add:
+              </span>
               {[
                 { name: 'New Delhi', country: 'India', latitude: 28.6139, longitude: 77.209 },
-                { name: 'Mumbai', country: 'India', latitude: 19.0760, longitude: 72.8777 },
+                { name: 'Mumbai', country: 'India', latitude: 19.076, longitude: 72.8777 },
                 { name: 'Bengaluru', country: 'India', latitude: 12.9716, longitude: 77.5946 },
                 { name: 'Kolkata', country: 'India', latitude: 22.5726, longitude: 88.3639 },
-                { name: 'London', country: 'United Kingdom', latitude: 51.5074, longitude: -0.1278 },
+                {
+                  name: 'London',
+                  country: 'United Kingdom',
+                  latitude: 51.5074,
+                  longitude: -0.1278,
+                },
                 { name: 'Tokyo', country: 'Japan', latitude: 35.6762, longitude: 139.6503 },
               ]
                 .filter((p) => !cities.some((c) => c.name.toLowerCase() === p.name.toLowerCase()))
@@ -126,21 +155,50 @@ export function Compare() {
           )}
 
           {searchTerm.trim().length >= 2 && (
-            <div style={{ position: 'absolute', top: 'calc(100% + 4px)', left: 0, right: 0, background: 'var(--color-canvas)', border: '1px solid var(--color-hairline)', borderRadius: 'var(--radius-none)', zIndex: 50, maxHeight: '300px', overflowY: 'auto' }}>
+            <div
+              style={{
+                position: 'absolute',
+                top: 'calc(100% + 4px)',
+                left: 0,
+                right: 0,
+                background: 'var(--color-canvas)',
+                border: '1px solid var(--color-hairline)',
+                borderRadius: 'var(--radius-none)',
+                zIndex: 50,
+                maxHeight: '300px',
+                overflowY: 'auto',
+              }}
+            >
               {isLoading ? (
-                <div style={{ padding: '12px 16px', color: 'var(--color-mute)' }}>Searching telemetry database...</div>
+                <div style={{ padding: '12px 16px', color: 'var(--color-mute)' }}>
+                  Searching telemetry database...
+                </div>
               ) : results.length === 0 ? (
-                <div style={{ padding: '12px 16px', color: 'var(--color-mute)' }}>No cities found matching "{searchTerm}"</div>
+                <div style={{ padding: '12px 16px', color: 'var(--color-mute)' }}>
+                  No cities found matching "{searchTerm}"
+                </div>
               ) : (
                 results.map((city) => (
                   <button
                     key={city.id}
                     type="button"
-                    style={{ width: '100%', padding: '12px 16px', textAlign: 'left', borderBottom: '1px solid var(--color-hairline-soft)', color: 'var(--color-ink)', cursor: 'pointer', background: 'transparent', display: 'flex', justifyContent: 'space-between' }}
+                    style={{
+                      width: '100%',
+                      padding: '12px 16px',
+                      textAlign: 'left',
+                      borderBottom: '1px solid var(--color-hairline-soft)',
+                      color: 'var(--color-ink)',
+                      cursor: 'pointer',
+                      background: 'transparent',
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                    }}
                     onClick={() => handleSelectCity(city)}
                   >
                     <strong>{city.name}</strong>
-                    <span style={{ fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)' }}>
+                    <span
+                      style={{ fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)' }}
+                    >
                       {city.country} ({city.latitude.toFixed(2)}°, {city.longitude.toFixed(2)}°)
                     </span>
                   </button>
@@ -191,11 +249,14 @@ export function Compare() {
       ) : (
         /* Table View with AQI Legend (§2.2 Item 5) */
         <div className="compare-table-container">
-          <Legend title="TABLE AQI STATUS KEY" items={[
-            { color: 'var(--color-success-bright)', label: 'Good AQI (0 - 50)' },
-            { color: 'var(--color-info)', label: 'Moderate AQI (51 - 150)' },
-            { color: 'var(--color-sale)', label: 'Unhealthy AQI (> 150)' },
-          ]} />
+          <Legend
+            title="TABLE AQI STATUS KEY"
+            items={[
+              { color: 'var(--color-success-bright)', label: 'Good AQI (0 - 50)' },
+              { color: 'var(--color-info)', label: 'Moderate AQI (51 - 150)' },
+              { color: 'var(--color-sale)', label: 'Unhealthy AQI (> 150)' },
+            ]}
+          />
 
           <table className="compare-table" style={{ marginTop: 'var(--space-xs)' }}>
             <thead>
@@ -220,14 +281,26 @@ export function Compare() {
                 return (
                   <tr key={city.id}>
                     <td style={{ fontWeight: 600 }}>{city.name}</td>
-                    <td className="font-mono">{city.latitude.toFixed(2)}°, {city.longitude.toFixed(2)}°</td>
+                    <td className="font-mono">
+                      {city.latitude.toFixed(2)}°, {city.longitude.toFixed(2)}°
+                    </td>
                     <td>{city.country}</td>
                     <td>
-                      <span className="badge-promo" style={{ color: statusColor, borderColor: statusColor }}>
+                      <span
+                        className="badge-promo"
+                        style={{ color: statusColor, borderColor: statusColor }}
+                      >
                         {statusCategory}
                       </span>
                       {weatherInfo?.temperature != null && (
-                        <span style={{ marginLeft: '8px', fontSize: 'var(--text-caption-sm)', color: 'var(--color-mute)', fontFamily: 'var(--font-mono)' }}>
+                        <span
+                          style={{
+                            marginLeft: '8px',
+                            fontSize: 'var(--text-caption-sm)',
+                            color: 'var(--color-mute)',
+                            fontFamily: 'var(--font-mono)',
+                          }}
+                        >
                           {Math.round(weatherInfo.temperature)}°
                         </span>
                       )}

@@ -2,7 +2,10 @@ import { Link } from 'react-router-dom';
 
 export function NotFound() {
   return (
-    <div className="page-container" style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+    <div
+      className="page-container"
+      style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+    >
       <section
         className="data-widget-card"
         style={{
@@ -47,11 +50,27 @@ export function NotFound() {
           Lost In Space
         </h1>
 
-        <p style={{ color: 'var(--color-mute)', fontSize: 'var(--text-body-md)', maxWidth: '420px', lineHeight: 1.6 }}>
-          This coordinate does not exist in our planetary orbit. The telemetry path you followed may have decayed or been moved to a new trajectory.
+        <p
+          style={{
+            color: 'var(--color-mute)',
+            fontSize: 'var(--text-body-md)',
+            maxWidth: '420px',
+            lineHeight: 1.6,
+          }}
+        >
+          This coordinate does not exist in our planetary orbit. The telemetry path you followed may
+          have decayed or been moved to a new trajectory.
         </p>
 
-        <div style={{ display: 'flex', gap: 'var(--space-sm)', flexWrap: 'wrap', justifyContent: 'center', marginTop: 'var(--space-md)' }}>
+        <div
+          style={{
+            display: 'flex',
+            gap: 'var(--space-sm)',
+            flexWrap: 'wrap',
+            justifyContent: 'center',
+            marginTop: 'var(--space-md)',
+          }}
+        >
           <Link to="/" className="btn-primary">
             Return to Mission Control
           </Link>

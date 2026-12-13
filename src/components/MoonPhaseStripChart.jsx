@@ -44,7 +44,16 @@ export function MoonPhaseStripChart() {
       ctx.fillStyle = COLOR_TOKENS.accentTeal.hexStr;
       ctx.beginPath();
       ctx.arc(centerX, centerY, radius, -Math.PI / 2, Math.PI / 2, illum > 0.5);
-      ctx.ellipse(centerX, centerY, Math.abs(radius * (1 - 2 * illum)), radius, 0, Math.PI / 2, -Math.PI / 2, illum < 0.5);
+      ctx.ellipse(
+        centerX,
+        centerY,
+        Math.abs(radius * (1 - 2 * illum)),
+        radius,
+        0,
+        Math.PI / 2,
+        -Math.PI / 2,
+        illum < 0.5
+      );
       ctx.fill();
 
       // Date & Phase Label
