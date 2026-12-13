@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./public/favicon.svg" width="72" height="72" alt="OrbitX orbital mark">
+  <img src="./static/favicon.svg" width="72" height="72" alt="OrbitX orbital mark">
   <h1>OrbitX</h1>
   <p><strong>Earth Observatory Dashboard</strong></p>
   <p>One interactive view across Earth's atmosphere, geology, orbit, and space weather.</p>
@@ -26,15 +26,7 @@ OrbitX is a browser-based Earth observatory that brings environmental, seismic, 
 
 **Project links:** [Live application](https://orbitx-observatory.netlify.app/) · [GitHub repository](https://github.com/aryandhingraz/orbitx) · [GitHub Pages mirror](https://aryandhingraz.github.io/orbitx/)
 
-**Explore:** [Screenshots](#inside-the-observatory) · [Features](#core-features) · [How it works](#how-orbitx-works) · [Architecture](#architecture) · [Data sources](#data-sources) · [Setup](#local-setup--commands) · [Deployment](#deployment)
-
----
-
-## Inside the Observatory
-
-| **Home Observatory** · 3D globe, data layers, and orbit rings | **Aurora & Space Weather** · 3D visualization and solar telemetry |
-| :---: | :---: |
-| ![OrbitX Home Observatory Desk](docs/screenshots/orbitx-home.png) | ![OrbitX 3D Aurora Station](docs/screenshots/orbitx-aurora.png) |
+**Explore:** [Features](#core-features) · [How it works](#how-orbitx-works) · [Architecture](#architecture) · [Data sources](#data-sources) · [Setup](#local-setup--commands) · [Deployment](#deployment)
 
 ---
 
@@ -164,8 +156,7 @@ npm run preview
 
 ```text
 .github/workflows/      # GitHub Pages deployment workflow
-docs/screenshots/       # README product screenshots
-public/
+static/                 # Static files copied to the production site
 ├── _redirects          # Netlify SPA fallback rule (/* /index.html 200)
 ├── favicon.svg         # Brand orbital SVG icon
 └── robots.txt          # Crawler configuration
@@ -177,8 +168,7 @@ src/
 ├── pages/              # 10 lazy-loaded routed stations & test suites
 ├── store/              # Redux Toolkit store, compareCitiesSlice & uiSlice
 ├── styles/             # Hand-crafted CSS3 tokens, layout & component stylesheets
-└── utils/              # Formatting, unit conversion, retries, audio, and utility tests
-netlify.toml            # Netlify build and SPA redirect rules
+└── utils/              # Formatting, unit conversion, retries, journal exports, and tests
 ```
 
 ---
@@ -186,7 +176,7 @@ netlify.toml            # Netlify build and SPA redirect rules
 ## Deployment
 
 ### Netlify (Primary)
-The production site is [orbitx-observatory.netlify.app](https://orbitx-observatory.netlify.app/). Netlify is connected to this repository and automatically builds and publishes updates from `main` using `npm run build` and `dist`, as configured in [`netlify.toml`](netlify.toml). The SPA fallback supports direct navigation and refreshes on nested routes.
+The production site is [orbitx-observatory.netlify.app](https://orbitx-observatory.netlify.app/). Netlify is connected to this repository and automatically builds and publishes updates from `main` using `npm run build` and `dist`. The Vite `static/` directory copies the `_redirects` rule into the published site so direct navigation and refreshes on nested routes work.
 
 ### GitHub Pages (Secondary)
 An automated GitHub Actions workflow ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)) also publishes a secondary copy at [aryandhingraz.github.io/orbitx](https://aryandhingraz.github.io/orbitx/) on every push to `main`. Netlify is the recommended link for nested routes.

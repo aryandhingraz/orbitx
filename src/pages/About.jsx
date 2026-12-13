@@ -26,8 +26,8 @@ const PBE3_CRITERIA = [
     criterion: '4. Testing, Code Quality, GitHub Practices & Deployment',
     scope: 'Vitest • Code Splitting • Netlify SPA',
     details:
-      'Colocated Vitest + React Testing Library test suite covering fetch retries, unit conversions, form validation, access control, ErrorBoundary recovery, 404 routing, and Compare Gauge/Table consistency. Optimized with route-level React.lazy() + Suspense splitting, vendor manualChunks, targeted memoization (Globe, RadarChart, EarthWatch), and Netlify SPA fallback configuration (public/_redirects, netlify.toml) alongside GitHub Pages deployment.',
-    impl: 'src/**/*.test.js(x) • ErrorBoundary.jsx • vite.config.js • PageLoadingFallback.jsx • public/_redirects • netlify.toml',
+      'Colocated Vitest + React Testing Library test suite covering fetch retries, unit conversions, form validation, access control, ErrorBoundary recovery, 404 routing, and Compare Gauge/Table consistency. Optimized with route-level React.lazy() + Suspense splitting, vendor manualChunks, targeted memoization (Globe, RadarChart, EarthWatch), and a Netlify SPA fallback rule alongside GitHub Pages deployment.',
+    impl: 'src/**/*.test.js(x) • ErrorBoundary.jsx • vite.config.js • PageLoadingFallback.jsx • static/_redirects',
   },
   {
     criterion: '5. Individual Technical Viva & Contribution',
@@ -48,7 +48,7 @@ const SYLLABUS_MODULES = [
       'Hand-written CSS3 Box Model, Flexbox, CSS Grid, custom properties, and 320px–4K responsive media queries.',
       'ES6+ modules, destructuring, Promises, async/await, and browser localStorage/sessionStorage persistence.',
     ],
-    orbitxImpl: 'index.html, tokens.css, layout.css, jsonBackup.js, and pure formatting utilities.',
+    orbitxImpl: 'index.html, tokens.css, layout.css, journalExport.js, and pure formatting utilities.',
   },
   {
     lectures: 'Lectures 19–48 (PBE-I)',
@@ -84,7 +84,7 @@ const SYLLABUS_MODULES = [
       'Targeted memoization (useMemo, useCallback, React.memo) and Netlify SPA redirect configuration.',
     ],
     orbitxImpl:
-      '8 colocated test suites, router.jsx Suspense, ErrorBoundary, Globe/RadarChart/EarthWatch memoization, public/_redirects, netlify.toml.',
+      '8 colocated test suites, router.jsx Suspense, ErrorBoundary, Globe/RadarChart/EarthWatch memoization, and static/_redirects.',
   },
 ];
 
@@ -296,8 +296,7 @@ export function About() {
                 Consumes 9 keyless public APIs via shared{' '}
                 <code style={{ color: 'var(--color-accent-teal)' }}>fetchWithRetry.js</code>, ships
                 complete Netlify SPA fallback rules (
-                <code style={{ color: 'var(--color-accent-teal)' }}>_redirects</code> &{' '}
-                <code style={{ color: 'var(--color-accent-teal)' }}>netlify.toml</code>), and
+                <code style={{ color: 'var(--color-accent-teal)' }}>static/_redirects</code>), and
                 auto-deploys via GitHub Actions.
               </p>
             </div>
@@ -507,7 +506,7 @@ export function About() {
                     Live Demo (GitHub Pages) ↗
                   </a>
                 </li>
-                <li>Netlify SPA Fallback (_redirects / netlify.toml)</li>
+                <li>Netlify SPA Fallback (static/_redirects)</li>
                 <li>Zero External UI/CSS Frameworks</li>
                 <li>Mobile-First 320px to 4K Responsive</li>
               </ul>

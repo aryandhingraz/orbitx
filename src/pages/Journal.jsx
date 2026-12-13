@@ -10,8 +10,11 @@ import { useISS } from '../hooks/useISS.js';
 import { useSunAndMoon } from '../hooks/useSunAndMoon.js';
 import { useSettings } from '../context/SettingsContext.jsx';
 import { formatTemperature, formatCoordinate } from '../utils/formatters.js';
-import { exportSnapshotAsImage } from '../utils/snapshotExport.js';
-import { exportDataAsJSON, importDataFromJSON } from '../utils/jsonBackup.js';
+import {
+  exportDataAsJSON,
+  exportSnapshotAsImage,
+  importDataFromJSON,
+} from '../utils/journalExport.js';
 import { COLOR_TOKENS } from '../utils/colorTokens.js';
 import '../styles/components/journal.css';
 
