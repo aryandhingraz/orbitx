@@ -1,7 +1,7 @@
 # OrbitX — Live Earth Instrument Panel
 
 [![Deploy OrbitX](https://github.com/aryandhingraz/orbitx/actions/workflows/deploy.yml/badge.svg)](https://github.com/aryandhingraz/orbitx/actions/workflows/deploy.yml)
-[![Live Site](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0f766e?style=flat-square)](https://aryandhingraz.github.io/orbitx/)
+[![Live Site](https://img.shields.io/badge/Live%20Demo-Netlify-0f766e?style=flat-square&logo=netlify)](https://orbitx-observatory.netlify.app/)
 [![React](https://img.shields.io/badge/React-18-61dafb?style=flat-square&logo=react)](https://react.dev/)
 [![Redux Toolkit](https://img.shields.io/badge/Redux%20Toolkit-2.0-764abc?style=flat-square&logo=redux)](https://redux-toolkit.js.org/)
 [![Vitest](https://img.shields.io/badge/Vitest-Testing%20Library-6e9f18?style=flat-square&logo=vitest)](https://vitest.dev/)
@@ -10,7 +10,7 @@
 
 **OrbitX** is a real-time planetary observatory dashboard built around an interactive 3D WebGL Earth globe, concentric satellite and celestial orbit rings, and 10 dedicated monitoring stations. Operators can explore local weather and air quality charts for any city worldwide, compare up to 4 cities side by side on a radar matrix, track the International Space Station every 5 seconds, inspect Northern Lights oval intensity under live NOAA geomagnetic telemetry, monitor NASA natural disasters and USGS earthquakes, and record timestamped field notes in a locked personal journal.
 
-🌐 **Live Demo**: [https://aryandhingraz.github.io/orbitx/](https://aryandhingraz.github.io/orbitx/) *(Netlify SPA fallback preconfigured via [`public/_redirects`](public/_redirects) and [`netlify.toml`](netlify.toml))*
+🌐 **Live Demo**: [https://orbitx-observatory.netlify.app/](https://orbitx-observatory.netlify.app/) · [GitHub Pages mirror](https://aryandhingraz.github.io/orbitx/)
 
 ---
 
@@ -106,14 +106,11 @@ netlify.toml            # Netlify build and SPA redirect rules
 
 ## Deployment
 
-### Netlify (SPA Ready)
-1. Push this repository to GitHub.
-2. In Netlify, choose **Add new site → Import an existing project** and connect your GitHub repository.
-3. Confirm build command `npm run build` and publish directory `dist` (auto-detected from [`netlify.toml`](netlify.toml)).
-4. Deploy — client-side route refreshes are handled seamlessly by [`public/_redirects`](public/_redirects) and [`netlify.toml`](netlify.toml).
+### Netlify (Primary)
+The production site is deployed at [orbitx-observatory.netlify.app](https://orbitx-observatory.netlify.app/). Netlify is connected to this GitHub repository and automatically builds and publishes updates from `main` using `npm run build` and `dist`, as configured in [`netlify.toml`](netlify.toml). SPA route refreshes are handled by the Netlify redirect rules.
 
-### GitHub Pages
-Includes an automated GitHub Actions workflow (`.github/workflows/deploy.yml`) building with `--base=/orbitx/` on every push to `main`.
+### GitHub Pages (Secondary)
+An automated GitHub Actions workflow ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)) also publishes the project at [aryandhingraz.github.io/orbitx](https://aryandhingraz.github.io/orbitx/) on every push to `main`.
 
 ---
 
